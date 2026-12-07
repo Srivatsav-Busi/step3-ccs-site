@@ -1,0 +1,21 @@
+# Step 3 CCS Practice
+
+Two static pages for practicing USMLE Step 3 Computer-based Case Simulations (CCS).
+
+- `index.html`: **Primum-style CCS Simulator** — run 140 clinical cases (covering all official USMLE sample patterns, Emergency, Office, and Inpatient Ward onset scenarios) with 397 atomic US orders (`orders.json`), abbreviation shortcuts (`cxr`, `ekg`, `o2`, `ivf`, `npo`, `hcg`, `lp`), multi-line batch order entry, focused organ-system physical exams, granular clock controls, live updating vitals trends, automatic early case stabilization, 6-domain Step 3 scoring, Primum scratchpad, performance analytics, export/import progress, and a 13-case mixed 10/20-minute Exam Mode.
+- `casebook.html`: **CCS Casebook & Mnemonics** — rapid-drill mode synced with the simulator, critical sequence rules, high-yield order mnemonics (`VOMICAA`, `CUBE T3`, `AID LUV Tubes`, `P-MIST / SASS`), and official Day 2 format reference.
+- `cases.json`, `orders.json`, `results.json`, `updates.json`: unified US-standardized data files shared by both pages.
+
+## Run locally
+
+The pages load JSON with `fetch`, so open them through a local server rather than double-clicking:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000
+
+## Disclaimer
+
+Cases, lab values, patient updates, and model order sheets are study notes written for exam practice. They are not official USMLE cases or answer keys, and they are not medical advice. Pair them with a question bank and the official practice software on usmle.org.

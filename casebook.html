@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Step 3 CCS Casebook &amp; Mnemonics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #f3f6f7; --surface: #ffffff; --ink: #14262b; --muted: #52666c; --line: #d3dde0;
+  --accent: #0b6b74; --L: 36%; --Ls: 94%; --Lm: 82%;
+  --good: #12703f; --good-soft: #dcf3e5; --bad: #a8271c; --bad-soft: #fbe2df; --warn: #8a5a00; --warn-soft: #fbf0d6;
+  --display: "Space Grotesk", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1b1e; --surface: #17272b; --ink: #e4eeef; --muted: #9fb3b8; --line: #2c4146;
+  --accent: #6fd0d6; --L: 74%; --Ls: 19%; --Lm: 32%;
+  --good: #6fd69a; --good-soft: #143524; --bad: #ff9488; --bad-soft: #43201c; --warn: #f0c060; --warn-soft: #3a2f12; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1b1e; --surface: #17272b; --ink: #e4eeef; --muted: #9fb3b8; --line: #2c4146;
+  --accent: #6fd0d6; --L: 74%; --Ls: 19%; --Lm: 32%;
+  --good: #6fd69a; --good-soft: #143524; --bad: #ff9488; --bad-soft: #43201c; --warn: #f0c060; --warn-soft: #3a2f12; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 1.5rem 4rem; }
+.page { max-width: 60rem; margin: 0 auto; display: flex; flex-direction: column; gap: 2.2rem; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; font-weight: 600; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.45rem); } h2 { font-size: 1.35rem; } h3 { font-size: 1.25rem; } h4 { font-size: .98rem; }
+p { margin: 0; } a { color: var(--accent); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+section { display: flex; flex-direction: column; gap: .95rem; min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--muted); font-size: 1rem; max-width: 44rem; }
+.hue { --c: hsl(var(--h) 62% var(--L)); --cs: hsl(var(--h) 70% var(--Ls)); --cm: hsl(var(--h) 55% var(--Lm)); }
+
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.pill-btn { background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: .3rem .75rem; font-size: .82rem; font-weight: 500; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: .35rem; }
+.pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.progress { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .9rem; font-size: .88rem; }
+.bar { flex: 1 1 12rem; height: .6rem; background: var(--line); border-radius: 999px; overflow: hidden; display: flex; }
+.bar i { display: block; height: 100%; }
+.bar .d { background: var(--good); } .bar .r { background: var(--warn); }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; font-size: .86rem; }
+
+/* Player */
+.player { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.player > * { padding: 1rem 1.15rem; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: .7rem; }
+.player > :last-child { border-bottom: 0; }
+.player .top { background: var(--cs); }
+.badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c); }
+.badge { font-family: var(--mono); font-size: .7rem; font-weight: 600; text-transform: uppercase; padding: .14rem .48rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--cm); color: var(--c); }
+.badge.hy { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.vitals { font-family: var(--mono); font-size: .88rem; background: var(--surface); border: 1px dashed var(--c); border-radius: 6px; padding: .52rem .75rem; }
+.stepno { font-family: var(--mono); color: var(--c); margin-right: .4rem; }
+.hint { font-size: .86rem; color: var(--muted); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .5rem; }
+.opts button, .picks button { text-align: left; background: var(--bg); border: 1.5px solid var(--line); padding: .52rem .75rem; border-radius: 8px; font-size: .92rem; min-width: 0; }
+.opts button:hover:not(:disabled), .picks button:hover:not(:disabled) { border-color: var(--c); }
+.picks { display: flex; flex-wrap: wrap; gap: .45rem; }
+.picks button[aria-pressed="true"] { background: var(--cs); border-color: var(--c); }
+button.ok { background: var(--good-soft) !important; border-color: var(--good) !important; }
+button.no { background: var(--bad-soft) !important; border-color: var(--bad) !important; }
+button.miss { border-style: dashed !important; border-color: var(--warn) !important; background: var(--warn-soft) !important; }
+button:disabled { cursor: default; }
+.fb { font-size: .91rem; padding: .6rem .82rem; border-radius: 8px; }
+.fb.good { background: var(--good-soft); } .fb.poor { background: var(--bad-soft); } .fb.mid { background: var(--warn-soft); }
+.fb ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+.act { align-self: flex-start; background: var(--c); color: var(--bg); border: 0; padding: .52rem .95rem; border-radius: 8px; font-weight: 600; font-size: .88rem; text-decoration: none; display: inline-flex; align-items: center; }
+.act.ghost { background: none; color: var(--ink); border: 1.5px solid var(--line); font-weight: 500; }
+.row { flex-direction: row !important; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.sheet { display: grid; grid-template-columns: 7rem minmax(0, 1fr); font-size: .87rem; margin: 0; }
+.sheet dt { font-family: var(--mono); font-size: .73rem; letter-spacing: .05em; text-transform: uppercase; color: var(--c); padding: .5rem .5rem .5rem 0; border-top: 1px dashed var(--line); }
+.sheet dd { margin: 0; font-family: var(--mono); padding: .5rem 0; border-top: 1px dashed var(--line); }
+.sheet dt:first-of-type, .sheet dt:first-of-type + dd { border-top: 0; }
+
+/* Shelf */
+.shelf-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.shelf-controls input[type="search"] { flex: 1 1 14rem; background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: .42rem .75rem; font-size: .9rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips button { font-size: .82rem; font-weight: 500; background: var(--cs, var(--surface)); border: 1.5px solid var(--cm, var(--line)); color: var(--c, var(--ink)); padding: .26rem .68rem; border-radius: 999px; }
+.chips button[aria-pressed="true"] { background: var(--c, var(--ink)); border-color: var(--c, var(--ink)); color: var(--bg); }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .55rem; }
+.tile { text-align: left; background: var(--cs); border: 1.5px solid var(--cm); border-left: 6px solid var(--c); border-radius: 8px; padding: .55rem .72rem; display: flex; flex-direction: column; gap: .18rem; min-width: 0; }
+.tile[aria-current="true"] { background: var(--surface); border-color: var(--c); box-shadow: 0 0 0 2px var(--c); }
+.tile b { font-family: var(--display); font-weight: 600; font-size: .95rem; }
+.tile .t-meta { display: flex; justify-content: space-between; font-size: .71rem; font-family: var(--mono); color: var(--c); text-transform: uppercase; letter-spacing: .04em; }
+.tile .t-foot { display: flex; justify-content: space-between; align-items: center; font-size: .76rem; }
+.tile em { font-style: normal; font-weight: 600; }
+.tile em.d { color: var(--good); } .tile em.r { color: var(--warn); } .tile em.n { color: var(--muted); font-weight: 400; }
+.tile .sc { font-family: var(--mono); font-weight: 600; font-size: .75rem; color: var(--ink); }
+
+/* Mnemonics cards */
+.mnem-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+@media (max-width: 40rem) { .mnem-grid { grid-template-columns: 1fr; } }
+.mnem { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 9px; padding: .85rem 1rem; display: flex; flex-direction: column; gap: .45rem; }
+.mnem h3 { font-size: 1.05rem; font-family: var(--mono); color: var(--accent); }
+.mnem ul { padding-left: 1.1rem; font-size: .88rem; gap: .22rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.facts div { padding: .85rem 1rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
+.facts b { display: block; font-family: var(--display); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.facts span { font-size: .83rem; color: var(--muted); }
+.note { background: var(--warn-soft); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; font-size: .9rem; }
+.note b { color: var(--warn); }
+blockquote { margin: 0; padding: .1rem 0 .1rem 1rem; border-left: 3px solid var(--accent); max-width: 46rem; }
+ul, ol { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: .38rem; max-width: 48rem; }
+.sources { font-size: .88rem; }
+footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+@media (max-width: 32rem) { .sheet { grid-template-columns: 1fr; } .sheet dd { border-top: 0; padding-top: 0; } .sheet dt { padding-bottom: .1rem; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header style="display:flex;flex-direction:column;gap:.75rem">
+    <div class="topbar">
+      <span class="eyebrow">USMLE Step 3 · Day 2 · Rapid Case Drills &amp; Reference</span>
+      <div class="nav-links">
+        <a class="pill-btn" href="index.html">Open CCS Simulator</a>
+        <a class="pill-btn" href="#mnemonics">Mnemonics</a>
+        <button type="button" class="pill-btn" id="theme-btn">Theme: Auto</button>
+      </div>
+    </div>
+    <h1>Step 3 CCS Casebook</h1>
+    <p class="lede"><span id="n-cases">140</span> rapid-drill cases synced with the simulator. Pick the clinical priority, build the order sheet, check sequence rules, and compare with the model sheet.</p>
+    <div class="progress">
+      <span id="prog-text">Loading cases...</span>
+      <div class="bar" aria-hidden="true"><i class="d" id="bar-d"></i><i class="r" id="bar-r"></i></div>
+      <button type="button" class="linkbtn" id="reset">Reset progress</button>
+    </div>
+  </header>
+
+  <section id="practice">
+    <div id="player" aria-live="polite"><p class="hint">Loading cases...</p></div>
+  </section>
+
+  <section id="shelf-sec">
+    <h2>All Cases</h2>
+    <div class="shelf-controls">
+      <input type="search" id="search-box" placeholder="Search diagnoses or specialties..." aria-label="Search cases">
+    </div>
+    <div class="chips" id="mode-filters" role="group" aria-label="Filter cases by status or duration"></div>
+    <div class="chips" id="filters" role="group" aria-label="Filter cases by specialty"></div>
+    <div class="shelf" id="shelf"></div>
+    <div class="note"><b>Study notes, not official keys.</b> These cases are written from standard US clinical management and are not official USMLE answer keys. Always pair them with a question bank and the official practice software on usmle.org.</div>
+  </section>
+
+  <section id="mnemonics">
+    <h2>High-Yield CCS Order Mnemonics &amp; Templates</h2>
+    <p class="hint">Dump these onto your scratch sheet during the 6-minute CCS tutorial (or keep them in the simulator's Scratchpad) so you never drop routine stabilization, workup, or 2-minute wrap-up points.</p>
+    <div class="mnem-grid">
+      <div class="mnem">
+        <h3>VOMICAA · Unstable Patient</h3>
+        <p class="hint">Order before full history/PE in crashing ED/ICU patients:</p>
+        <ul>
+          <li><b>V</b> — Vital signs (q15–30 min)</li>
+          <li><b>O</b> — Oxygen &amp; pulse oximetry</li>
+          <li><b>M</b> — Emergency Meds (epi, aspirin, naloxone, lorazepam)</li>
+          <li><b>I</b> — IV access (two large-bore) &amp; IV fluids</li>
+          <li><b>C</b> — Cardiac monitor / telemetry</li>
+          <li><b>A</b> — AccuCheck (fingerstick glucose)</li>
+          <li><b>A</b> — ABG / Analgesia / Antipyretics</li>
+        </ul>
+      </div>
+      <div class="mnem">
+        <h3>CUBE T3 · Baseline Workup</h3>
+        <p class="hint">Standard low-risk panel for undifferentiated presentations:</p>
+        <ul>
+          <li><b>C</b> — CBC, CMP/BMP, Chest X-ray</li>
+          <li><b>U</b> — Urinalysis (and urine culture if febrile)</li>
+          <li><b>B</b> — Beta-hCG (mandatory in all reproductive-age women!)</li>
+          <li><b>E</b> — ECG, 12-lead</li>
+          <li><b>T3</b> — Troponin, TSH, Toxicology screen</li>
+        </ul>
+      </div>
+      <div class="mnem">
+        <h3>AID LUV Tubes · Admission</h3>
+        <p class="hint">When moving a patient to the Inpatient Ward or ICU:</p>
+        <ul>
+          <li><b>A</b> — Activity (bed rest vs. as tolerated, HOB 30°)</li>
+          <li><b>I</b> — IV fluids / Isolation precautions (airborne, droplet, contact)</li>
+          <li><b>D</b> — Diet (NPO if surgical/dysphagia, clear liquids, diabetic)</li>
+          <li><b>L</b> — LMWH / enoxaparin DVT prophylaxis</li>
+          <li><b>U</b> — Urine output / strict I&amp;O monitoring</li>
+          <li><b>V</b> — Vital signs &amp; serial lab checks (q2h BMP, q1h glucose)</li>
+          <li><b>Tubes</b> — Foley catheter, NG suction, chest tube if indicated</li>
+        </ul>
+      </div>
+      <div class="mnem">
+        <h3>P-MIST &amp; SASS · 2-Min Screen</h3>
+        <p class="hint">High-yield "free points" before clicking Exit Case:</p>
+        <ul>
+          <li><b>P-MIST (Vaccines):</b> Pneumococcal, Meningococcal, Influenza, Shingles, Tdap/tetanus</li>
+          <li><b>Screenings:</b> Mammogram, Pap/HPV, Colonoscopy, Lipids, A1c, HIV, DEXA (age/sex appropriate)</li>
+          <li><b>SASS (Counseling):</b> Smoking cessation, Alcohol moderation, Safe sex/contraception, Seatbelt/safety</li>
+          <li><b>Wrap-up:</b> Medication compliance, return precautions, cancel inpatient orders, book follow-up</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="primum">
+    <h2>Running a Case in Primum, Click by Click</h2>
+    <p>Adapted from USMLE's official "Inside Step 3 CCS" software walkthrough:</p>
+    <ol>
+      <li><b>Start screen:</b> Displays the maximum real time (10 or 20 minutes). Part of this time is reserved for the final 2-minute wrap-up screen.</li>
+      <li><b>Initial screens:</b> Read the Introduction, Vital Signs, and Initial History. You cannot type free-form questions; all initial history is given upfront.</li>
+      <li><b>Review existing orders:</b> Open Review Chart or Write Orders to see active medications and cancel anything inappropriate.</li>
+      <li><b>Order focused exam:</b> Click Interval History / PE and check relevant body systems. Each checked part costs simulated time—use focused exams in unstable patients.</li>
+      <li><b>Enter orders:</b> Type one at a time or enter a list pressing Enter between lines. Both abbreviations (<code>CBC</code>) and full names work. Confirm route/frequency (no doses needed).</li>
+      <li><b>Advance the clock:</b> Nothing happens until you advance simulated time. Use "With next available result" in acute cases so you never overshoot a clinical deterioration.</li>
+      <li><b>Adjust location:</b> Transfer unstable patients to ED/ICU promptly and discharge stable patients home before exiting.</li>
+      <li><b>Early case ending:</b> If the patient stabilizes after definitive management, Primum often ends the case early and jumps straight to the 2-minute screen—this is usually a good sign.</li>
+      <li><b>Final 2-minute screen:</b> Add counseling, vaccines, preventive screening, consults, or follow-up appointments, and cancel orders that should not continue. Exams, location changes, and pending results are locked.</li>
+    </ol>
+  </section>
+
+  <section id="format">
+    <h2>Step 3 Day 2 Exam Format</h2>
+    <div class="facts">
+      <div><b>13 to 14</b><span>CCS cases on Day 2</span></div>
+      <div><b>10 or 20 min</b><span>max real time per case</span></div>
+      <div><b>6 min</b><span>CCS tutorial before cases</span></div>
+      <div><b>180 MCQs</b><span>9 blocks × 20 items earlier on Day 2</span></div>
+    </div>
+    <p>Verified against official USMLE Step 3 content guidelines on usmle.org. Confirm exact block counts on usmle.org shortly before your exam date.</p>
+  </section>
+
+  <section id="scoring">
+    <h2>How CCS Is Scored (USMLE's Six Domains)</h2>
+    <blockquote>The timing and sequencing of indicated actions, as well as the commission of actions that are not indicated or are potentially harmful, are aggregated in your evaluation.</blockquote>
+    <blockquote>Seemingly correct management decisions made in an incorrect sequence or after a delay in simulated time may receive no credit.</blockquote>
+    <blockquote>If you order something that is unnecessary and excessive, your score will decrease.</blockquote>
+    <p>Official USMLE sample case feedback evaluates six domains: <b>diagnosis, therapy, monitoring, timing, sequencing, and location</b>.</p>
+  </section>
+
+  <section id="sources" class="sources">
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://www.usmle.org/step-exams/step-3/step-3-exam-content">USMLE: Step 3 exam content</a></li>
+      <li><a href="https://www.usmle.org/step-3-test-question-formats/computer-based-case-simulations">USMLE: Computer-based Case Simulations</a></li>
+      <li><a href="https://www.usmle.org/step-3-sample-test-questions">USMLE: Step 3 sample test questions &amp; official Primum practice software</a></li>
+      <li><a href="https://www.roshreview.com/blog/cracking-the-ccs-cases-preparing-for-usmle-step-3/">Rosh Review: Cracking the CCS cases</a></li>
+      <li><a href="https://residencyadvisor.com/resources/usmle-step3-prep/step-3-ccs-cases-high-yield-orders-and-timing-for-acute-scenarios">Residency Advisor: High-yield orders and timing</a></li>
+    </ul>
+  </section>
+
+  <footer>Step 3 CCS Casebook · Shares case data, theme, and progress directly with the Simulator.</footer>
+</div>
+
+<script>
+const CATS = {
+  heart: ["Heart", 350], lungs: ["Lungs & Airway", 200], abdomen: ["Abdomen", 28],
+  brain: ["Brain & Neuro", 265], hormones: ["Endocrine", 48], women: ["OB/GYN", 320],
+  kidney: ["Renal & GU", 120], children: ["Pediatrics", 155], infection: ["Infectious Disease", 80],
+  tox: ["Psych & Tox", 180], blood: ["Heme & MSK", 230]
+};
+const UK_MIGRATE = {
+  "Acute ischaemic stroke": "Acute ischemic stroke",
+  "Subarachnoid haemorrhage": "Subarachnoid hemorrhage",
+  "Iron deficiency anaemia in an older adult": "Iron deficiency anemia in an older adult",
+  "Transient ischaemic attack": "Transient ischemic attack",
+  "Epidural haematoma": "Epidural hematoma",
+  "Hyperosmolar hyperglycaemic state": "Hyperosmolar hyperglycemic state",
+  "Hypoglycaemia": "Hypoglycemia",
+  "Hypercalcaemia of malignancy": "Hypercalcemia of malignancy",
+  "Severe hyperkalaemia": "Severe hyperkalemia",
+  "Severe hyponatraemia": "Severe hyponatremia",
+  "Postpartum haemorrhage": "Postpartum hemorrhage",
+  "Necrotising fasciitis": "Necrotizing fasciitis"
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const hue = c => 'style="--h:' + CATS[c][1] + '"';
+
+// Unified theme toggle (shared with index.html)
+const THEMES = ["auto", "light", "dark"];
+let theme = localStorage.getItem("ccs-theme") || "auto";
+function applyTheme() {
+  if (theme === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", theme);
+  $("theme-btn").textContent = "Theme: " + theme[0].toUpperCase() + theme.slice(1);
+  try { localStorage.setItem("ccs-theme", theme); } catch (e) {}
+}
+applyTheme();
+$("theme-btn").onclick = () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]; applyTheme(); };
+
+// Unified progress storage (shared with index.html)
+let prog = {};
+function loadProg() {
+  try {
+    const v2 = JSON.parse(localStorage.getItem("ccs-progress-v2") || "null");
+    if (v2 && typeof v2 === "object") { prog = v2; return; }
+    const oldSim = JSON.parse(localStorage.getItem("ccs-sim-status") || "{}") || {};
+    const oldBook = JSON.parse(localStorage.getItem("ccs-status") || "{}") || {};
+    const merged = Object.assign({}, oldBook, oldSim);
+    Object.keys(merged).forEach(k => {
+      const nk = UK_MIGRATE[k] || k;
+      prog[nk] = { st: merged[k], attempts: 1, first: null, best: null, last: null };
+    });
+    saveProg();
+  } catch (e) { prog = {}; }
+}
+function saveProg() { try { localStorage.setItem("ccs-progress-v2", JSON.stringify(prog)); } catch (e) {} }
+function getRec(t) { return prog[t] || null; }
+function setStatus(t, st) {
+  const r = prog[t] || { st: null, attempts: 0, first: null, best: null, last: null };
+  r.st = st; prog[t] = r; saveProg();
+}
+
+let CASES = [], cur = 0, filter = "all", modeFilter = "all", searchQ = "";
+
+function drawProgress() {
+  const d = CASES.filter(c => getRec(c.t)?.st === "done").length;
+  const r = CASES.filter(c => getRec(c.t)?.st === "review").length;
+  $("prog-text").textContent = d + " / " + CASES.length + " done" + (r ? " · " + r + " to review" : "");
+  $("bar-d").style.width = (100 * d / Math.max(1, CASES.length)) + "%";
+  $("bar-r").style.width = (100 * r / Math.max(1, CASES.length)) + "%";
+}
+
+function drawFilters() {
+  const modes = [
+    ["all", "All (" + CASES.length + ")"], ["sample", "USMLE Samples"], ["hy", "High-Yield"],
+    ["open", "Unstarted"], ["review", "To review"], ["done", "Done"],
+    ["ed", "Emergency"], ["office", "Office"], ["ward", "Inpatient Ward"],
+    ["m10", "10 min"], ["m20", "20 min"]
+  ];
+  $("mode-filters").innerHTML = modes.map(([k, l]) =>
+    '<button type="button" data-mf="' + k + '" aria-pressed="' + (modeFilter === k) + '">' + l + '</button>'
+  ).join("");
+  const items = [["all", "All specialties", null]].concat(Object.keys(CATS).map(k => [k, CATS[k][0], k]));
+  $("filters").innerHTML = items.map(([k, l, c]) =>
+    '<button type="button" data-f="' + k + '" ' + (c ? 'class="hue" ' + hue(c) : '') + ' aria-pressed="' + (filter === k) + '">' + l + '</button>'
+  ).join("");
+}
+
+function drawShelf() {
+  const q = searchQ.trim().toLowerCase();
+  const show = CASES.map((c, i) => [c, i]).filter(([c]) => {
+    const st = getRec(c.t)?.st;
+    if (filter !== "all" && c.c !== filter) return false;
+    if (modeFilter === "sample" && !/USMLE sample/i.test(c.o || "")) return false;
+    if (modeFilter === "hy" && !c.hy) return false;
+    if (modeFilter === "open" && st) return false;
+    if (modeFilter === "review" && st !== "review") return false;
+    if (modeFilter === "done" && st !== "done") return false;
+    if (modeFilter === "ed" && c.s !== "Emergency") return false;
+    if (modeFilter === "office" && c.s !== "Office") return false;
+    if (modeFilter === "ward" && c.s !== "Inpatient ward") return false;
+    if (modeFilter === "m10" && c.min !== 10) return false;
+    if (modeFilter === "m20" && c.min !== 20) return false;
+    if (q && !c.t.toLowerCase().includes(q) && !CATS[c.c][0].toLowerCase().includes(q) && !c.cue.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  $("shelf").innerHTML = show.length ? show.map(([c, i]) => {
+    const rec = getRec(c.t), st = rec?.st;
+    return '<button type="button" class="tile hue" ' + hue(c.c) + ' data-i="' + i + '" aria-current="' + (i === cur) + '">' +
+      '<div class="t-meta"><span>' + CATS[c.c][0] + '</span><span>' + (c.hy ? 'HY · ' : '') + (c.min || 10) + 'm</span></div>' +
+      '<b>' + esc(c.t) + '</b>' +
+      '<div class="t-foot"><em class="' + (st === "done" ? "d" : st === "review" ? "r" : "n") + '">' + (st === "done" ? "Done" : st === "review" ? "Review" : c.s) + '</em>' +
+      (rec && rec.best !== null ? '<span class="sc">Sim ' + rec.best + '%</span>' : '') + '</div></button>';
+  }).join("") : '<p class="hint">No cases match these filters.</p>';
+}
+
+function openCase(i, scroll) {
+  cur = i; const c = CASES[i];
+  const opts = shuffle([c.f].concat(c.w));
+  const picks = shuffle(c.k.map(k => [k, 1]).concat(c.x.map(x => [x[0], 0])));
+  const seqHtml = c.seq && c.seq.length
+    ? '<div class="fb mid"><b>Critical Sequence Rule' + (c.seq.length > 1 ? 's' : '') + ':</b><ul>' + c.seq.map(s => '<li>' + esc(s[2]) + '</li>').join("") + '</ul></div>'
+    : '';
+
+  $("player").innerHTML =
+    '<article class="player hue" ' + hue(c.c) + '>' +
+    '<div class="top"><div class="badge-row"><span class="tag">' + CATS[c.c][0] + ' · ' + c.s + (c.o ? ' · ' + esc(c.o) : '') + '</span>' +
+    '<span class="badge">' + (c.min || 10) + ' min</span>' + (c.hy ? '<span class="badge hy">High-Yield</span>' : '') +
+    (c.disp ? '<span class="badge">Target: ' + esc(c.disp.join(" / ")) + '</span>' : '') + '</div>' +
+    '<h3>' + esc(c.t) + '</h3><p>' + esc(c.cue) + '</p><div class="vitals">' + esc(c.v) + '</div></div>' +
+    '<div><h4><span class="stepno">1</span>Pick the immediate priority</h4><div class="opts" id="opts">' + opts.map(o => '<button type="button" data-ok="' + (o === c.f ? 1 : 0) + '">' + esc(o) + '</button>').join("") + '</div><div id="fb1"></div></div>' +
+    '<div><h4><span class="stepno">2</span>Build the order sheet</h4><p class="hint">Select every indicated order (' + c.k.length + ' belong on the sheet; the rest are harmful or unnecessary).</p><div class="picks" id="picks">' + picks.map(p => '<button type="button" aria-pressed="false" data-k="' + p[1] + '">' + esc(p[0]) + '</button>').join("") + '</div><button type="button" class="act" id="check">Check Orders</button><div id="fb2"></div></div>' +
+    '<div><h4><span class="stepno">3</span>Model order sheet &amp; sequence rules</h4><button type="button" class="act ghost" id="reveal">Reveal Model Sheet</button><div id="sheet" hidden>' + seqHtml + '<dl class="sheet">' + c.rows.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join("") + '</dl></div></div>' +
+    '<div class="row"><button type="button" class="act" id="done">Mark Done &amp; Next</button><button type="button" class="act ghost" id="again">Review Again</button><a class="act ghost" href="index.html?case=' + i + '">Run in Simulator →</a><button type="button" class="act ghost" id="next">Next Case</button><button type="button" class="act ghost" id="rand">Random</button></div>' +
+    '</article>';
+
+  $("opts").onclick = e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    const ok = b.dataset.ok === "1";
+    $("opts").querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.ok === "1") x.classList.add("ok"); });
+    if (!ok) b.classList.add("no");
+    $("fb1").innerHTML = '<p class="fb ' + (ok ? "good" : "poor") + '"><b>' + (ok ? "Correct. " : "Not this one. ") + '</b>' + esc(c.y) + '</p>';
+  };
+  $("picks").onclick = e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+  };
+  $("check").onclick = () => {
+    let hit = 0, bad = 0;
+    $("picks").querySelectorAll("button").forEach(b => {
+      const on = b.getAttribute("aria-pressed") === "true", key = b.dataset.k === "1";
+      b.disabled = true;
+      if (key && on) { hit++; b.classList.add("ok"); }
+      else if (key) b.classList.add("miss");
+      else if (on) { bad++; b.classList.add("no"); }
+    });
+    $("check").hidden = true;
+    const cls = bad ? "poor" : hit === c.k.length ? "good" : "mid";
+    $("fb2").innerHTML = '<div class="fb ' + cls + '"><b>' + hit + ' of ' + c.k.length + ' key orders' + (bad ? ', ' + bad + ' harmful/unneeded' : '') + '.</b> Green = right, dashed amber = missed, red = trap.<ul>' + c.x.map(x => '<li><b>' + esc(x[0]) + ':</b> ' + esc(x[1]) + '</li>').join("") + '</ul></div>';
+  };
+  $("reveal").onclick = () => { $("sheet").hidden = false; $("reveal").hidden = true; };
+  $("done").onclick = () => { setStatus(c.t, "done"); drawProgress(); drawShelf(); openCase((cur + 1) % CASES.length, true); };
+  $("again").onclick = () => { setStatus(c.t, "review"); drawProgress(); drawShelf(); openCase((cur + 1) % CASES.length, true); };
+  $("next").onclick = () => openCase((cur + 1) % CASES.length, true);
+  $("rand").onclick = () => { let n; do { n = Math.floor(Math.random() * CASES.length); } while (n === cur && CASES.length > 1); openCase(n, true); };
+  drawShelf();
+  if (scroll) $("practice").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+
+$("filters").onclick = e => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.f; drawFilters(); drawShelf(); };
+$("mode-filters").onclick = e => { const b = e.target.closest("button"); if (!b) return; modeFilter = b.dataset.mf; drawFilters(); drawShelf(); };
+$("search-box").oninput = e => { searchQ = e.target.value; drawShelf(); };
+$("shelf").onclick = e => { const b = e.target.closest(".tile"); if (b) openCase(+b.dataset.i, true); };
+$("reset").onclick = () => {
+  if (!confirm("Reset all saved progress (synced with Simulator)?")) return;
+  prog = {}; saveProg(); drawProgress(); drawShelf();
+};
+
+loadProg();
+fetch("cases.json").then(r => r.json()).then(a => {
+  CASES = a;
+  $("n-cases").textContent = CASES.length;
+  drawFilters(); drawProgress();
+  const first = CASES.findIndex(c => !getRec(c.t)?.st);
+  openCase(first < 0 ? 0 : first, false);
+}).catch(() => {
+  $("player").innerHTML = '<p class="note"><b>Cases did not load.</b> Open this page via a local web server (<code>python3 -m http.server 8000</code>).</p>';
+  $("prog-text").textContent = "No cases loaded";
+});
+</script>
+</body>
+</html>

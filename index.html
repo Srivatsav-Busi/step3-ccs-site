@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Step 3 CCS Simulator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #f3f6f7; --surface: #ffffff; --ink: #14262b; --muted: #52666c; --line: #d3dde0;
+  --accent: #0b6b74; --L: 36%; --Ls: 94%; --Lm: 82%;
+  --good: #12703f; --good-soft: #dcf3e5; --bad: #a8271c; --bad-soft: #fbe2df; --warn: #8a5a00; --warn-soft: #fbf0d6;
+  --display: "Space Grotesk", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1b1e; --surface: #17272b; --ink: #e4eeef; --muted: #9fb3b8; --line: #2c4146;
+  --accent: #6fd0d6; --L: 74%; --Ls: 19%; --Lm: 32%;
+  --good: #6fd69a; --good-soft: #143524; --bad: #ff9488; --bad-soft: #43201c; --warn: #f0c060; --warn-soft: #3a2f12; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1b1e; --surface: #17272b; --ink: #e4eeef; --muted: #9fb3b8; --line: #2c4146;
+  --accent: #6fd0d6; --L: 74%; --Ls: 19%; --Lm: 32%;
+  --good: #6fd69a; --good-soft: #143524; --bad: #ff9488; --bad-soft: #43201c; --warn: #f0c060; --warn-soft: #3a2f12; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 1.5rem 4rem; }
+.page { max-width: 62rem; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; font-weight: 600; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.45rem); } h2 { font-size: 1.35rem; } h3 { font-size: 1.25rem; } h4 { font-size: .98rem; }
+p { margin: 0; } a { color: var(--accent); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; } button:disabled { cursor: default; opacity: .48; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+section { display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
+.eyebrow, .tag { font-family: var(--mono); font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--muted); font-size: 1rem; max-width: 46rem; }
+.hue { --c: hsl(var(--h) 62% var(--L)); --cs: hsl(var(--h) 70% var(--Ls)); --cm: hsl(var(--h) 55% var(--Lm)); }
+.hint { font-size: .86rem; color: var(--muted); }
+ul, ol { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: .32rem; max-width: 48rem; }
+
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.pill-btn { background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: .3rem .75rem; font-size: .82rem; font-weight: 500; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: .35rem; }
+.pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+.pill-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+.progress, .examrow { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .9rem; font-size: .88rem; }
+.bar { flex: 1 1 11rem; height: .6rem; background: var(--line); border-radius: 999px; overflow: hidden; display: flex; }
+.bar i { display: block; height: 100%; } .bar .d { background: var(--good); } .bar .r { background: var(--warn); }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; font-size: .86rem; }
+
+/* Analytics dashboard */
+.analytics { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 1rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; }
+.stat-card { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .65rem .8rem; }
+.stat-card b { display: block; font-family: var(--display); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.stat-card span { font-size: .78rem; color: var(--muted); }
+.spec-bars { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .45rem 1rem; }
+.spec-row { display: flex; flex-direction: column; gap: .18rem; font-size: .82rem; }
+.spec-row .sr-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .76rem; }
+.spec-row .sr-track { height: .45rem; background: var(--line); border-radius: 999px; overflow: hidden; }
+.spec-row .sr-fill { height: 100%; background: var(--c); border-radius: 999px; }
+
+/* Simulator card */
+.sim { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.sim > * { padding: .95rem 1.15rem; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: .65rem; min-width: 0; }
+.sim > :last-child { border-bottom: 0; }
+.sim .tag { color: var(--c); }
+.top { background: var(--cs); }
+.badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.badge { font-family: var(--mono); font-size: .7rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: .15rem .48rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--cm); color: var(--c); }
+.badge.hy { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.badge.good { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.badge.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+
+.vitals { font-family: var(--mono); font-size: .88rem; border: 1px dashed var(--c); border-radius: 6px; padding: .55rem .8rem; background: var(--surface); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; }
+.vitals.good { border-color: var(--good); background: var(--good-soft); }
+.vitals.bad { border-color: var(--bad); background: var(--bad-soft); }
+.strip { flex-direction: row !important; flex-wrap: wrap; align-items: center; gap: .5rem 1.35rem !important; background: var(--cs); font-family: var(--mono); font-size: .83rem; }
+.strip b { font-weight: 600; color: var(--c); margin-right: .3rem; text-transform: uppercase; font-size: .7rem; letter-spacing: .05em; }
+.strip .low { color: var(--bad); font-weight: 600; }
+.strip .pausebtn { margin-left: auto; background: var(--surface); border: 1px solid var(--cm); border-radius: 6px; padding: .2rem .55rem; font-size: .76rem; color: var(--ink); }
+
+.tools { flex-direction: row !important; flex-wrap: wrap; gap: .45rem !important; }
+.tools button, .act { background: var(--bg); border: 1.5px solid var(--line); padding: .46rem .78rem; border-radius: 8px; font-size: .88rem; font-weight: 500; }
+.tools button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--bg); }
+.tools button:hover:not(:disabled) { border-color: var(--c); }
+.act { align-self: flex-start; }
+.act.main { background: var(--c); border-color: var(--c); color: var(--bg); font-weight: 600; }
+.act.sm { padding: .34rem .62rem; font-size: .82rem; }
+.act.warn { border-color: var(--warn); color: var(--warn); background: var(--warn-soft); }
+
+.pane { background: var(--bg); }
+.pane-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.pane input[type="text"], .pane textarea { background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: .52rem .75rem; width: 100%; }
+.pane textarea { min-height: 5.5rem; font-family: var(--mono); font-size: .86rem; resize: vertical; }
+.cat-bar { display: flex; flex-wrap: wrap; gap: .32rem; }
+.cat-bar button { font-size: .75rem; font-family: var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .58rem; color: var(--muted); }
+.cat-bar button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--bg); }
+
+.sug-list { display: flex; flex-direction: column; gap: .25rem; max-height: 15rem; overflow-y: auto; }
+.sug-item { display: flex; align-items: center; justify-content: space-between; gap: .6rem; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 7px; padding: .42rem .7rem; font-size: .88rem; width: 100%; }
+.sug-item:hover, .sug-item.hl { border-color: var(--c); background: var(--cs); }
+.sug-meta { font-family: var(--mono); font-size: .73rem; color: var(--muted); white-space: nowrap; }
+
+.opts, .row { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.sim > .row { flex-direction: row; }
+.opts button { text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: .5rem .75rem; font-size: .9rem; flex: 1 1 15rem; min-width: 0; }
+.opts button:hover:not(:disabled) { border-color: var(--c); }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: .35rem .9rem; font-size: .9rem; }
+.checks label { display: flex; gap: .4rem; align-items: center; cursor: pointer; }
+button.ok { background: var(--good-soft); border-color: var(--good); opacity: 1; }
+button.no { background: var(--bad-soft); border-color: var(--bad); opacity: 1; }
+.fb { font-size: .91rem; padding: .6rem .85rem; border-radius: 8px; }
+.fb.good { background: var(--good-soft); } .fb.poor { background: var(--bad-soft); } .fb.mid { background: var(--warn-soft); }
+
+/* EHR Chart Tabs */
+.ehr-tabs { display: flex; flex-wrap: wrap; gap: .35rem; border-bottom: 1px solid var(--line); padding-bottom: .55rem; }
+.ehr-tabs button { background: var(--bg); border: 1.5px solid var(--line); border-radius: 7px; padding: .35rem .7rem; font-size: .83rem; font-weight: 500; display: inline-flex; align-items: center; gap: .35rem; }
+.ehr-tabs button[aria-selected="true"] { background: var(--c); border-color: var(--c); color: var(--bg); }
+.ehr-tabs .cnt { font-family: var(--mono); font-size: .72rem; opacity: .85; }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .84rem; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; color: var(--c); padding: .32rem .55rem .32rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: .42rem .55rem .42rem 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
+td.x button { background: none; border: 0; color: var(--bad); padding: 0; text-decoration: underline; font-size: .8rem; }
+.log { list-style: none; padding: 0; gap: 0; max-width: none; font-size: .87rem; }
+.log li { padding: .45rem 0; border-bottom: 1px dashed var(--line); display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .6rem; }
+.log time { font-family: var(--mono); color: var(--c); font-size: .78rem; }
+.log .up { font-weight: 600; }
+.pe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .5rem; }
+.pe-card { background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: .5rem .7rem; font-size: .85rem; }
+.pe-card b { display: block; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; color: var(--c); margin-bottom: .15rem; }
+
+/* Score report */
+.score-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem 1.2rem; }
+.score { font-family: var(--display); font-size: 2.3rem; font-weight: 700; color: var(--c); line-height: 1; }
+.domains { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem; }
+.dom { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .65rem; }
+.dom span { display: block; font-family: var(--mono); font-size: .7rem; text-transform: uppercase; color: var(--muted); }
+.dom b { font-family: var(--display); font-size: 1.05rem; }
+.dom.good b { color: var(--good); } .dom.mid b { color: var(--warn); } .dom.bad b { color: var(--bad); }
+
+.res { list-style: none; padding: 0; max-width: none; font-size: .9rem; }
+.res li { padding-left: 1.8rem; position: relative; }
+.res li::before { position: absolute; left: 0; font-family: var(--mono); font-weight: 600; font-size: .8rem; }
+.res .y::before { content: "OK"; color: var(--good); } .res .n::before { content: "--"; color: var(--warn); } .res .b::before { content: "XX"; color: var(--bad); }
+.sheet { display: grid; grid-template-columns: 7rem minmax(0, 1fr); font-size: .86rem; margin: 0; }
+.sheet dt { font-family: var(--mono); font-size: .73rem; letter-spacing: .05em; text-transform: uppercase; color: var(--c); padding: .5rem .5rem .5rem 0; border-top: 1px dashed var(--line); }
+.sheet dd { margin: 0; font-family: var(--mono); padding: .5rem 0; border-top: 1px dashed var(--line); }
+.sheet dt:first-of-type, .sheet dt:first-of-type + dd { border-top: 0; }
+details.rep { border: 1px solid var(--cm); border-left: 6px solid var(--c); border-radius: 8px; background: var(--cs); }
+details.rep summary { cursor: pointer; padding: .6rem .8rem; display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; }
+details.rep summary b { font-family: var(--display); flex: 1 1 12rem; }
+details.rep summary span { font-family: var(--mono); font-size: .83rem; color: var(--c); }
+details.rep .in { background: var(--surface); padding: .9rem; display: flex; flex-direction: column; gap: .85rem; border-top: 1px solid var(--cm); }
+.replist { display: flex; flex-direction: column; gap: .5rem; }
+
+/* Shelf & filters */
+.shelf-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.shelf-controls input[type="search"] { flex: 1 1 14rem; background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: .42rem .75rem; font-size: .9rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips button { font-size: .82rem; font-weight: 500; background: var(--cs, var(--surface)); border: 1.5px solid var(--cm, var(--line)); color: var(--c, var(--ink)); padding: .26rem .68rem; border-radius: 999px; }
+.chips button[aria-pressed="true"] { background: var(--c, var(--ink)); border-color: var(--c, var(--ink)); color: var(--bg); }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .55rem; }
+.tile { text-align: left; background: var(--cs); border: 1.5px solid var(--cm); border-left: 6px solid var(--c); border-radius: 8px; padding: .55rem .72rem; display: flex; flex-direction: column; gap: .18rem; min-width: 0; }
+.tile[aria-current="true"] { background: var(--surface); border-color: var(--c); box-shadow: 0 0 0 2px var(--c); }
+.tile b { font-family: var(--display); font-weight: 600; font-size: .94rem; }
+.tile .t-meta { display: flex; justify-content: space-between; align-items: center; gap: .3rem; font-size: .71rem; font-family: var(--mono); color: var(--c); text-transform: uppercase; letter-spacing: .04em; }
+.tile .t-foot { display: flex; justify-content: space-between; align-items: center; font-size: .76rem; }
+.tile em { font-style: normal; } .tile em.d { color: var(--good); font-weight: 600; } .tile em.r { color: var(--warn); font-weight: 600; } .tile em.n { color: var(--muted); }
+.tile .sc { font-family: var(--mono); font-weight: 600; font-size: .75rem; color: var(--ink); }
+
+.note { background: var(--warn-soft); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; font-size: .9rem; }
+.note b { color: var(--warn); }
+footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+@media (max-width: 34rem) {
+  .sheet { grid-template-columns: 1fr; } .sheet dd { border-top: 0; padding-top: 0; }
+  .log li { grid-template-columns: 1fr; gap: .1rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header style="display:flex;flex-direction:column;gap:.75rem">
+    <div class="topbar">
+      <span class="eyebrow">USMLE Step 3 · Primum-Style CCS Practice</span>
+      <div class="nav-links">
+        <a class="pill-btn" href="casebook.html">Casebook &amp; Mnemonics</a>
+        <button type="button" class="pill-btn" id="stats-toggle" aria-expanded="false">Analytics</button>
+        <button type="button" class="pill-btn" id="theme-btn" title="Switch light/dark theme">Theme: Auto</button>
+      </div>
+    </div>
+    <h1>Step 3 CCS Simulator</h1>
+    <p class="lede">Practice <span id="n-cases">140</span> clinical cases with atomic US orders, abbreviation shortcuts, focused organ-system exams, granular clock control, live vitals trends, early case stabilization, and 6-domain Step 3 scoring.</p>
+    <div class="progress">
+      <span id="prog-text">Loading cases...</span>
+      <div class="bar" aria-hidden="true"><i class="d" id="bar-d"></i><i class="r" id="bar-r"></i></div>
+      <button type="button" class="linkbtn" id="export-btn">Export</button>
+      <button type="button" class="linkbtn" id="import-btn">Import</button>
+      <input type="file" id="import-file" accept=".json" hidden>
+      <button type="button" class="linkbtn" id="reset">Reset</button>
+    </div>
+    <div class="analytics" id="analytics" hidden></div>
+    <div class="examrow">
+      <button type="button" class="act main hue" style="--h:190" id="exam-btn">Start Exam Mode (13 cases)</button>
+      <span class="hint" id="exam-hint">13 mixed 10- and 20-minute cases back to back, timed, no hints or feedback until the end.</span>
+    </div>
+  </header>
+
+  <section id="desk"><div id="sim" aria-live="polite"><p class="hint">Loading cases and order catalog...</p></div></section>
+
+  <section id="shelf-sec">
+    <div class="topbar">
+      <h2>Case Library</h2>
+      <div class="nav-links">
+        <button type="button" class="pill-btn" id="blind-btn" aria-pressed="true">Blind Mode: On</button>
+      </div>
+    </div>
+    <div class="shelf-controls">
+      <input type="search" id="search-box" placeholder="Search cases (or turn Blind Mode off to search all diagnoses)..." aria-label="Search cases">
+    </div>
+    <div class="chips" id="mode-filters" role="group" aria-label="Filter cases by status, setting, or duration"></div>
+    <div class="chips" id="filters" role="group" aria-label="Filter cases by specialty"></div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <section>
+    <h2>How this simulator matches Step 3 Primum CCS</h2>
+    <ul>
+      <li><b>Atomic US order catalog &amp; shortcuts:</b> Type standard abbreviations (<code>cxr</code>, <code>ekg</code>, <code>o2</code>, <code>ivf</code>, <code>npo</code>, <code>cbc</code>, <code>bmp</code>, <code>cmp</code>, <code>ua</code>, <code>abg</code>, <code>ctpa</code>, <code>lp</code>, <code>hcg</code>) or paste multi-line batch orders. Trap orders are never spoiled in autocomplete.</li>
+      <li><b>Realistic turnaround &amp; granular clock:</b> Bedside interventions return in 2–5 minutes, labs in 15–45 minutes, imaging in 25–60 minutes, and cultures in 24 hours. Advance to the next result or by exact time increments (15m to 4w).</li>
+      <li><b>Focused physical exams &amp; live vitals:</b> Select specific organ systems (2 simulated min each). Vitals update dynamically in the banner and Vitals Trend tab as the patient responds to treatment.</li>
+      <li><b>Automatic early case completion:</b> Just like real Primum, once the patient stabilizes after completing key workup and definitive management, advancing the clock triggers the 2-minute wrap-up screen early.</li>
+      <li><b>6-domain practice score:</b> Evaluates key orders, focused exam, location/disposition, timing &amp; sequencing, 2-minute preventive/follow-up care, and harmful/contraindicated orders.</li>
+    </ul>
+    <div class="note"><b>Study tool, not official USMLE keys.</b> Cases, lab values, and model sheets are study notes for exam preparation, not official NBME/USMLE answer keys or medical advice. Practice the official software and 6 sample cases on <a href="https://www.usmle.org/step-3-sample-test-questions">usmle.org</a>.</div>
+    <p>Switch to the <a href="casebook.html">Step 3 CCS Casebook</a> for rapid-drill mode, high-yield mnemonics (<code>VOMICAA</code>, <code>CUBE T3</code>, <code>AID LUV Tubes</code>, <code>P-MIST / SASS</code>), and official format rules.</p>
+  </section>
+
+  <footer>Step 3 CCS Simulator · Progress and scores sync automatically with the Casebook on this device.</footer>
+</div>
+
+<script>
+const CATS = {
+  heart: ["Heart", 350], lungs: ["Lungs & Airway", 200], abdomen: ["Abdomen", 28],
+  brain: ["Brain & Neuro", 265], hormones: ["Endocrine", 48], kidney: ["Renal & GU", 120],
+  women: ["OB/GYN", 320], children: ["Pediatrics", 155], infection: ["Infectious Disease", 80],
+  tox: ["Psych & Tox", 180], blood: ["Heme & MSK", 230]
+};
+const LOCS = ["Office", "Emergency department", "Inpatient ward", "Intensive care unit", "Home"];
+const PE = ["Interval history", "General appearance", "Skin", "HEENT/Neck", "Chest/Lung", "CV", "Abdomen", "Genitourinary", "Extremities/Spine", "Neuro/Psych"];
+const PE_NORM = {
+  "General appearance": "Alert, oriented, in no acute distress.",
+  "Skin": "Warm, dry, intact; no rash, jaundice, or petechiae.",
+  "HEENT/Neck": "Normocephalic; pupils equal and reactive; pharynx clear; neck supple without JVD or lymphadenopathy.",
+  "Chest/Lung": "Clear to auscultation bilaterally; normal respiratory effort.",
+  "CV": "Regular rate and rhythm; normal S1/S2; no murmurs, rubs, or gallops.",
+  "Abdomen": "Soft, nontender, nondistended; normal bowel sounds; no rebound or guarding.",
+  "Genitourinary": "No costovertebral angle tenderness; external exam unremarkable.",
+  "Extremities/Spine": "No cyanosis, clubbing, or edema; full range of motion; pulses intact.",
+  "Neuro/Psych": "Cranial nerves II-XII intact; 5/5 strength; normal reflexes, sensation, and orientation."
+};
+const DEF = {
+  "cbc": "CBC: WBC 7,800/mm3, Hb 13.8 g/dL, platelets 240,000/mm3.",
+  "bmp": "BMP: Na 139, K 4.1, Cl 102, HCO3 24, BUN 14, creatinine 0.9, glucose 96 mg/dL.",
+  "cmp": "CMP: Na 139, K 4.1, Cl 102, HCO3 24, BUN 14, Cr 0.9, glucose 96, AST 24, ALT 22, ALP 72, total bilirubin 0.7.",
+  "ecg": "ECG: Normal sinus rhythm, no acute ST or T-wave changes.",
+  "chest x-ray": "Chest X-ray: Clear lungs, normal cardiomediastinal silhouette.",
+  "urinalysis": "Urinalysis: Clear, negative leukocyte esterase, negative nitrites, no blood.",
+  "troponin": "Troponin I: Below detection limit (<0.02 ng/mL).",
+  "pt/inr": "PT/INR 1.0, aPTT 28 sec.",
+  "lft": "LFT: AST 24, ALT 22, ALP 72, total bilirubin 0.7 mg/dL (normal).",
+  "lactate": "Lactate: 1.1 mmol/L (normal).",
+  "tsh": "TSH: 2.1 mIU/L (normal).",
+  "pregnancy": "Pregnancy test (hCG): Negative.",
+  "lipase": "Lipase: 32 U/L (normal).",
+  "glucose": "Glucose: 98 mg/dL.",
+  "blood culture": "Blood cultures: No growth to date.",
+  "ct head": "CT head without contrast: No acute hemorrhage, mass, or midline shift.",
+  "pulse oximetry": "Pulse oximeter placed; continuous SpO2 displayed in vitals.",
+  "cardiac monitor": "Continuous cardiac telemetry placed.",
+  "lipid": "Lipid panel: Total cholesterol 182, LDL 108, HDL 52, triglycerides 110 mg/dL.",
+  "hba1c": "HbA1c: 5.4% (normal).",
+  "esr": "ESR 12 mm/h, CRP 0.3 mg/dL (normal).",
+  "calcium": "Calcium 9.2, magnesium 2.0, phosphate 3.5 mg/dL (normal).",
+  "blood gas": "Blood gas: pH 7.40, PaCO2 40 mmHg, PaO2 92 mmHg, HCO3 24 mEq/L.",
+  "type and crossmatch": "Blood typed and crossmatched; 2 units ready.",
+  "consult": "Consultant notified and evaluating the patient. Continue active management.",
+  "iv access": "Peripheral IV access established.",
+  "large-bore": "Two 18-gauge large-bore IV lines established.",
+  "counseling": "Patient counseled and verbalized understanding.",
+  "vaccine": "Vaccine administered without adverse reaction.",
+  "follow-up": "Follow-up appointment scheduled."
+};
+const ORDER_CATS = ["All", "Monitoring & Support", "Labs", "Imaging", "Medications", "Procedures", "Consults", "Diet & Precautions", "Counseling & Prevention"];
+const UK_MIGRATE = {
+  "Acute ischaemic stroke": "Acute ischemic stroke",
+  "Subarachnoid haemorrhage": "Subarachnoid hemorrhage",
+  "Iron deficiency anaemia in an older adult": "Iron deficiency anemia in an older adult",
+  "Transient ischaemic attack": "Transient ischemic attack",
+  "Epidural haematoma": "Epidural hematoma",
+  "Hyperosmolar hyperglycaemic state": "Hyperosmolar hyperglycemic state",
+  "Hypoglycaemia": "Hypoglycemia",
+  "Hypercalcaemia of malignancy": "Hypercalcemia of malignancy",
+  "Severe hyperkalaemia": "Severe hyperkalemia",
+  "Severe hyponatraemia": "Severe hyponatremia",
+  "Postpartum haemorrhage": "Postpartum hemorrhage",
+  "Necrotising fasciitis": "Necrotizing fasciitis"
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const hue = c => 'style="--h:' + CATS[c][1] + '"';
+const pad = n => String(n).padStart(2, "0");
+const fmt = m => { const t = 540 + m; return "Day " + (Math.floor(t / 1440) + 1) + " @ " + pad(Math.floor(t % 1440 / 60)) + ":" + pad(t % 60); };
+const num = i => "Case " + pad(i + 1);
+const fmtDur = m => m >= 1440 ? Math.round(m / 1440) + "d" : m >= 60 ? Math.round(m / 60) + "h" : m + "m";
+
+let CASES = [], RES = {}, UPD = {}, ORDERS = [], ORDER_MAP = new Map();
+let S = null, E = null, timer = null;
+let filter = "all", modeFilter = "all", searchQ = "", blindMode = true;
+let orderCat = "All", batchMode = false, hlIdx = 0, currentSugs = [];
+let showAnalytics = false;
+
+// Unified synced progress storage (v2) with automatic legacy migration
+let prog = {};
+function loadProg() {
+  try {
+    const v2 = JSON.parse(localStorage.getItem("ccs-progress-v2") || "null");
+    if (v2 && typeof v2 === "object") { prog = v2; return; }
+    const oldSim = JSON.parse(localStorage.getItem("ccs-sim-status") || "{}") || {};
+    const oldBook = JSON.parse(localStorage.getItem("ccs-status") || "{}") || {};
+    const merged = Object.assign({}, oldBook, oldSim);
+    Object.keys(merged).forEach(k => {
+      const nk = UK_MIGRATE[k] || k;
+      prog[nk] = { st: merged[k], attempts: 1, first: null, best: null, last: null };
+    });
+    saveProg();
+  } catch (e) { prog = {}; }
+}
+function saveProg() { try { localStorage.setItem("ccs-progress-v2", JSON.stringify(prog)); } catch (e) {} }
+function getRec(t) { return prog[t] || null; }
+function recordScore(t, score, stOverride) {
+  const r = prog[t] || { st: null, attempts: 0, first: null, best: null, last: null };
+  if (score !== null) {
+    r.attempts = (r.attempts || 0) + 1;
+    if (r.first === null) r.first = score;
+    r.best = r.best === null ? score : Math.max(r.best, score);
+    r.last = score;
+  }
+  if (stOverride) r.st = stOverride;
+  else if (!r.st && score !== null) r.st = score >= 70 ? "done" : "review";
+  prog[t] = r;
+  saveProg();
+}
+
+// Theme management (shared with casebook.html)
+const THEMES = ["auto", "light", "dark"];
+let theme = localStorage.getItem("ccs-theme") || "auto";
+function applyTheme() {
+  if (theme === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", theme);
+  $("theme-btn").textContent = "Theme: " + theme[0].toUpperCase() + theme.slice(1);
+  try { localStorage.setItem("ccs-theme", theme); } catch (e) {}
+}
+applyTheme();
+$("theme-btn").onclick = () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]; applyTheme(); };
+
+// Scratchpad persistence
+let scratchText = "";
+try { scratchText = localStorage.getItem("ccs-scratchpad") || ""; } catch (e) {}
+function saveScratch(val) { scratchText = val; try { localStorage.setItem("ccs-scratchpad", val); } catch (e) {} }
+
+function orderMatchSet(names) {
+  const set = new Set();
+  names.forEach(n => set.add(n.toLowerCase()));
+  return set;
+}
+function hasOrder(orders, allowedList, onlyDone) {
+  const s = orderMatchSet(allowedList);
+  return orders.find(o => (!onlyDone || o.done) && s.has(o.n.toLowerCase()));
+}
+function resultText(name, c) {
+  const n = name.toLowerCase();
+  const obj = ORDER_MAP.get(n);
+  const searchTerms = [n].concat(obj ? obj.a.map(x => x.toLowerCase()) : []);
+  const pick = map => {
+    let hits = [];
+    for (const key of Object.keys(map)) {
+      if (searchTerms.some(st => st.includes(key) || key.includes(st) && st.length >= 4)) hits.push(key);
+    }
+    hits = hits.filter(k => !hits.some(j => j !== k && j.includes(k)));
+    return hits.map(k => map[k]);
+  };
+  const rObj = RES[c.t];
+  let out = rObj && rObj.res ? pick(rObj.res) : [];
+  if (!out.length) out = pick(DEF);
+  if (!out.length && obj) {
+    if (obj.cat === "Consults") return DEF.consult;
+    if (obj.cat === "Counseling & Prevention") return obj.r === "IM" || obj.r === "SubQ" ? DEF.vaccine : obj.r === "Scheduling" ? DEF["follow-up"] : DEF.counseling;
+  }
+  return out.length ? out.join(" ") : "Order carried out.";
+}
+function isDiagnosticOrder(name) {
+  const o = ORDER_MAP.get(name.toLowerCase());
+  return o && (o.cat === "Labs" || o.cat === "Imaging" || o.cat === "Procedures");
+}
+
+function drawProgress() {
+  const d = CASES.filter(c => getRec(c.t)?.st === "done").length;
+  const r = CASES.filter(c => getRec(c.t)?.st === "review").length;
+  const scored = CASES.map(c => getRec(c.t)).filter(x => x && x.best !== null);
+  const avg = scored.length ? Math.round(scored.reduce((a, x) => a + x.best, 0) / scored.length) : null;
+  $("prog-text").textContent = d + " / " + CASES.length + " done" + (r ? " · " + r + " review" : "") + (avg !== null ? " · Best avg " + avg + "%" : "");
+  $("bar-d").style.width = (100 * d / Math.max(1, CASES.length)) + "%";
+  $("bar-r").style.width = (100 * r / Math.max(1, CASES.length)) + "%";
+  if (showAnalytics) drawAnalytics();
+}
+function drawAnalytics() {
+  const box = $("analytics");
+  box.hidden = !showAnalytics;
+  if (!showAnalytics) return;
+  const recs = CASES.map(c => ({ c, r: getRec(c.t) }));
+  const scored = recs.filter(x => x.r && x.r.best !== null);
+  const firstAvg = scored.length ? Math.round(scored.reduce((a, x) => a + (x.r.first ?? x.r.best), 0) / scored.length) : "—";
+  const bestAvg = scored.length ? Math.round(scored.reduce((a, x) => a + x.r.best, 0) / scored.length) : "—";
+  const doneCnt = recs.filter(x => x.r?.st === "done").length;
+  const totAtt = recs.reduce((a, x) => a + (x.r?.attempts || 0), 0);
+  const specHtml = Object.keys(CATS).map(k => {
+    const items = recs.filter(x => x.c.c === k);
+    const sc = items.filter(x => x.r && x.r.best !== null);
+    const av = sc.length ? Math.round(sc.reduce((a, x) => a + x.r.best, 0) / sc.length) : 0;
+    const dn = items.filter(x => x.r?.st === "done").length;
+    return '<div class="spec-row hue" ' + hue(k) + '><div class="sr-top"><span>' + CATS[k][0] + ' (' + dn + '/' + items.length + ')</span><span>' + (sc.length ? av + '%' : '—') + '</span></div><div class="sr-track"><div class="sr-fill" style="width:' + av + '%"></div></div></div>';
+  }).join("");
+  box.innerHTML = '<h4>Performance Analytics</h4><div class="stat-grid">' +
+    '<div class="stat-card"><b>' + doneCnt + ' / ' + CASES.length + '</b><span>Cases completed</span></div>' +
+    '<div class="stat-card"><b>' + firstAvg + (firstAvg === "—" ? "" : "%") + '</b><span>First-attempt avg</span></div>' +
+    '<div class="stat-card"><b>' + bestAvg + (bestAvg === "—" ? "" : "%") + '</b><span>Best score avg</span></div>' +
+    '<div class="stat-card"><b>' + totAtt + '</b><span>Total case runs</span></div>' +
+    '</div><div class="spec-bars">' + specHtml + '</div>';
+}
+
+function drawFilters() {
+  const modes = [
+    ["all", "All (" + CASES.length + ")"], ["sample", "USMLE Samples"], ["hy", "High-Yield"],
+    ["open", "Unstarted"], ["review", "To review"], ["done", "Done"],
+    ["ed", "Emergency"], ["office", "Office"], ["ward", "Inpatient Ward"],
+    ["m10", "10 min"], ["m20", "20 min"]
+  ];
+  $("mode-filters").innerHTML = modes.map(([k, l]) =>
+    '<button type="button" data-mf="' + k + '" aria-pressed="' + (modeFilter === k) + '">' + l + '</button>'
+  ).join("");
+  const items = [["all", "All specialties", null]].concat(Object.keys(CATS).map(k => [k, CATS[k][0], k]));
+  $("filters").innerHTML = items.map(([k, l, c]) =>
+    '<button type="button" data-f="' + k + '" ' + (c ? 'class="hue" ' + hue(c) : '') + ' aria-pressed="' + (filter === k) + '">' + l + '</button>'
+  ).join("");
+}
+
+function drawShelf() {
+  const q = searchQ.trim().toLowerCase();
+  const show = CASES.map((c, i) => [c, i]).filter(([c, i]) => {
+    const rec = getRec(c.t);
+    const st = rec?.st;
+    if (filter !== "all" && c.c !== filter) return false;
+    if (modeFilter === "sample" && !/USMLE sample/i.test(c.o || "")) return false;
+    if (modeFilter === "hy" && !c.hy) return false;
+    if (modeFilter === "open" && st) return false;
+    if (modeFilter === "review" && st !== "review") return false;
+    if (modeFilter === "done" && st !== "done") return false;
+    if (modeFilter === "ed" && c.s !== "Emergency") return false;
+    if (modeFilter === "office" && c.s !== "Office") return false;
+    if (modeFilter === "ward" && c.s !== "Inpatient ward") return false;
+    if (modeFilter === "m10" && c.min !== 10) return false;
+    if (modeFilter === "m20" && c.min !== 20) return false;
+    if (q) {
+      const visibleName = (!blindMode || st) ? c.t.toLowerCase() : num(i).toLowerCase();
+      if (!visibleName.includes(q) && !num(i).toLowerCase().includes(q) && !CATS[c.c][0].toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+  $("shelf").innerHTML = show.length ? show.map(([c, i]) => {
+    const rec = getRec(c.t), st = rec?.st;
+    const title = (!blindMode || st) ? esc(c.t) : num(i);
+    return '<button type="button" class="tile hue" ' + hue(c.c) + ' data-i="' + i + '" aria-current="' + (S && S.i === i) + '">' +
+      '<div class="t-meta"><span>' + CATS[c.c][0] + '</span><span>' + (c.hy ? 'HY · ' : '') + c.min + 'm</span></div>' +
+      '<b>' + title + '</b>' +
+      '<div class="t-foot"><em class="' + (st === "done" ? "d" : st === "review" ? "r" : "n") + '">' + (st === "done" ? "Done" : st === "review" ? "Review" : c.s) + '</em>' +
+      (rec && rec.best !== null ? '<span class="sc">' + rec.best + '%</span>' : '') + '</div></button>';
+  }).join("") : '<p class="hint">No cases match these filters.</p>';
+}
+
+function syncExam() {
+  $("exam-btn").textContent = E ? "Leave Exam Mode" : "Start Exam Mode (13 cases)";
+  $("exam-hint").textContent = E ? "Exam in progress (" + (E.pos + 1) + " of " + E.list.length + "). Leaving discards this exam." : "13 mixed 10- and 20-minute cases back to back, timed, no hints or feedback until the end.";
+  $("shelf-sec").hidden = !!E;
+}
+function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+function toDesk() { $("desk").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
+function firstOpen() { const f = CASES.findIndex(c => !getRec(c.t)?.st); return f < 0 ? 0 : f; }
+
+function load(i, scroll) {
+  stopTimer();
+  const c = CASES[i];
+  S = {
+    i, phase: "start", limit: c.min || 10, opts: shuffle([c.f].concat(c.w)),
+    pr: null, pick: null, exam: !!E, paused: false
+  };
+  draw(); drawShelf(); if (scroll) toDesk();
+}
+function startExam() {
+  const per = {}, list = [];
+  // Pick a balanced mix of ~5 ten-min and ~8 twenty-min cases across specialties
+  const ten = shuffle(CASES.map((c, i) => [c, i]).filter(([c]) => c.min === 10));
+  const twenty = shuffle(CASES.map((c, i) => [c, i]).filter(([c]) => c.min === 20));
+  const tryAdd = (pool, cap) => {
+    let added = 0;
+    for (const [c, i] of pool) {
+      if ((per[c.c] || 0) < 2) { per[c.c] = (per[c.c] || 0) + 1; list.push(i); added++; if (added >= cap) break; }
+    }
+  };
+  tryAdd(ten, 5); tryAdd(twenty, 8);
+  while (list.length < 13) {
+    const rem = CASES.findIndex((c, idx) => !list.includes(idx));
+    if (rem < 0) break; list.push(rem);
+  }
+  E = { list: shuffle(list), pos: 0, out: [] };
+  syncExam(); load(E.list[0], true);
+}
+
+function startLocOf(c) { return c.s === "Office" ? "Office" : c.s === "Inpatient ward" ? "Inpatient ward" : "Emergency department"; }
+
+function openChart() {
+  const c = CASES[S.i];
+  const initLoc = startLocOf(c);
+  Object.assign(S, {
+    phase: "chart", clock: 0, loc: initLoc, orders: [], log: [], results: [],
+    peChecked: {}, peAny: false, peRelevant: false, locked: false, earlyEnd: false,
+    pane: null, tab: "orders", left: S.limit * 60, paused: false,
+    lastUp: 0, ups: 0, last: null, banner: null, curVitals: c.v,
+    vitalsHist: [{ at: 0, loc: initLoc, v: c.v, note: "Initial presentation" }]
+  });
+  if (S.timed) { stopTimer(); timer = setInterval(tick, 1000); }
+}
+
+function logNote(text, up) { S.log.unshift({ at: S.clock, text, up }); }
+
+function countMatchedKeys(onlyDone) {
+  const c = CASES[S.i];
+  let n = 0;
+  c.kMatch.forEach(allowed => {
+    if (allowed.some(a => a === "__PE__" ? S.peAny : a.startsWith("__LOC__:") ? a.slice(8).split("|").includes(S.loc) : !!hasOrder(S.orders, [a], onlyDone))) n++;
+  });
+  return n;
+}
+function evaluateTraps(s, onlyDone) {
+  const c = CASES[s.i];
+  const fired = [];
+  c.xMatch.forEach((xm, idx) => {
+    const label = c.x[idx][0], why = c.x[idx][1];
+    if (xm.type === "order") {
+      const hit = hasOrder(s.orders, xm.order, onlyDone);
+      if (hit) fired.push({ idx, label, why, by: hit.n, at: hit.at });
+    } else if (xm.type === "seq") {
+      const badOrd = hasOrder(s.orders, xm.order, onlyDone);
+      const reqOrd = hasOrder(s.orders, xm.before, false);
+      if (badOrd && (!reqOrd || badOrd.at < reqOrd.at)) fired.push({ idx, label, why, by: badOrd.n, at: badOrd.at });
+    } else if (xm.type === "without") {
+      const badOrd = hasOrder(s.orders, xm.order, onlyDone);
+      const reqOrd = hasOrder(s.orders, xm.req, false);
+      if (badOrd && !reqOrd) fired.push({ idx, label, why, by: badOrd.n, at: badOrd.at });
+    } else if (xm.type === "loc" && !onlyDone) {
+      const badLocs = xm.loc.split("|");
+      if (badLocs.includes(s.loc) && !c.disp.includes(s.loc)) fired.push({ idx, label, why, by: "Location: " + s.loc, at: s.clock });
+    }
+  });
+  return fired;
+}
+
+function deliver() {
+  const c = CASES[S.i];
+  S.orders.filter(o => !o.done && o.due <= S.clock).sort((a, b) => a.due - b.due).forEach(o => {
+    o.done = true;
+    const txt = resultText(o.n, c);
+    o.res = txt;
+    S.results.unshift({ at: o.due, n: o.n, cat: o.cat, text: txt });
+    S.log.unshift({ at: o.due, text: o.n + " — " + txt });
+    // Extract improved vitals if reported directly in an emergent intervention result
+    const vm = txt.match(/(?:BP \d+\/\d+|HR \d+|SpO2 \d+%)/g);
+    if (vm && vm.length >= 2) {
+      S.curVitals = vm.join(" · ");
+      S.vitalsHist.push({ at: o.due, loc: S.loc, v: S.curVitals, note: "After " + o.n });
+    }
+  });
+}
+
+function update(force) {
+  const c = CASES[S.i], U = UPD[c.t], away = S.loc === "Office" || S.loc === "Home";
+  if (!force && S.clock - S.lastUp < (away ? 1440 : 60)) return;
+  const keys = countMatchedKeys(true);
+  const traps = evaluateTraps(S, true).length;
+  const needed = Math.max(3, Math.ceil(c.k.length * 0.6));
+  const state = traps && keys < needed ? "worse" : keys >= needed ? "better" : S.ups >= 1 ? "worse" : "same";
+  const who = S.loc === "Home" ? "Message from patient at home: " : S.loc === "Office" ? "Office follow-up note: " : "Nurse's note: ";
+  let text;
+  if (state === "better") {
+    text = (S.last === "better" ? "Patient continues to improve. " : "") + (U ? U.good : "The patient is feeling better.");
+    if (U && U.vGood) { S.curVitals = U.vGood; S.vitalsHist.push({ at: S.clock, loc: S.loc, v: U.vGood, note: "Improving update" }); }
+  } else if (state === "worse") {
+    text = (S.last === "worse" ? "Patient is deteriorating further—review orders now. " : "") + (U ? U.bad : "The patient is getting worse.");
+    if (U && U.vBad) { S.curVitals = U.vBad; S.vitalsHist.push({ at: S.clock, loc: S.loc, v: U.vBad, note: "Deterioration alert" }); }
+  } else {
+    text = "No significant change in condition. Current vitals: " + S.curVitals + ".";
+  }
+  S.lastUp = S.clock; S.ups++; S.last = state; S.banner = who + text;
+  logNote("Patient update — " + who + text, true);
+
+  // Automatic Primum Early Case Ending when stabilized with core management + proper location!
+  const dispOk = c.disp.includes(S.loc);
+  if (!S.locked && state === "better" && keys >= Math.max(3, c.k.length - 1) && dispOk && S.ups >= 1) {
+    S.earlyEnd = true;
+    lock(true);
+  }
+}
+
+function lock(early) {
+  if (S.locked) return;
+  S.locked = true;
+  S.pane = "orders";
+  if (S.timed && S.left > 120) S.left = 120;
+  orderCat = "Counseling & Prevention";
+  logNote(early
+    ? "Case stabilized early! Entering final 2-minute wrap-up screen. Add counseling, vaccines, or follow-up orders, or cancel unnecessary inpatient orders before exiting."
+    : "Case-end instructions: Final 2 minutes of real time. You may add or cancel orders (counseling, vaccines, follow-up). Physical exam, clock jumps, and location changes are locked.", true);
+}
+
+function finishCase() {
+  stopTimer();
+  const r = scoreOf(S);
+  if (!E) {
+    recordScore(CASES[S.i].t, r.score, null);
+    drawProgress(); drawShelf();
+    S.phase = "score"; draw(); toDesk(); return;
+  }
+  E.out.push(S); E.pos++;
+  if (E.pos < E.list.length) load(E.list[E.pos], true); else { drawReport(); toDesk(); }
+}
+
+function tick() {
+  if (!S || S.phase !== "chart") return stopTimer();
+  if (S.paused) return;
+  S.left--;
+  const el = $("rt");
+  if (el) { el.textContent = pad(Math.floor(S.left / 60)) + ":" + pad(S.left % 60); el.className = S.left <= 120 ? "low" : ""; }
+  if (S.left === 120 && !S.locked) { lock(false); draw(); }
+  if (S.left <= 0) finishCase();
+}
+
+function checkSequences(s) {
+  const c = CASES[s.i];
+  const issues = [];
+  (c.seq || []).forEach(([firstPat, secondPat, msg]) => {
+    const firstRe = new RegExp(firstPat, "i"), secondRe = new RegExp(secondPat, "i");
+    const fOrd = s.orders.find(o => firstRe.test(o.n));
+    const sOrd = s.orders.find(o => secondRe.test(o.n));
+    if (sOrd && (!fOrd || sOrd.at < fOrd.at)) issues.push(msg);
+  });
+  return issues;
+}
+
+function scoreOf(s) {
+  const c = CASES[s.i];
+  const hit = c.kMatch.map(allowed => {
+    for (const a of allowed) {
+      if (a === "__PE__" && s.peAny) return { n: "Physical exam", at: 0 };
+      if (a.startsWith("__LOC__:") && a.slice(8).split("|").includes(s.loc)) return { n: "Location: " + s.loc, at: s.clock };
+      const ord = hasOrder(s.orders, [a], false);
+      if (ord) return ord;
+    }
+    return null;
+  });
+  const nk = hit.filter(Boolean).length;
+  const traps = evaluateTraps(s, false);
+  const seqIssues = checkSequences(s);
+  const dispOk = c.disp.includes(s.loc);
+
+  // Timing check for urgent cases: first key intervention should be placed within 45 simulated minutes
+  const keyTimes = hit.filter(Boolean).map(h => h.at);
+  const firstKeyAt = keyTimes.length ? Math.min(...keyTimes) : 9999;
+  const delayed = c.urgent && firstKeyAt > 45;
+
+  // Preventive / 2-minute wrap-up check
+  const prevHits = (c.prev || []).filter(p => !!hasOrder(s.orders, [p], false));
+
+  // 6-Domain Scoring (100 pts max)
+  const keyMax = s.exam ? 65 : 50;
+  const keyPts = Math.round((nk / Math.max(1, c.k.length)) * keyMax);
+  const prPts = s.exam ? 0 : (s.pr ? 15 : 0);
+  const pePts = s.peRelevant ? 10 : s.peAny ? 6 : 0;
+  const dispPts = dispOk ? 10 : 0;
+  const timePts = Math.max(0, 10 - (delayed ? 5 : 0) - seqIssues.length * 5);
+  const prevPts = (c.prev && c.prev.length) ? Math.round((prevHits.length / c.prev.length) * 5) : 5;
+  const trapPen = traps.length * 15;
+  const score = Math.max(0, Math.min(100, keyPts + prPts + pePts + dispPts + timePts + prevPts - trapPen));
+
+  const domCls = (v, m) => v >= m * 0.8 ? "good" : v >= m * 0.5 ? "mid" : "bad";
+  const dispRow = (c.rows.find(r => r[0] === "Disposition") || c.rows[c.rows.length - 1])[1];
+
+  const domainsHtml = '<div class="domains">' +
+    '<div class="dom ' + domCls(keyPts, keyMax) + '"><span>Key Orders</span><b>' + keyPts + ' / ' + keyMax + '</b></div>' +
+    (!s.exam ? '<div class="dom ' + domCls(prPts, 15) + '"><span>Priority</span><b>' + prPts + ' / 15</b></div>' : '') +
+    '<div class="dom ' + domCls(pePts, 10) + '"><span>Focused Exam</span><b>' + pePts + ' / 10</b></div>' +
+    '<div class="dom ' + domCls(dispPts, 10) + '"><span>Disposition</span><b>' + dispPts + ' / 10</b></div>' +
+    '<div class="dom ' + domCls(timePts, 10) + '"><span>Timing &amp; Seq</span><b>' + timePts + ' / 10</b></div>' +
+    '<div class="dom ' + domCls(prevPts, 5) + '"><span>2-Min / Prev</span><b>' + prevPts + ' / 5</b></div>' +
+    (trapPen ? '<div class="dom bad"><span>Harmful / Traps</span><b>-' + trapPen + '</b></div>' : '') +
+    '</div>';
+
+  const body = domainsHtml +
+    '<div><h4>Case Breakdown</h4><ul class="res">' +
+    (s.exam ? '<li class="n"><b>Priority:</b> ' + esc(c.f) + '. ' + esc(c.y) + '</li>' : '<li class="' + (s.pr ? "y" : "b") + '"><b>Priority:</b> ' + esc(c.f) + '. ' + esc(c.y) + '</li>') +
+    '<li class="' + (s.peRelevant ? "y" : s.peAny ? "n" : "b") + '">' + (s.peRelevant ? "Focused exam covered key abnormal body system(s)." : s.peAny ? "Examined patient, but missed the primary abnormal organ system(s)." : "No physical examination ordered.") + '</li>' +
+    '<li class="' + (dispOk ? "y" : "b") + '"><b>Disposition:</b> Ended in <b>' + esc(s.loc) + '</b> (acceptable: ' + esc(c.disp.join(" or ")) + '). Model: ' + esc(dispRow) + '</li>' +
+    (delayed ? '<li class="b"><b>Timing delay:</b> Urgent case—first key action was ordered at ' + fmt(firstKeyAt) + ' (&gt;45 simulated min delay).</li>' : '') +
+    seqIssues.map(m => '<li class="b"><b>Sequencing error:</b> ' + esc(m) + '</li>').join("") +
+    c.k.map((k, i) => '<li class="' + (hit[i] ? "y" : "n") + '">' + esc(k) + (hit[i] ? ' <span class="hint">(ordered ' + fmt(hit[i].at) + ' as "' + esc(hit[i].n) + '")</span>' : ' <span class="hint">(missed)</span>') + '</li>').join("") +
+    traps.map(tr => '<li class="b"><b>Trap triggered (' + esc(tr.by) + '):</b> ' + esc(tr.label) + ' — ' + esc(tr.why) + '</li>').join("") +
+    (c.prev && c.prev.length ? '<li class="' + (prevHits.length ? "y" : "n") + '"><b>2-Minute / Preventive care:</b> ' + (prevHits.length ? 'Ordered ' + esc(prevHits.join(", ")) : 'None ordered') + ' <span class="hint">(suggested: ' + esc(c.prev.join(", ")) + ')</span></li>' : '') +
+    '</ul></div>' +
+    '<div><h4>High-Yield Traps to Avoid</h4><ul>' + c.x.map(x => '<li><b>' + esc(x[0]) + ':</b> ' + esc(x[1]) + '</li>').join("") + '</ul></div>' +
+    '<div><h4>Model Order Sheet</h4><dl class="sheet">' + c.rows.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join("") + '</dl></div>';
+
+  return { score, body, nk, traps: traps.length };
+}
+
+function drawReport() {
+  const rows = E.out.map(s => ({ s, c: CASES[s.i], r: scoreOf(s) }));
+  const avg = Math.round(rows.reduce((a, x) => a + x.r.score, 0) / rows.length);
+  rows.forEach(x => recordScore(x.c.t, x.r.score, x.r.score >= 70 ? "done" : "review"));
+  drawProgress(); drawShelf();
+  S = { phase: "report", i: E.out[0].i };
+  $("sim").innerHTML = '<article class="sim hue" style="--h:190"><div class="top"><span class="tag">Exam Mode · Final Report</span><h3>13-Case Exam Completed</h3><div class="score">' + avg + ' / 100</div>' +
+    '<p class="hint">6-domain Step 3 practice score across ' + rows.length + ' cases (Key Orders, Exam, Disposition, Timing/Sequencing, Preventive Care, minus Traps). Cases below 70% are automatically marked for review.</p></div>' +
+    '<div><h4>Case-by-Case Breakdown</h4><div class="replist">' + rows.map((x, n) => '<details class="rep hue" ' + hue(x.c.c) + '><summary><b>' + (n + 1) + '. ' + esc(x.c.t) + '</b><span>' + x.r.nk + '/' + x.c.k.length + ' key · ' + x.r.traps + ' traps · ' + x.r.score + '%</span></summary><div class="in"><p>' + esc(x.c.cue) + '</p>' + x.r.body + '</div></details>').join("") + '</div></div>' +
+    '<div class="row"><button type="button" class="act main" data-a="newexam">Start New Exam</button><button type="button" class="act" data-a="leave">Back to Practice</button></div></article>';
+}
+
+function filterOrders(q) {
+  q = q.trim().toLowerCase();
+  let pool = orderCat === "All" ? ORDERS : ORDERS.filter(o => o.cat === orderCat);
+  if (!q) return orderCat === "All" ? [] : pool.slice(0, 18);
+  if (q.length < 2) return [];
+  const scored = [];
+  for (const o of pool) {
+    const nl = o.n.toLowerCase();
+    const exactAlias = o.a.some(a => a === q);
+    const startAlias = o.a.some(a => a.startsWith(q));
+    const incAlias = o.a.some(a => a.includes(q));
+    if (q.length === 2 && !exactAlias && !nl.startsWith(q + " ") && nl !== q) continue;
+    let sc = 0;
+    if (nl === q || exactAlias) sc = 100;
+    else if (nl.startsWith(q) || startAlias) sc = 80;
+    else if (nl.includes(q) || incAlias) sc = 50;
+    else {
+      const toks = q.split(/\s+/).filter(Boolean);
+      const hay = nl + " " + o.a.join(" ");
+      if (toks.length > 1 && toks.every(t => hay.includes(t))) sc = 40;
+    }
+    if (sc > 0) scored.push({ o, sc });
+  }
+  scored.sort((a, b) => b.sc - a.sc || a.o.n.length - b.o.n.length);
+  return scored.slice(0, 16).map(x => x.o);
+}
+
+function renderSugs(q) {
+  const box = $("sug"); if (!box) return;
+  currentSugs = filterOrders(q);
+  hlIdx = 0;
+  if (!q.trim() && orderCat === "All") {
+    box.innerHTML = '<span class="hint">Type 2+ letters or abbreviations (<code>cxr</code>, <code>ekg</code>, <code>o2</code>, <code>ivf</code>, <code>npo</code>, <code>hcg</code>, <code>lp</code>, <code>abg</code>) or pick a category above. Use ↑/↓ and Enter.</span>';
+    return;
+  }
+  if (!currentSugs.length) {
+    box.innerHTML = '<span class="hint">No matching order in "' + esc(orderCat) + '". Try another term or switch category to All.</span>';
+    return;
+  }
+  box.innerHTML = '<div class="sug-list">' + currentSugs.map((o, idx) =>
+    '<button type="button" class="sug-item' + (idx === hlIdx ? ' hl' : '') + '" data-a="add" data-n="' + esc(o.n) + '">' +
+    '<span>' + esc(o.n) + '</span><span class="sug-meta">' + esc(o.r) + ' · ~' + fmtDur(o.t) + '</span></button>'
+  ).join("") + '</div>';
+}
+
+function addOrderByName(n) {
+  const obj = ORDER_MAP.get(n.toLowerCase());
+  if (!obj) return false;
+  if (S.orders.some(o => o.n === obj.n && !o.done)) return false;
+  S.orders.push({ n: obj.n, cat: obj.cat, r: obj.r, at: S.clock, due: S.clock + obj.t, done: false, res: "" });
+  return true;
+}
+
+function draw() {
+  const c = CASES[S.i];
+  const head = '<div class="badge-row"><span class="tag">' + (S.exam ? 'Exam Mode · Case ' + (E.pos + 1) + ' of ' + E.list.length : num(S.i) + ' · ' + CATS[c.c][0]) + ' · ' + c.s + '</span>' +
+    '<span class="badge">' + S.limit + ' min</span>' + (!S.exam && c.hy ? '<span class="badge hy">High-Yield</span>' : '') + '</div>';
+  const name = S.exam ? "Case " + (E.pos + 1) : num(S.i);
+  let h = "";
+
+  if (S.phase === "start") {
+    h = '<div class="top">' + head + '<h3>' + name + '</h3><p>Presenting location: <b>' + startLocOf(c) + '</b>. Maximum real time: <b>' + S.limit + ' minutes</b> (includes a 2-minute wrap-up screen).</p></div>' +
+      '<div><ol><li>Read the patient vignette and initial vital signs.</li><li>Perform a focused Interval History / Physical Exam (each organ system takes 2 simulated minutes).</li><li>Enter atomic orders via autocomplete or multi-line batch entry. Monitors, O2, and IV access are never automatic.</li><li>Advance the clock to view results and patient updates. Change location when indicated.</li><li>Complete counseling, vaccines, and follow-up during the 2-minute wrap-up screen.</li></ol>' +
+      (S.exam ? '<p class="hint">Real-time clock is locked on in Exam Mode. Scoring appears after Case 13.</p>' : '<div class="checks"><label><input type="checkbox" id="timed" checked> Run real-time countdown clock</label></div>') +
+      '<button type="button" class="act main" data-a="begin">Start Case</button></div>';
+  } else if (S.phase === "intro") {
+    h = '<div class="top">' + head + '<h3>Initial History</h3><p>' + esc(c.cue) + '</p></div><div><p class="hint">In Primum CCS, you cannot ask free-form questions; all initial history is provided here.</p><button type="button" class="act main" data-a="vitals">View Vital Signs</button></div>';
+  } else if (S.phase === "vitals") {
+    h = '<div class="top">' + head + '<h3>Initial Vital Signs</h3><div class="vitals"><span>' + esc(c.v) + '</span></div></div><div><button type="button" class="act main" data-a="priority">Continue</button></div>';
+  } else if (S.phase === "priority") {
+    h = '<div class="top">' + head + '<h3>Before Opening the Chart</h3><p>' + esc(c.cue) + '</p><div class="vitals"><span>' + esc(c.v) + '</span></div></div>' +
+      '<div><h4>What is your immediate clinical priority?</h4><div class="opts">' + S.opts.map((o, j) => '<button type="button" data-a="pick" data-j="' + j + '"' + (S.pick !== null ? ' disabled class="' + (o === c.f ? "ok" : j === S.pick ? "no" : "") + '"' : '') + '>' + esc(o) + '</button>').join("") + '</div>' +
+      (S.pick !== null ? '<p class="fb ' + (S.pr ? "good" : "poor") + '"><b>' + (S.pr ? "Correct. " : "Not quite. ") + '</b>' + esc(c.y) + '</p><button type="button" class="act main" data-a="chart">Open Patient Chart</button>' : '') + '</div>';
+  } else if (S.phase === "chart") {
+    const tb = (a, l, dis) => '<button type="button" data-a="pane" data-p="' + a + '" aria-pressed="' + (S.pane === a) + '"' + (dis ? " disabled" : "") + '>' + l + '</button>';
+    let pane = "";
+    if (S.pane === "orders") {
+      pane = '<div class="pane-head"><h4>Write Orders' + (S.locked ? ' · Final 2-Min Wrap-Up' : '') + '</h4>' +
+        '<div class="row"><button type="button" class="act sm' + (!batchMode ? ' main' : '') + '" data-a="omode" data-m="single">Single Search</button>' +
+        '<button type="button" class="act sm' + (batchMode ? ' main' : '') + '" data-a="omode" data-m="batch">Batch Entry</button></div></div>' +
+        (S.locked ? '<div class="fb mid"><b>2-Minute Wrap-Up Checklist:</b> Add counseling (smoking, alcohol, safe sex, education), vaccines (flu, pneumococcal, Tdap), follow-up appointment, or cancel orders that should not continue.</div>' : '') +
+        (!batchMode
+          ? '<div class="cat-bar">' + ORDER_CATS.map(ct => '<button type="button" data-a="ocat" data-ct="' + esc(ct) + '" aria-pressed="' + (orderCat === ct) + '">' + esc(ct) + '</button>').join("") + '</div>' +
+            '<input type="text" id="oi" autocomplete="off" placeholder="Type order or abbreviation (e.g. o2, ekg, cxr, cbc, bmp, hcg, asp)..." aria-label="Search orders">' +
+            '<div id="sug"></div>'
+          : '<textarea id="batch-in" placeholder="Type or paste one order per line (or comma-separated), e.g.:\no2\niv\nmonitor\nekg\ncbc\nbmp\ntroponin\naspirin"></textarea>' +
+            '<div class="row"><button type="button" class="act main sm" data-a="batch-go">Place Batch Orders</button><span class="hint" id="batch-fb">Matches abbreviations &amp; names automatically.</span></div>');
+    } else if (S.pane === "pe") {
+      pane = '<div class="pane-head"><h4>Interval History &amp; Focused Physical Exam</h4><button type="button" class="linkbtn" data-a="pe-all">Select all systems</button></div>' +
+        '<div class="checks">' + PE.map((p, j) => '<label><input type="checkbox" id="pe' + j + '" class="pe"> ' + p + '</label>').join("") + '</div>' +
+        '<p class="hint">Each checked item takes 2 minutes of simulated time. Choose focused systems in unstable patients.</p>' +
+        '<button type="button" class="act main sm" data-a="pe">Perform Exam</button>';
+    } else if (S.pane === "clock") {
+      const pend = S.orders.filter(o => !o.done).length;
+      const inAcute = S.loc === "Emergency department" || S.loc === "Intensive care unit";
+      pane = '<h4>Advance Simulated Clock</h4>' +
+        '<div class="row">' +
+        '<button type="button" class="act main sm" data-a="next">Next available result' + (pend ? ' (' + pend + ' pending)' : '') + '</button>' +
+        '<button type="button" class="act sm" data-a="jump" data-m="15">+15 min</button>' +
+        '<button type="button" class="act sm" data-a="jump" data-m="60">+1 hr</button>' +
+        '<button type="button" class="act sm" data-a="jump" data-m="240">+4 hrs</button>' +
+        '<button type="button" class="act sm" data-a="jump" data-m="1440">+1 day</button>' +
+        '<button type="button" class="act sm" data-a="jump" data-m="10080">+1 week</button>' +
+        '<button type="button" class="act sm" data-a="jump" data-m="40320">+4 weeks</button>' +
+        '<button type="button" class="act sm" data-a="later">Call / See me as needed</button>' +
+        '</div>' +
+        (inAcute ? '<p class="hint">Tip: In acute ED/ICU cases, advance by 15–60 min or to the next result so you do not miss rapid deterioration.</p>' : '<p class="hint">Outpatient tip: Advance by days or weeks after ordering labs/treatments to check follow-up response.</p>');
+    } else if (S.pane === "loc") {
+      pane = '<h4>Change Patient Location</h4><div class="row">' + LOCS.map((l, j) => '<button type="button" class="act sm' + (l === S.loc ? " main" : "") + '" data-a="loc" data-j="' + j + '">' + l + '</button>').join("") + '</div><p class="hint">Location/disposition is scored. Move unstable patients to ED/ICU and discharge stable patients home.</p>';
+    } else if (S.pane === "scratch") {
+      pane = '<div class="pane-head"><h4>Primum Scratchpad</h4>' + (!S.exam ? '<span class="hint">Mnemonics: <b>VOMICAA</b> (unstable) · <b>CUBE T3</b> (baseline) · <b>AID LUV</b> (admit) · <b>P-MIST / SASS</b> (2-min)</span>' : '') + '</div>' +
+        '<textarea id="scratch-box" placeholder="Jot down your differential, checklist, or copy-paste order templates...">' + esc(scratchText) + '</textarea>';
+    }
+
+    // EHR Chart Tab Content
+    let tabBody = "";
+    if (S.tab === "orders") {
+      tabBody = S.orders.length
+        ? '<div class="scroll"><table><thead><tr><th>Order</th><th>Route</th><th>Ordered</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>' +
+          S.orders.map((o, j) => '<tr><td>' + esc(o.n) + '</td><td>' + esc(o.r) + '</td><td>' + fmt(o.at) + '</td><td>' + fmt(o.due) + '</td><td>' + (o.done ? "Reported" : "Pending") + '</td><td class="x">' + (o.done ? "" : '<button type="button" data-a="cancel" data-j="' + j + '">Cancel</button>') + '</td></tr>').join("") +
+          '</tbody></table></div>'
+        : '<p class="hint">No orders placed yet. Oxygen, IV access, pulse oximetry, and cardiac monitor are not automatic.</p>';
+    } else if (S.tab === "results") {
+      tabBody = S.results.length
+        ? '<ul class="log">' + S.results.map(r => '<li><time>' + fmt(r.at) + '</time><span><b>' + esc(r.n) + ':</b> ' + esc(r.text) + '</span></li>').join("") + '</ul>'
+        : '<p class="hint">No reported results yet. Place orders and advance the clock to receive results.</p>';
+    } else if (S.tab === "notes") {
+      tabBody = S.log.length
+        ? '<ul class="log">' + S.log.map(l => '<li><time>' + fmt(l.at) + '</time><span' + (l.up ? ' class="up"' : '') + '>' + esc(l.text) + '</span></li>').join("") + '</ul>'
+        : '<p class="hint">Patient updates, exam notes, and transfers appear here.</p>';
+    } else if (S.tab === "vitals") {
+      tabBody = '<div class="scroll"><table><thead><tr><th>Time</th><th>Location</th><th>Vital Signs</th><th>Context</th></tr></thead><tbody>' +
+        S.vitalsHist.slice().reverse().map(vh => '<tr><td>' + fmt(vh.at) + '</td><td>' + esc(vh.loc) + '</td><td>' + esc(vh.v) + '</td><td>' + esc(vh.note) + '</td></tr>').join("") +
+        '</tbody></table></div>';
+    } else if (S.tab === "hpe") {
+      const doneSys = Object.keys(S.peChecked);
+      tabBody = '<p><b>Initial History:</b> ' + esc(c.cue) + '</p>' +
+        (doneSys.length
+          ? '<div class="pe-grid">' + doneSys.map(sys => '<div class="pe-card"><b>' + esc(sys) + '</b>' + esc(S.peChecked[sys]) + '</div>').join("") + '</div>'
+          : '<p class="hint">No physical exam systems performed yet. Click "Interval History / PE" above.</p>');
+    }
+
+    const vCls = S.last === "better" ? " good" : S.last === "worse" ? " bad" : "";
+    const vBadge = S.last === "better" ? '<span class="badge good">Improving</span>' : S.last === "worse" ? '<span class="badge bad">Deteriorating</span>' : '<span class="badge">Initial</span>';
+
+    h = '<div class="strip"><span><b>Case</b>' + (S.exam ? (E.pos + 1) + " of " + E.list.length : pad(S.i + 1)) + '</span>' +
+      '<span><b>Sim Time</b>' + fmt(S.clock) + '</span>' +
+      '<span><b>Location</b>' + esc(S.loc) + '</span>' +
+      '<span><b>Real Time</b><span id="rt"' + (S.timed && S.left <= 120 ? ' class="low"' : '') + '>' + (S.timed ? pad(Math.floor(S.left / 60)) + ":" + pad(S.left % 60) : "untimed") + '</span></span>' +
+      (S.timed && !S.exam ? '<button type="button" class="pausebtn" data-a="pause">' + (S.paused ? "Resume" : "Pause") + '</button>' : '') +
+      '</div>' +
+      '<div><p>' + esc(c.cue) + '</p><div class="vitals' + vCls + '"><span>' + esc(S.curVitals) + '</span>' + vBadge + '</div></div>' +
+      (S.banner ? '<div><div class="fb ' + (S.last === "better" ? "good" : S.last === "worse" ? "poor" : "mid") + '"><b>Update (' + fmt(S.lastUp) + '):</b> ' + esc(S.banner) + (S.earlyEnd ? ' <b>Case stabilized—wrap-up screen opened early.</b>' : '') + '</div><button type="button" class="act sm" data-a="ack">Acknowledge</button></div>' : '') +
+      '<div class="tools">' +
+      tb("pe", "Interval History / PE", S.locked) +
+      tb("orders", "Write Orders") +
+      tb("clock", "Advance Clock", S.locked) +
+      tb("loc", "Change Location", S.locked) +
+      tb("scratch", "Scratchpad") +
+      (S.locked ? '<button type="button" class="act main" data-a="exit">Exit &amp; Score Case</button>' : '<button type="button" data-a="finish">2-Min Wrap-Up</button>') +
+      '</div>' +
+      (pane ? '<div class="pane">' + pane + '</div>' : '') +
+      '<div><div class="ehr-tabs" role="tablist">' +
+      '<button type="button" role="tab" data-a="tab" data-tb="orders" aria-selected="' + (S.tab === "orders") + '">Order Sheet <span class="cnt">(' + S.orders.length + ')</span></button>' +
+      '<button type="button" role="tab" data-a="tab" data-tb="results" aria-selected="' + (S.tab === "results") + '">Labs &amp; Results <span class="cnt">(' + S.results.length + ')</span></button>' +
+      '<button type="button" role="tab" data-a="tab" data-tb="notes" aria-selected="' + (S.tab === "notes") + '">Progress Notes <span class="cnt">(' + S.log.length + ')</span></button>' +
+      '<button type="button" role="tab" data-a="tab" data-tb="vitals" aria-selected="' + (S.tab === "vitals") + '">Vitals Trend <span class="cnt">(' + S.vitalsHist.length + ')</span></button>' +
+      '<button type="button" role="tab" data-a="tab" data-tb="hpe" aria-selected="' + (S.tab === "hpe") + '">History &amp; PE</button>' +
+      '</div>' + tabBody + '</div>';
+  } else {
+    const r = scoreOf(S);
+    h = '<div class="top">' + head + '<div class="score-head"><h3>' + esc(c.t) + '</h3><div class="score">' + r.score + ' / 100</div></div><p>' + esc(c.cue) + '</p></div>' +
+      '<div>' + r.body + '</div>' +
+      '<div class="row"><button type="button" class="act main" data-a="done">Mark Done &amp; Next</button><button type="button" class="act" data-a="again">Mark for Review</button><button type="button" class="act" data-a="retry">Retry Case</button><button type="button" class="act" data-a="rand">Random Case</button></div>';
+  }
+
+  $("sim").innerHTML = '<article class="sim hue" ' + (S.exam ? 'style="--h:190"' : hue(c.c)) + '>' + h + '</article>';
+  if (S.phase === "chart" && S.pane === "orders" && !batchMode) {
+    renderSugs($("oi") ? $("oi").value : "");
+    const oi = $("oi"); if (oi) oi.focus({ preventScroll: true });
+  }
+}
+
+// Event listeners
+$("sim").addEventListener("input", e => {
+  if (e.target.id === "oi") renderSugs(e.target.value);
+  else if (e.target.id === "scratch-box") saveScratch(e.target.value);
+});
+$("sim").addEventListener("keydown", e => {
+  if (e.target.id !== "oi") return;
+  if (e.key === "ArrowDown" && currentSugs.length) {
+    e.preventDefault(); hlIdx = (hlIdx + 1) % currentSugs.length;
+    document.querySelectorAll("#sug .sug-item").forEach((el, idx) => el.classList.toggle("hl", idx === hlIdx));
+  } else if (e.key === "ArrowUp" && currentSugs.length) {
+    e.preventDefault(); hlIdx = (hlIdx - 1 + currentSugs.length) % currentSugs.length;
+    document.querySelectorAll("#sug .sug-item").forEach((el, idx) => el.classList.toggle("hl", idx === hlIdx));
+  } else if (e.key === "Enter" && currentSugs.length) {
+    e.preventDefault();
+    if (addOrderByName(currentSugs[hlIdx].n)) {
+      const q = e.target.value;
+      draw();
+      const oi = $("oi"); if (oi) { oi.value = ""; renderSugs(""); oi.focus({ preventScroll: true }); }
+    }
+  } else if (e.key === "Escape") {
+    e.target.value = ""; renderSugs("");
+  }
+});
+
+$("sim").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b || b.disabled || !S) return;
+  const a = b.dataset.a, c = CASES[S.i], j = +b.dataset.j;
+  if (a === "newexam") return startExam();
+  if (a === "leave") { E = null; syncExam(); return load(firstOpen(), true); }
+  if (a === "begin") { S.timed = S.exam ? true : $("timed").checked; S.phase = "intro"; }
+  else if (a === "vitals") S.phase = "vitals";
+  else if (a === "priority") { if (S.exam) openChart(); else S.phase = "priority"; }
+  else if (a === "pick") { S.pick = j; S.pr = S.opts[j] === c.f; }
+  else if (a === "chart") openChart();
+  else if (a === "pause") S.paused = !S.paused;
+  else if (a === "pane") { S.pane = S.pane === b.dataset.p ? null : b.dataset.p; if (S.pane === "orders" && !S.locked) orderCat = "All"; }
+  else if (a === "tab") S.tab = b.dataset.tb;
+  else if (a === "omode") { batchMode = b.dataset.m === "batch"; }
+  else if (a === "ocat") { orderCat = b.dataset.ct; }
+  else if (a === "add") { addOrderByName(b.dataset.n); }
+  else if (a === "batch-go") {
+    const raw = ($("batch-in")?.value || "").split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
+    let added = 0, missed = [];
+    raw.forEach(line => {
+      const prevCat = orderCat; orderCat = "All";
+      const m = filterOrders(line);
+      orderCat = prevCat;
+      if (m.length) { if (addOrderByName(m[0].n)) added++; }
+      else missed.push(line);
+    });
+    draw();
+    const fb = $("batch-fb");
+    if (fb) fb.textContent = "Placed " + added + " order(s)." + (missed.length ? " Unrecognized: " + missed.join(", ") : "");
+    return;
+  }
+  else if (a === "cancel") { if (S.orders[j] && !S.orders[j].done) S.orders.splice(j, 1); }
+  else if (a === "pe-all") { document.querySelectorAll(".pe").forEach(cb => cb.checked = true); return; }
+  else if (a === "pe") {
+    const ch = Array.from(document.querySelectorAll(".pe:checked")).map(x => +x.id.slice(2));
+    if (!ch.length) return;
+    S.clock += 2 * ch.length;
+    deliver();
+    const rObj = RES[c.t] || { pe: {}, peAll: "" };
+    const findings = [];
+    ch.forEach(idx => {
+      const label = PE[idx];
+      if (idx === 0) {
+        const txt = "No new interval complaints beyond initial presentation.";
+        S.peChecked[label] = txt; findings.push("Interval history: " + txt);
+      } else {
+        S.peAny = true;
+        if (rObj.pe && rObj.pe[label]) {
+          S.peRelevant = true;
+          S.peChecked[label] = rObj.pe[label];
+          findings.push(label + ": " + rObj.pe[label]);
+        } else {
+          S.peChecked[label] = PE_NORM[label] || "Normal.";
+          findings.push(label + ": " + S.peChecked[label]);
+        }
+      }
+    });
+    logNote("Exam (" + ch.length * 2 + "m) — " + findings.join(" | "));
+    S.pane = null; S.tab = "hpe";
+  }
+  else if (a === "next") {
+    const p = S.orders.filter(o => !o.done);
+    if (!p.length) logNote("No pending results. Use an increment (+15m, +1h, +1d) or Call/See me as needed.");
+    else { S.clock = Math.max(S.clock, Math.min(...p.map(o => o.due))); deliver(); update(false); S.tab = "results"; }
+  }
+  else if (a === "jump") {
+    const mins = +b.dataset.m;
+    S.clock += mins; deliver(); update(mins >= 60); S.tab = S.results.length ? "results" : "notes";
+  }
+  else if (a === "later") {
+    const p = S.orders.filter(o => !o.done);
+    if (p.length) { S.clock = Math.max(S.clock, ...p.map(o => o.due)); deliver(); }
+    S.clock += (S.loc === "Office" || S.loc === "Home") ? 4320 : 240;
+    update(true); S.tab = "notes";
+  }
+  else if (a === "ack") S.banner = null;
+  else if (a === "loc") {
+    if (LOCS[j] !== S.loc) {
+      S.loc = LOCS[j];
+      logNote("Patient transferred to: " + S.loc + ".");
+      S.vitalsHist.push({ at: S.clock, loc: S.loc, v: S.curVitals, note: "Location transfer" });
+    }
+    S.pane = null;
+  }
+  else if (a === "finish") lock(false);
+  else if (a === "exit") return finishCase();
+  else if (a === "done" || a === "again") {
+    recordScore(c.t, null, a === "done" ? "done" : "review");
+    drawProgress(); drawShelf();
+    const nx = CASES.findIndex((x, k) => k > S.i && !getRec(x.t)?.st);
+    return load(nx < 0 ? (S.i + 1) % CASES.length : nx, true);
+  }
+  else if (a === "retry") return load(S.i, true);
+  else if (a === "rand") { let n; do { n = Math.floor(Math.random() * CASES.length); } while (n === S.i && CASES.length > 1); return load(n, true); }
+  draw();
+});
+
+$("filters").onclick = e => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.f; drawFilters(); drawShelf(); };
+$("mode-filters").onclick = e => { const b = e.target.closest("button"); if (!b) return; modeFilter = b.dataset.mf; drawFilters(); drawShelf(); };
+$("search-box").oninput = e => { searchQ = e.target.value; drawShelf(); };
+$("blind-btn").onclick = () => {
+  blindMode = !blindMode;
+  $("blind-btn").setAttribute("aria-pressed", String(blindMode));
+  $("blind-btn").textContent = "Blind Mode: " + (blindMode ? "On" : "Off");
+  drawShelf();
+};
+$("shelf").onclick = e => { const b = e.target.closest(".tile"); if (b && !E) load(+b.dataset.i, true); };
+$("stats-toggle").onclick = () => {
+  showAnalytics = !showAnalytics;
+  $("stats-toggle").setAttribute("aria-expanded", String(showAnalytics));
+  $("stats-toggle").classList.toggle("active", showAnalytics);
+  drawAnalytics();
+  if (showAnalytics) $("analytics").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+};
+$("export-btn").onclick = () => {
+  const blob = new Blob([JSON.stringify({ version: 2, exportedAt: new Date().toISOString(), progress: prog, scratchpad: scratchText }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "step3-ccs-progress.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("import-btn").onclick = () => $("import-file").click();
+$("import-file").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const data = JSON.parse(rd.result);
+      if (data.progress && typeof data.progress === "object") { prog = data.progress; saveProg(); }
+      if (typeof data.scratchpad === "string") saveScratch(data.scratchpad);
+      drawProgress(); drawShelf();
+    } catch (err) { alert("Could not import progress JSON."); }
+  };
+  rd.readAsText(f); e.target.value = "";
+};
+$("reset").onclick = () => {
+  if (!confirm("Reset all saved case progress and score history?")) return;
+  prog = {}; saveProg(); drawProgress(); drawShelf();
+};
+$("exam-btn").onclick = () => { if (!CASES.length) return; if (E) { E = null; stopTimer(); syncExam(); load(firstOpen(), true); } else startExam(); };
+
+loadProg();
+Promise.all([
+  fetch("cases.json").then(r => r.json()),
+  fetch("results.json").then(r => r.json()).catch(() => ({})),
+  fetch("updates.json").then(r => r.json()).catch(() => ({})),
+  fetch("orders.json").then(r => r.json()).catch(() => ([]))
+]).then(([a, res, upd, ords]) => {
+  CASES = a; RES = res; UPD = upd; ORDERS = ords;
+  ORDER_MAP = new Map(ords.map(o => [o.n.toLowerCase(), o]));
+  $("n-cases").textContent = a.length;
+  const paramCase = parseInt(new URLSearchParams(location.search).get("case"), 10);
+  const startIdx = Number.isInteger(paramCase) && paramCase >= 0 && paramCase < a.length ? paramCase : firstOpen();
+  drawFilters(); drawProgress(); syncExam(); load(startIdx, false);
+}).catch(() => {
+  $("sim").innerHTML = '<p class="note"><b>Cases did not load.</b> Open this page via a local web server (<code>python3 -m http.server 8000</code>), not by double-clicking the HTML file.</p>';
+  $("prog-text").textContent = "No cases loaded";
+});
+</script>
+</body>
+</html>
