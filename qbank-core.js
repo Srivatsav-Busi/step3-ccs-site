@@ -61,7 +61,27 @@
       if (current) { blocks.push({kind, text: current}); current = ''; }
     };
     let inObjective = false;
+    let inExhibit = false;
     for (const line of lines) {
+      if (/^\[Exhibit\s*[—:-]/i.test(line)) {
+        flush(inObjective ? 'objective' : inExhibit ? 'exhibit' : 'p');
+        inObjective = false;
+        inExhibit = !line.endsWith(']');
+        const cleanedLine = line.replace(/^\[/, '').replace(/\]$/, '');
+        if (inExhibit) { current = cleanedLine; }
+        else { blocks.push({kind: 'exhibit', text: cleanedLine}); }
+        continue;
+      }
+      if (inExhibit) {
+        const closing = line.endsWith(']');
+        const cleanedLine = closing ? line.slice(0, -1) : line;
+        current = current ? (current + '\n' + cleanedLine) : cleanedLine;
+        if (closing) {
+          flush('exhibit');
+          inExhibit = false;
+        }
+        continue;
+      }
       if (/^Educational\s+objective\s*:/i.test(line)) {
         flush(inObjective ? 'objective' : 'p');
         inObjective = true;

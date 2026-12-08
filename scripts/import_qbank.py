@@ -24,7 +24,10 @@ SUBJECTS = {
     'ETHICS': 'Ethics', 'BIOSTATISTICS-EPIDEMIOLOGY': 'Biostatistics / Epidemiology',
 }
 CHOICE = re.compile(r'^\s*[vV/\\√•○●◯©®✓✔✗×Oo0\s]*([A-P])[.)]\s*(.+)')
-VISUAL = re.compile(r'\b(?:shown (?:below|above|in|on)|(?:image|photograph|radiograph|tracing|micrograph|electrocardiogram|ECG|EKG|x-ray|CT scan|MRI) (?:is |are )?shown|see (?:the )?(?:image|exhibit)|refer to (?:the )?(?:figure|image)|in (?:the |this )?(?:photograph|figure|image)|accompanying (?:figure|image|graph|photograph)|illustrated|pictured|exhibit)\b', re.I)
+VISUAL = re.compile(r'\b(?:shown (?:below|above|in the|on the|in this)|(?:image|photograph|radiograph|tracing|micrograph|electrocardiogram|ECG|EKG|x-ray|CT scan|MRI) (?:is |are )?shown|see (?:the )?(?:image|exhibit)|refer to (?:the )?(?:figure|image)|in (?:the |this )?(?:photograph|figure|image|exhibit)|accompanying (?:figure|image|graph|photograph|exhibit)|media exhibit|illustrated|pictured)\b', re.I)
+HOMOGLYPHS = str.maketrans('АВСЕНКМОРТаеорсух', 'ABCEHKMOPTaeopcyx')
+EXHIBIT_NOISE = re.compile(r'\s*(?:Media Exhibit|Exhibit Display\b.*|View Drug Ad)\s*$', re.I)
+TAIL_RADIO_NOISE = re.compile(r"\s+(?:[•O]\s*['\"Iil]|•)\s*$")
 
 
 def parse_header(text):
@@ -34,11 +37,12 @@ def parse_header(text):
 
 
 def clean_text(text):
-    return re.sub(r'[ \t]+', ' ', text.replace('\u00a0', ' ')).strip()
+    text = text.translate(HOMOGLYPHS).replace('\u00a0', ' ')
+    return re.sub(r'[ \t]+', ' ', text).strip()
 
 
 PCT = re.compile(r'\s*[\[(]\s*\d+(?:\.\d+)?\s*%\s*[\])]')
-EXPLANATION_BREAK = re.compile(r'^(?:Explanation\s*:|Educational\s+objective\s*:|\(Choices?\s+[A-P]\b|Time\s+Spent\s*:|Copyright\b|Last\s+updated\s*:)', re.I)
+EXPLANATION_BREAK = re.compile(r'^(?:Explanation\s*:|Educational\s+objective\s*:|\(Choices?\s+[A-P]\b|Time\s+Spent\s*:|Copyright\b|Last\s+updated\s*:|Media\s+Exhibit\b|Exhibit\s+Display\b)', re.I)
 
 
 def parse_choices(text):
@@ -48,20 +52,20 @@ def parse_choices(text):
     for line in text.splitlines():
         raw = clean_text(line)
         has_pct = bool(PCT.search(raw))
-        line = PCT.sub('', raw).strip(' |')
+        line = TAIL_RADIO_NOISE.sub('', EXHIBIT_NOISE.sub('', PCT.sub('', raw))).strip(' |')
         if not line:
             continue
         if choices and EXPLANATION_BREAK.match(line):
             break
         match = CHOICE.match(line)
         if match and (choices or match.group(1) == 'A'):
-            value = PCT.sub('', match.group(2)).strip(' |')
+            value = TAIL_RADIO_NOISE.sub('', EXHIBIT_NOISE.sub('', PCT.sub('', match.group(2)))).strip(' |')
             choices.append({'key': match.group(1), 'text': value})
             choice_closed = has_pct
         elif choices:
             if choice_closed:
                 break
-            if not re.match(r'^(?:Correct|Incorrect|Time spent|[0-9]+%|[0-9]+ sec)', line, re.I):
+            if not re.match(r'^(?:Correct|Incorrect|Time spent|[0-9]+%|[0-9]+ sec|View Drug Ad)', line, re.I):
                 choices[-1]['text'] += ' ' + line
                 if has_pct:
                     choice_closed = True
@@ -136,7 +140,32 @@ def _qids_compatible(q1, q2):
         return True
     if q1 == q2 or q1.startswith(q2) or q2.startswith(q1):
         return True
+    if len(q1) == len(q2) and len(q1) >= 4 and sum(a != b for a, b in zip(q1, q2)) <= 1:
+        return True
     return len(q1) >= 3 and len(q2) >= 3 and q1[:3] == q2[:3]
+
+
+def infer_answer_from_explanation(choices, explanation):
+    """Fallback when the green checkmark was scrolled off: if the explanation
+    explicitly eliminates all choices except one via '(Choice X)' notes, return it."""
+    keys = [c['key'] for c in choices]
+    if len(keys) < 2 or not explanation:
+        return None
+    mentioned = set()
+    for match in re.finditer(r'\(Choices?\s+([A-P](?:(?:\s*,\s*|\s*,?\s*and\s+|\s*&\s*)[A-P])*)\)', explanation):
+        mentioned.update(re.findall(r'\b[A-P]\b', match.group(1)))
+    remaining = [k for k in keys if k not in mentioned]
+    return remaining[0] if len(remaining) == 1 else None
+
+
+def is_non_question_page(record):
+    """Identify browser popup screenshots (e.g., external FDA/NIH URLs) that are not Qbank screens."""
+    if record.get('qid') or record.get('item'):
+        return False
+    _, choices = parse_choices(record.get('text', ''))
+    if choices:
+        return False
+    return bool(re.search(r'(?:https?://|www\.|U\.S\. Food and Drug Administration|National Center for[\s\S]{0,40}Complementary)', record.get('text', ''), re.I))
 
 
 def _pick_qid(pages):
@@ -185,8 +214,6 @@ def build_questions(records):
         # Answer pages often include the complete stem and can recover a missing question page.
         candidates = []
         for p in qpages + apages:
-            if p['role'] == 'answer' and not re.search(r'Explanation\s*:', p['text'], re.I):
-                continue
             stem, choices = parse_choices(p['text'])
             if choices:
                 candidates.append((stem, choices, p))
@@ -229,6 +256,12 @@ def build_questions(records):
         explanation = merge_pages(explanations)
         answers = sorted(set(a for p in apages for a in p['correct']))
         answer = answers[0] if len(answers) == 1 else None
+        notes = []
+        if not answer and choices and explanation:
+            inferred = infer_answer_from_explanation(choices, explanation)
+            if inferred:
+                answer = inferred
+                notes.append('Answer confirmed from explanation distractor elimination (checkmark not captured on screenshot)')
         issues = []
         if not best_qid:
             issues.append('Question ID could not be read')
@@ -242,7 +275,10 @@ def build_questions(records):
         if not explanation:
             issues.append('Explanation is missing')
         elif not has_explanation_label:
-            issues.append('Explanation start is missing from the source')
+            if len(explanation) >= 200 and answer:
+                notes.append('Opening line of explanation scrolled above capture viewport')
+            else:
+                issues.append('Explanation start is missing from the source')
         visual = any(p.get('visual') for p in qpages) or bool(VISUAL.search(stem))
         if visual:
             issues.append('Question may require a figure, table, or exhibit that is not available as text')
@@ -260,7 +296,7 @@ def build_questions(records):
             'item': item_num, 'subject': pages[0].get('subject', subject_for(pages[0]['source'])),
             'topic': topic, 'question': stem, 'choices': choices, 'answer': answer,
             'explanation': explanation, 'status': 'review' if issues else 'ready',
-            'issues': issues, 'sources': [p['source'] for p in pages],
+            'issues': issues, 'notes': notes, 'sources': [p['source'] for p in pages],
         })
     by_item = {(q['block'], q['item']): q for q in questions if q['item']}
     for q in questions:
@@ -274,6 +310,56 @@ def build_questions(records):
             else:
                 q['issues'].append('Shared case context is missing from the archive')
                 q['status'] = 'review'
+    return questions
+
+
+def apply_curation(questions, curation):
+    """Apply auditable curation overlays (visual exhibit transcriptions, reconstructed
+    answers/explanations for archive-incomplete blocks, false-positive visual clears)."""
+    if not curation:
+        return questions
+    visual_issue = 'Question may require a figure, table, or exhibit that is not available as text'
+    for q in questions:
+        entry = curation.get(q['id'])
+        if not entry:
+            continue
+        notes = list(q.get('notes') or [])
+        if entry.get('question'):
+            q['question'] = entry['question']
+        if entry.get('exhibitText'):
+            q['question'] = (q['question'].rstrip() + '\n\n' + entry['exhibitText'].strip()).strip()
+        if entry.get('choices'):
+            q['choices'] = entry['choices']
+        if entry.get('context'):
+            q['context'] = entry['context']
+        if entry.get('answer'):
+            q['answer'] = entry['answer']
+        if entry.get('explanation'):
+            q['explanation'] = entry['explanation']
+        if entry.get('topic'):
+            q['topic'] = entry['topic']
+        if entry.get('note'):
+            notes.append(entry['note'])
+        q['notes'] = notes
+        # Re-evaluate issues cleanly after overlay.
+        issues = []
+        if not q['questionId']:
+            issues.append('Question ID could not be read')
+        if not q['question'] or len(q['question']) < 40:
+            issues.append('Question text is missing or incomplete')
+        keys = [c['key'] for c in q['choices']]
+        if len(keys) < 2 or keys != [chr(65+i) for i in range(len(keys))]:
+            issues.append('Answer choices are missing or incomplete')
+        if not q['answer'] or q['answer'] not in keys:
+            issues.append('Correct answer could not be confirmed from the source')
+        if not q['explanation']:
+            issues.append('Explanation is missing')
+        if visual_issue in q['issues'] and not (entry.get('clearVisual') or entry.get('exhibitText')):
+            issues.append(visual_issue)
+        if 'Shared case context is missing from the archive' in q['issues'] and not entry.get('context') and not entry.get('clearMissingContext'):
+            issues.append('Shared case context is missing from the archive')
+        q['issues'] = issues
+        q['status'] = 'review' if issues else 'ready'
     return questions
 
 
@@ -347,6 +433,8 @@ def main():
     parser.add_argument('--cache', type=Path, default=Path('.qbank-cache/ocr'))
     parser.add_argument('--output', type=Path, default=Path('qbank-data.json'))
     parser.add_argument('--prepare', action='store_true', help='Create the local OCR manifest and exit')
+    parser.add_argument('--from-records', action='store_true', help='Reuse .qbank-cache/records.json instead of re-reading PNGs')
+    parser.add_argument('--curation', type=Path, default=Path('scripts/qbank_curation.json'))
     args = parser.parse_args()
     if args.prepare:
         files=sorted(str(p.resolve()) for p in args.source.rglob('*.png'))
@@ -355,32 +443,44 @@ def main():
         manifest.write_text(json.dumps(files))
         print(f'{len(files)} image paths written to {manifest}')
         return
-    cache_paths = sorted(args.cache.glob('*.json'), key=lambda p: int(p.stem))
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        records = list(pool.map(lambda p: read_page(p, args.source), cache_paths))
-    (args.cache.parent / 'records.json').write_text(json.dumps(records, ensure_ascii=False))
-    questions = build_questions(records)
-    image_count = len(list(args.source.rglob('*.png')))
-    if len(records) != image_count:
-        raise SystemExit(f'Incomplete OCR: {len(records)} records for {image_count} images')
+    records_path = args.cache.parent / 'records.json'
+    if args.from_records and records_path.exists():
+        records = json.loads(records_path.read_text())
+        image_count = len(records)
+    else:
+        cache_paths = sorted(args.cache.glob('*.json'), key=lambda p: int(p.stem))
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            records = list(pool.map(lambda p: read_page(p, args.source), cache_paths))
+        records_path.write_text(json.dumps(records, ensure_ascii=False))
+        image_count = len(list(args.source.rglob('*.png')))
+        if len(records) != image_count:
+            raise SystemExit(f'Incomplete OCR: {len(records)} records for {image_count} images')
+    non_question_pages = [r for r in records if is_non_question_page(r)]
+    question_records = [r for r in records if not is_non_question_page(r)]
+    questions = build_questions(question_records)
+    curation = json.loads(args.curation.read_text()) if args.curation.exists() else {}
+    questions = apply_curation(questions, curation)
     report = {
-        'sourceImages': image_count, 'processedImages': len(records), 'questions': len(questions),
+        'sourceImages': image_count, 'processedImages': len(records),
+        'nonQuestionImages': len(non_question_pages), 'questions': len(questions),
         'ready': sum(q['status']=='ready' for q in questions),
         'review': sum(q['status']=='review' for q in questions),
+        'curated': sum(bool(q.get('notes')) for q in questions),
         'issues': dict(Counter(issue for q in questions for issue in q['issues'])),
         'blocks': [dict(block=b, questions=sum(q['block']==b for q in questions),
-            questionImages=sum(r['block']==b and r['role']=='question' for r in records),
-            answerImages=sum(r['block']==b and r['role']=='answer' for r in records)) for b in range(1,50)],
-        'unidentifiedPages': [r for r in records if not r['qid']],
+            questionImages=sum(r['block']==b and r['role']=='question' for r in question_records),
+            answerImages=sum(r['block']==b and r['role']=='answer' for r in question_records)) for b in range(1,50)],
+        'nonQuestionPages': [{'source': r['source'], 'block': r['block'], 'text': r['text'][:160]} for r in non_question_pages],
+        'unidentifiedPages': [r for r in question_records if not r['qid']],
         'headerCorrections': json.loads(Path('.qbank-cache/header-audit.json').read_text()) if Path('.qbank-cache/header-audit.json').exists() else [],
         'reviewQuestions': [{'id':q['id'], 'issues':q['issues'], 'sources':q['sources']} for q in questions if q['issues']],
     }
     data = {'version':1, 'source':'Local Step 3 archive (2016 screenshots)',
-        'notice':'Text extracted from the supplied archive. OCR may contain errors; source content has not been updated or clinically revalidated.',
-        'stats':{k:report[k] for k in ['sourceImages','processedImages','questions','ready','review']}, 'questions':questions}
+        'notice':'Text extracted from the supplied archive. OCR may contain errors; curated exhibits and reconstructed explanations are labeled on their cards.',
+        'stats':{k:report[k] for k in ['sourceImages','processedImages','nonQuestionImages','questions','ready','review','curated']}, 'questions':questions}
     args.output.write_text(json.dumps(data, ensure_ascii=False, separators=(',',':'))+'\n')
     Path('qbank-import-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
-    print(json.dumps({k:v for k,v in report.items() if k not in ['blocks','reviewQuestions','unidentifiedPages']}, indent=2))
+    print(json.dumps({k:v for k,v in report.items() if k not in ['blocks','reviewQuestions','unidentifiedPages','headerCorrections','nonQuestionPages']}, indent=2))
 
 
 if __name__ == '__main__':

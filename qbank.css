@@ -26,6 +26,10 @@ input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px 
 .prose-choice-note { padding-left: .7rem; border-left: 2px solid var(--line); }
 .objective-box { margin-top: .35rem; padding: .9rem 1rem; border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); display: grid; gap: .35rem; }
 .objective-label { font-family: var(--display); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.exhibit-box { padding: .85rem 1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-left: 3px solid var(--accent); border-radius: 6px; background: color-mix(in srgb, var(--accent) 5%, var(--surface)); display: grid; gap: .35rem; }
+.exhibit-label { font-family: var(--mono); font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.exhibit-body { white-space: pre-wrap; font-size: .94rem; line-height: 1.65; }
+.curation-note { margin-top: .9rem; padding: .55rem .75rem; border-radius: 6px; background: color-mix(in srgb, var(--muted) 8%, var(--surface)); color: var(--muted); font-size: .8rem; }
 .question-text { margin-bottom: 1.5rem; }
 .context { border-left: 3px solid var(--accent); padding-left: 1rem; margin-bottom: 1.5rem; }
 .context summary { cursor: pointer; font-weight: 500; margin-bottom: .5rem; }

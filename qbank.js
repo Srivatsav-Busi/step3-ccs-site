@@ -33,6 +33,15 @@
         const box = element('div', 'objective-box');
         box.append(element('strong', 'objective-label', 'Educational objective'), element('p', '', block.text));
         container.append(box);
+      } else if (block.kind === 'exhibit') {
+        const box = element('div', 'exhibit-box');
+        const m = block.text.match(/^Exhibit\s*[—:-]\s*([^:]+):\s*([\s\S]*)$/i);
+        if (m) {
+          box.append(element('strong', 'exhibit-label', `Exhibit · ${m[1].trim()}`), element('div', 'exhibit-body', m[2].trim()));
+        } else {
+          box.append(element('strong', 'exhibit-label', 'Transcribed Exhibit'), element('div', 'exhibit-body', block.text));
+        }
+        container.append(box);
       } else if (block.kind === 'meta') {
         container.append(element('p', 'prose-meta', block.text));
       } else if (block.kind === 'lab') {
@@ -201,6 +210,9 @@
     if (q.topic) panel.append(element('h3','',q.topic));
     else panel.append(element('h3','','Explanation'));
     panel.append(renderFormattedProse(q.explanation || 'No explanation was available in the archive.'));
+    if (Array.isArray(q.notes) && q.notes.length) {
+      panel.append(element('p', 'curation-note', `Source note: ${q.notes.join(' · ')}`));
+    }
     panel.append(element('p','source-note',`Archive question ${q.questionId || '(ID unreadable)'} · Block ${q.block} · ${q.sources.length} source pages transcribed`));
     const actions = element('div','actions');
     actions.append(button('Try again','action',renderQuestion));

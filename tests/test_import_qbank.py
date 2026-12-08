@@ -1,5 +1,5 @@
 import unittest
-from scripts.import_qbank import parse_header, parse_choices, merge_pages, build_questions
+from scripts.import_qbank import parse_header, parse_choices, merge_pages, build_questions, infer_answer_from_explanation, apply_curation, is_non_question_page
 
 
 class ImportTests(unittest.TestCase):
@@ -72,6 +72,17 @@ class ImportTests(unittest.TestCase):
         q = build_questions(records)[0]
         self.assertEqual(q['explanation'], 'The MELD score includes bilirubin, INR, and creatinine.')
         self.assertNotIn('[11%]', q['explanation'])
+
+    def test_cyrillic_homoglyph_choice_and_distractor_elimination_and_curation(self):
+        _, choices = parse_choices('Risk by age 45?\n\u0410. <10%\nB. >95% Media Exhibit')
+        self.assertEqual(choices, [{'key': 'A', 'text': '<10%'}, {'key': 'B', 'text': '>95%'}])
+        self.assertEqual(infer_answer_from_explanation(choices, 'FAP risk is near 100%. (Choice A) Much higher than 10%.'), 'B')
+        self.assertTrue(is_non_question_page({'qid': None, 'item': None, 'text': 'U.S. Food and Drug Administration https://www.fda.gov'}))
+        qs = build_questions([dict(source='q.png', block=13, role='question', qid='5000', item=1, text='A 60-year-old man presents with urinary retention and BPH. Best step?\nA. Watch\nB. Foley', correct=[], visual=False)])
+        self.assertEqual(qs[0]['status'], 'review')
+        apply_curation(qs, {'b13-q5000': {'answer': 'B', 'explanation': 'Immediate Foley catheterization.', 'note': 'Reconstructed'}})
+        self.assertEqual(qs[0]['status'], 'ready')
+        self.assertEqual(qs[0]['answer'], 'B')
 
     def test_shared_vignette_context_is_carried_to_followup(self):
         records = [

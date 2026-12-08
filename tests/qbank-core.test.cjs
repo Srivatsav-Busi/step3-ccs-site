@@ -37,4 +37,9 @@ test('formatProseBlocks reflows wrapped OCR text, highlights educational objecti
     {kind:'p', text:'(Choice A) Distractor note.'},
     {kind:'objective', text:'Key takeaway for practice.'},
   ]);
+  const exBlocks = formatProseBlocks('Stem text.\n[Exhibit — Chest X-ray: Left lower lobe infiltrate.]');
+  assert.deepEqual(exBlocks, [
+    {kind:'p', text:'Stem text.'},
+    {kind:'exhibit', text:'Exhibit — Chest X-ray: Left lower lobe infiltrate.'},
+  ]);
 });

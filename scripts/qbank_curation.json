@@ -1,0 +1,680 @@
+{
+  "b9-q9940": {
+    "clearVisual": true
+  },
+  "b31-q5747": {
+    "clearVisual": true
+  },
+  "b32-q6279": {
+    "clearVisual": true,
+    "choices": [
+      {
+        "key": "A",
+        "text": "Maternal treatment: Yes · Maternal vaccine: Yes · Infant HBIG: Yes · Infant vaccine: No"
+      },
+      {
+        "key": "B",
+        "text": "Maternal treatment: Yes · Maternal vaccine: Yes · Infant HBIG: Yes · Infant vaccine: Yes"
+      },
+      {
+        "key": "C",
+        "text": "Maternal treatment: No · Maternal vaccine: Yes · Infant HBIG: Yes · Infant vaccine: No"
+      },
+      {
+        "key": "D",
+        "text": "Maternal treatment: No · Maternal vaccine: No · Infant HBIG: Yes · Infant vaccine: Yes"
+      },
+      {
+        "key": "E",
+        "text": "Maternal treatment: Yes · Maternal vaccine: No · Infant HBIG: No · Infant vaccine: Yes"
+      }
+    ],
+    "note": "Answer-choice table reformatted cleanly from source OCR."
+  },
+  "b7-q1000": {
+    "exhibitText": "[Exhibit — Contrast Enema: Normal-caliber rectosigmoid colon with an abrupt transition zone to a markedly dilated proximal descending colon and retained contrast.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b7-q6397": {
+    "exhibitText": "[Exhibit — Clinical Photograph: Well-appearing newborn with mild yellow discoloration of the facial skin and sclerae; no bruising, rash, or distress.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b7-q6068": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Diaper): Dark red, mucoid, gelatinous bloody stool ('currant jelly' appearance) in the infant's diaper.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b22-q6029": {
+    "exhibitText": "[Exhibit — Clinical Photograph: Normal-appearing uncircumcised penis with a smooth, hypoplastic, poorly rugated, empty scrotum bilaterally.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b23-q6303": {
+    "exhibitText": "[Exhibit — Head CT (Bone Window): Diffuse, marked thickening of the cranial vault (calvarium) with mixed sclerotic and lytic ('cotton-wool') bone remodeling and widened diploic space.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b23-q10074": {
+    "exhibitText": "[Exhibit — Right Elbow/Forearm X-ray (Lateral View): Displaced supracondylar fracture of the distal humerus with posterior displacement of the distal fragment and soft-tissue swelling.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b24-q6402": {
+    "exhibitText": "[Exhibit — Pelvis/Hip X-ray (AP View): Medial and posterior displacement of the right femoral head epiphysis relative to the femoral neck (disrupted Klein line on the right; left hip normal).]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b25-q9949": {
+    "exhibitText": "[Exhibit — Left Wrist X-ray (AP, Oblique, and Lateral Views): Transverse fracture of the distal radius metaphysis with dorsal angulation and dorsal displacement of the distal fragment ('dinner fork' deformity).]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b26-q6307": {
+    "exhibitText": "[Exhibit — Ocular Photograph: Left-sided partial ptosis (drooping of the left upper eyelid) and left miosis (constricted left pupil compared with the normal right pupil).]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b26-q1002": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Back): Well-demarcated, oval, lance-shaped hypopigmented macule ('ash-leaf' patch) on the trunk.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b26-q6076": {
+    "exhibitText": "[Exhibit — Noncontrast Head CT (Axial): Marked symmetric enlargement of the lateral ventricles (ventriculomegaly) that is disproportionate to the degree of cortical sulcal atrophy.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b27-q6391": {
+    "exhibitText": "[Exhibit — Clock Drawing Test: Pre-drawn circle with all numerals 1 through 12 crowded exclusively into the right half of the clock face, overlapping at the bottom right, with no clock hands drawn.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b28-q1024": {
+    "exhibitText": "[Exhibit — Funduscopic Photograph: Elevated, hyperemic optic disc with blurred, indistinct disc margins, obscuration of vessels crossing the disc edge, and peripapillary flame hemorrhages.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b29-q6011": {
+    "exhibitText": "[Exhibit — Chest X-ray (PA View): New left lower lobe airspace consolidation/infiltrate obscuring the left hemidiaphragm border; heart size normal without pneumothorax.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b33-q1000": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Palms): Scattered small oval, grayish vesicles and erythematous maculopapules on the palmar surfaces of both hands.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b34-q5598": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Face): Brightly erythematous, warm, edematous, shiny plaque across the central face (nose and malar cheeks) with sharply demarcated, raised borders.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b35-q11597": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Palms): Multiple discrete reddish-brown/copper-colored macules and slightly scaly papules distributed symmetrically across both palms.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b37-q1015": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Dorsal Hands): Erythematous-to-violaceous flat-topped papules and plaques overlying the metacarpophalangeal and proximal interphalangeal joints bilaterally, with periungual erythema.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b37-q5634": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Arm): Numerous coalescent, raised, edematous erythematous wheals with central pallor (hives) across the upper extremity.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b39-q1024": {
+    "exhibitText": "[Exhibit — Funduscopic Photograph (Left Eye): Diffuse pale, opacified (whitened) ischemic retina with attenuated arterioles and a prominent reddish-orange spot at the fovea ('cherry-red spot').]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b39-q10444": {
+    "exhibitText": "[Exhibit — Funduscopic Photograph (Right Eye): Pale, edematous retina throughout the posterior pole with narrowed retinal arteries and a distinct central cherry-red foveal spot.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q5562": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Upper Back/Shoulder): Multiple coalescing hypopigmented and light-tan macules and patches with very fine, subtle surface scale over the upper trunk.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q1152": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Inframammary/Intertriginous Fold): Bright, beefy-red, macerated, fissured erythematous plaque deep in the skin fold with scattered smaller peripheral 'satellite' erythematous papules and pustules.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q1030": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Ear Helix): Rough, crusted, hyperkeratotic, scaly erythematous papule/plaque on the sun-exposed superior helix of the ear.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q5335": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Dorsal Hands): Sun-damaged skin with multiple small, rough, gritty, scaly pink-to-gray papules and thin plaques across the dorsal hands.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q1007": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Plantar Great Toe): Well-circumscribed, firm, hyperkeratotic, rough-surfaced papule with central pinpoint black dots and interruption of normal skin lines on the plantar surface of the left great toe.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q1036": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Arm): Scattered well-circumscribed, raised, edematous erythematous wheals with central blanching/pallor and surrounding flare on the upper arm.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q10020": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Feet): Diffuse erythema, dry scaling, and interdigital maceration across the toes and plantar/lateral borders of both feet, accompanied by thickened, yellow, dystrophic toenails.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q10018": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Left Earlobe): Smooth, firm, shiny, well-circumscribed rubbery fibrous nodule growing beyond the boundaries of the original piercing tract on the posterior/inferior earlobe.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q5832": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Upper Arm): Brightly erythematous, sharply demarcated sunburn-like plaque confined to the sun-exposed skin of the upper arm (sparing shirt-covered skin).]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q6050": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Face): Persistent central facial erythema involving the cheeks and nose with scattered small erythematous papules and fine telangiectasias, without comedones.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q10014": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Skin): Smooth, firm, dome-shaped, flesh-colored to pearly papule with a distinct central dimple (umbilication), accompanied by a few smaller adjacent papules.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q1025": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Abdomen): Small (3–4 mm), sharply circumscribed, bright cherry-red, smooth dome-shaped vascular papule on the abdominal skin.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q5538": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Infant Trunk): Widespread, ill-defined erythematous, scaly, slightly excoriated patches across the infant's abdomen and chest, sparing the diaper area.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q6195": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Volar Wrists/Forearms): Multiple clustered, flat-topped, polygonal, violaceous (purple), shiny papules and plaques on the flexor surfaces of both wrists and forearms.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q10057": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Trunk & Arms): Extensive erythematous and urticarial plaques across the chest, abdomen, and arms studded with numerous large, firm, tense, fluid-filled bullae without widespread skin sloughing.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q10757": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Right Axilla): Multiple small, soft, flesh-colored to hyperpigmented, pedunculated papules attached by thin stalks in the axillary fold.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q6216": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Right Lateral Trunk): Dense cluster of grouped clear-to-cloudy vesicles on an erythematous base distributed along a unilateral thoracic dermatome that stops sharply at the midline.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q5164": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Back): Numerous scattered light-to-medium brown macules and nevi distributed across the upper and mid back.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b40-q5165": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Close-Up Skin Lesion): Solitary 8-mm dark brown-to-black pigmented plaque with asymmetric shape, notched/irregular borders, and subtle color variegation.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q1005": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Fingers/Nails): Diffuse swelling of multiple digits with nail pitting, distal onycholysis (separation of nail plate from nail bed), and yellow-brown subungual discoloration.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q1000": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Hands/Fingers): Erythematous, dry, scaly, hyperkeratotic plaques with painful-appearing superficial fissures across the volar and lateral surfaces of the fingers.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q5775": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Scalp): Well-circumscribed circular patch of hair loss on the scalp with gray-white scaling, mild underlying erythema, and broken short hair shafts ('black dots').]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q11554": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Back): Multiple well-demarcated, tan-to-dark brown, waxy, verrucous plaques with a classic 'stuck-on' appearance scattered across the back.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q5815": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Toenails): Great toenail is markedly thickened, yellow-brown, brittle, and crumbling with subungual hyperkeratotic debris; adjacent toenails show similar early changes.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q1007": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Right Axilla): Inflamed erythematous subcutaneous nodules, fibrotic rope-like scars, and sinus tracts in the right axillary fold.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q7322": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Volar Wrist/Palm): Multiple tiny erythematous papules, excoriations, and faint linear thread-like burrows on the palmar aspect of the wrist and hand.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q5809": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Cheek): Scattered open and closed comedones along with multiple small erythematous inflammatory papules and a few superficial pustules on the cheek; no deep nodulocystic lesions or severe scarring.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q1004": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Lower Abdomen): Well-localized erythematous, excoriated, scaly, slightly lichenified plaque positioned directly underneath the metal buckle of the patient's jeans belt.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q1060": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Face): Symmetric, blotchy, light-to-dark brown hyperpigmented macules and patches over the malar cheeks and upper lip without erythema, scale, or induration.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q10071": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Upper Back/Neck): Diffuse xerotic (dry) skin with excoriated, thickened, hyperpigmented lichenified plaques across the upper back and posterior shoulders.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q9975": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Scalp): Sun-damaged balding scalp with numerous small, rough, scaly erythematous papules and thin crusty plaques across the crown.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q5643": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Extensor Knee): Large, sharply demarcated, erythematous plaque over the anterior knee covered by thick, adherent silvery-white scales.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q5527": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Diaper Area): Confluent bright erythema over the convex surfaces of the buttocks and perineum with sparing of the deep inguinal and gluteal skin creases, and no satellite pustules.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q1006": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Index Finger): Erythema, edema, and multiple tense small vesicles and bullae localized to the skin of the index finger and webspace where the topical ointment was applied.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b41-q5361": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Right Shoulder): Well-demarcated, bright crimson-red, lobulated, slightly raised 1.5-cm vascular plaque ('strawberry' appearance) on the shoulder with intact overlying skin and no ulceration.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b42-q5339": {
+    "exhibitText": "[Exhibit — Clinical Photograph (Lower Extremities): Symmetric crop of numerous coalescing erythematous-to-violaceous palpable purpuric macules and papules distributed across both legs and thighs.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b43-q5168": {
+    "exhibitText": "[Exhibit — Family Pedigree (3 Generations): Generation I: Affected mother × unaffected father -> all 3 children (2 sons, 1 daughter) are affected. Generation II: Affected son × unaffected wife -> 0 of 2 children affected (both son and daughter unaffected); Affected daughter × unaffected husband -> all 3 children (2 sons, 1 daughter) are affected; Unaffected son's/other branch shows affected female transmitting to all offspring regardless of sex, while affected males transmit to NO offspring.]",
+    "note": "Visual exhibit transcribed from source screenshot."
+  },
+  "b47-q9957": {
+    "exhibitText": "[Exhibit — Scatter Plots of Catheter vs Midstream Urine (MSU) Bacterial Counts (log10 CFU/mL): Enterococci r = 0.341 (widely scattered, poor correlation); Other Gram Negative Rods r = 0.810; Klebsiella pneumoniae r = 0.983; Staphylococcus saprophyticus r = 0.999; (also note E. coli and Group B strep had higher correlation than Enterococci).]",
+    "note": "Biostatistics figure transcribed from source screenshot."
+  },
+  "b47-q9911": {
+    "exhibitText": "[Exhibit — 3 ROC Curves comparing Model 1 vs Model 2 (Sensitivity % vs 100 − Specificity %):\n• Mortality: Model 1 AUC = 0.782 vs Model 2 AUC = 0.632 (P = 0.02)\n• Discharge to rehabilitation facility: Model 1 AUC = 0.821 vs Model 2 AUC = 0.582 (P = 0.01)\n• Postoperative MI or stroke: Model 1 AUC = 0.718 vs Model 2 AUC = 0.567 (P = 0.03)]",
+    "note": "Biostatistics figure transcribed from source screenshot."
+  },
+  "b47-q1143": {
+    "exhibitText": "[Exhibit — Structured Abstract Table: Intensive vs Moderate Statin Therapy (32,752 total participants; 16,408 intensive, 16,344 moderate):\n• Incident diabetes: Intensive = 18.9 cases per 1,000 patient-years (1,449/16,408) vs Moderate = 16.9 cases per 1,000 patient-years (1,300/16,344); 149 more cases with intensive therapy.\n• Major cardiovascular events: Intensive = 44.5 events per 1,000 patient-years (3,134/16,408) vs Moderate = 51.6 events per 1,000 patient-years (3,550/16,344); 416 fewer events with intensive therapy.]",
+    "note": "Structured abstract table formatted cleanly from source screenshot."
+  },
+  "b47-q9908": {
+    "exhibitText": "[Exhibit — Two Bar Graphs of Participation in Cardiac Rehabilitation (%) across 1991–1995, 1996–2000, 2001–2005, and 2006–2010:\n• Top graph (by Age, P-value for interaction age*year < 0.001): Young (<70 yrs) remained ~68%–73% across all periods; Elderly (>=70 yrs) rose steadily from ~38% (1991–1995) to ~40%, ~42%, and ~55% (2006–2010).\n• Bottom graph (by Sex, P-value for interaction sex*year = 0.002): Men declined from ~70% (1991–1995) to ~65%, ~60%, and ~56% (2006–2010); Women were lower overall (~43%, ~45%, ~43%, ~50%).]",
+    "note": "Biostatistics figure transcribed from source screenshot."
+  },
+  "b47-q1139": {
+    "exhibitText": "[Exhibit — BoXeva Drug Advertisement (52-week comparison of Metformin + BoXeva [N=802] vs Metformin + glimepiride [N=812]):\n• Weight change (mean baseline 178 vs 179 lbs): BoXeva −3.6% vs glimepiride +2.1% (difference 11.2 lbs or 6.4%, p < 0.01).\n• Mean A1c change from baseline (baseline 7.8% in both groups): Glimepiride dropped faster initially (~−0.8% at 16–20 weeks) then drifted up to ~−0.6% at 52 weeks; BoXeva reached ~−0.65% by 24 weeks and remained ~−0.65% at 52 weeks. At 52 weeks, the two curves converge with overlapping SEM error bars.\n• Blood pressure change (secondary endpoint): BoXeva −2.7 mm Hg vs glimepiride +1.6 mm Hg at 52 weeks (p < 0.01).]",
+    "note": "Drug advertisement data transcribed from source screenshot."
+  },
+  "b47-i17-q1139": {
+    "exhibitText": "[Exhibit — BoXeva Drug Advertisement: BoXeva (SGLT2 inhibitor) added to metformin vs glimepiride added to metformin over 52 weeks (weight −3.6% vs +2.1%, similar A1c reduction at 52 weeks, BP −2.7 vs +1.6 mm Hg).]",
+    "note": "Drug advertisement summary transcribed from source screenshot."
+  },
+  "b47-q7934": {
+    "exhibitText": "[Exhibit — Cervical Cancer Screening Study Results Table (N = 10,154 women):\n• Pap only (ASCUS or worse): Sensitivity 56.4%, Specificity 97.3%\n• Pap only (LSIL or worse): Sensitivity 42.2%, Specificity 99.1%\n• HPV only (>=1 pg HPV DNA/mL): Sensitivity 97.4%, Specificity 94.3%\n• HPV only (>=2 pg HPV DNA/mL): Sensitivity 81.1%, Specificity 95.5%\n• Pap followed by HPV triage: Sensitivity 53.8%, Specificity 98.7%\n• HPV followed by Pap triage: Sensitivity 53.8%, Specificity 99.1%\n• HPV + Pap co-testing: Sensitivity 100%, Specificity 92.5%]",
+    "note": "Abstract results table formatted cleanly from source screenshot."
+  },
+  "b47-q7935": {
+    "exhibitText": "[Exhibit — Cervical Cancer Screening Study Results Table (N = 10,154): Compares Sensitivity and Specificity of Pap alone (56.4% / 97.3%), HPV DNA alone (97.4% / 94.3%), sequential triage (53.8% / 98.7%–99.1%), and co-testing (100% / 92.5%).]",
+    "note": "Abstract results table formatted cleanly from source screenshot."
+  },
+  "b47-q7936": {
+    "exhibitText": "[Exhibit — Cervical Cancer Screening Study Results Table (N = 10,154): All women with abnormal Pap or positive HPV underwent colposcopy & biopsy, as did a random sample of women with negative test results.]",
+    "note": "Abstract study design formatted cleanly from source screenshot."
+  },
+  "b47-q7940": {
+    "exhibitText": "[Exhibit — Rivaroxaban ACS Trial Results Table (N = 15,526; Rivaroxaban 2.5 mg BID vs 5 mg BID vs Combined vs Placebo, Hazard Ratio [95% CI]):\n• Primary efficacy endpoint (CV death, MI, or stroke): 2.5 mg = 0.84 (0.72–0.97); 5 mg = 0.85 (0.73–0.98); Combined = 0.84 (0.74–0.96)\n• Death from CV causes: 2.5 mg = 0.66 (0.51–0.86); 5 mg = 0.94 (0.75–1.20); Combined = 0.80 (0.65–0.99)\n• Death from MI: 2.5 mg = 0.90 (0.75–1.09); 5 mg = 0.79 (0.65–0.97); Combined = 0.85 (0.72–1.00)\n• Death from stroke: 2.5 mg = 1.13 (0.74–1.73); 5 mg = 1.34 (0.90–2.02); Combined = 1.24 (0.86–1.78)\n• Death from any cause, MI, or stroke: 2.5 mg = 0.83 (0.72–0.97); 5 mg = 0.84 (0.73–0.98); Combined = 0.84 (0.74–0.95)]",
+    "note": "Abstract results table formatted cleanly from source screenshot."
+  },
+  "b47-q7941": {
+    "exhibitText": "[Exhibit — Rivaroxaban ACS Trial (N = 15,526): Randomized controlled trial analyzed with an intention-to-treat approach comparing rivaroxaban 2.5 mg BID, 5 mg BID, and placebo.]",
+    "note": "Abstract summary formatted cleanly from source screenshot."
+  },
+  "b47-q7942": {
+    "exhibitText": "[Exhibit — Rivaroxaban ACS Trial (N = 15,526): Randomized controlled trial evaluating efficacy and bleeding safety of rivaroxaban 2.5 mg BID and 5 mg BID vs placebo.]",
+    "note": "Abstract summary formatted cleanly from source screenshot."
+  },
+  "b47-q7931": {
+    "exhibitText": "[Exhibit — LDL-P Advertisement (Page 2 of 2): The LDL-P mean was 400 nmol/L (standard deviation: 50 nmol/L). LDL-C and LDL-P levels were normally distributed. Cumulative incidence of cardiovascular events over 5 years of follow-up was highest in High LDL-P (>=400 nmol/L, ~0.085), followed by High LDL-C (>=100 mg/dL, ~0.068), Low LDL-C (<100 mg/dL, ~0.032), and lowest in Low LDL-P (<400 nmol/L, ~0.022).]",
+    "note": "Drug advertisement figure transcribed from source screenshot."
+  },
+  "b47-q7932": {
+    "exhibitText": "[Exhibit — LDL-P Advertisement (Page 2 of 2): 5,584 individuals had baseline LDL-C and LDL-P measured (mean LDL-P 400 nmol/L, SD 50 nmol/L) and were followed forward for 5 years to track cumulative incidence of cardiovascular events across High/Low LDL-P and LDL-C strata.]",
+    "note": "Drug advertisement figure transcribed from source screenshot."
+  },
+  "b47-q7933": {
+    "exhibitText": "[Exhibit — LDL-P Advertisement (Page 2 of 2): Prospective 5-year tracking of cumulative incidence of cardiovascular events stratified by baseline LDL-P (>=400 vs <400 nmol/L) and LDL-C (>=100 vs <100 mg/dL) in individuals without prior CVD.]",
+    "note": "Drug advertisement figure transcribed from source screenshot."
+  },
+  "b48-q9952": {
+    "exhibitText": "[Exhibit — Adverse Events Table (Transfusion group N=110 vs Observation group N=105):\n• Acute chest syndrome: Observation N=105 (43 events), Transfusion N=110 (7 events); IRR 0.14 (0.05–0.31), P < 0.001\n• Avascular hip necrosis (symptomatic): Observation N=105 (7 events), Transfusion N=110 (2 events); IRR 0.27 (0.04–0.81), P = 0.03\n• Headache: Observation N=105 (89 events), Transfusion N=110 (79 events); IRR 0.69 (0.32–1.21), P = 0.51\n• Iron overload (ferritin >1500 ng/mL): Observation N=35 tested (38 events), Transfusion N=91 tested (1,370 events); IRR 16.41 (6.21–849.21), P < 0.001\n• Vasoocclusive crisis: Observation N=105 (301 events), Transfusion N=110 (143 events); IRR 0.42 (0.18–0.79), P = 0.004]",
+    "note": "Study results table formatted cleanly from source screenshot."
+  },
+  "b48-q9946": {
+    "exhibitText": "[Exhibit — ANi (N=5,012) vs ACEi (N=5,130) Trial Adverse Events Table, n (%):\n• >1 hospitalization for CHF exacerbation within 90 days: ANi 626 (12.5%) vs ACEi 826 (16.1%), P = 0.002\n• Symptomatic hypotension (SBP <90 mm Hg): ANi 205 (4.1%) vs ACEi 67 (1.3%), P < 0.001\n• Elevated creatinine (>2.5 mg/dL): ANi 145 (2.9%) vs ACEi 210 (4.1%), P = 0.006\n• Elevated serum potassium (>5.5 mmol/L): ANi 842 (16.8%) vs ACEi 882 (17.2%), P = 0.21\n• Cough: ANi 506 (10.1%) vs ACEi 703 (13.7%), P < 0.001]",
+    "note": "Study results table formatted cleanly from source screenshot."
+  },
+  "b48-q9947": {
+    "exhibitText": "[Exhibit — Angioedema Events Table, ANi (N=5,012) vs ACEi (N=5,130), n (%):\n• No treatment or only antihistamines: ANi 11 (0.2%) vs ACEi 5 (0.1%), P = 0.21\n• Catecholamines/glucocorticoids, no hospitalization: ANi 5 (0.1%) vs ACEi 4 (0.1%), P = 0.64\n• Hospitalization, no airway compromise: ANi 3 (0.1%) vs ACEi 2 (<0.1%), P = 0.31\n• Airway compromise: ANi 0 vs ACEi 0]",
+    "note": "Study results table formatted cleanly from source screenshot."
+  },
+  "b48-q9944": {
+    "exhibitText": "[Exhibit — Stepwise Logistic Regression Table (Variables Associated with Upper GI Rebleeding, N=2,488):\n• Sex (female): OR 0.293 (95% CI 0.112–0.832)\n• Helicobacter pylori infection: OR 0.371 (95% CI 0.271–0.910)\n• Hematochezia: OR 2.467 (95% CI 1.037–6.712)\n• Number of comorbidities: OR 2.500 (95% CI 2.145–2.812)\n• Endoscopic therapy with epinephrine injection only: OR 6.846 (95% CI 1.761–25.246)\n• Endoscopic therapy with thermal coagulation only: OR 6.706 (95% CI 1.373–33.497)\n• Combination endoscopic therapy (epinephrine + thermal): OR 2.453 (95% CI 1.071–5.641)]",
+    "note": "Study results table formatted cleanly from source screenshot."
+  },
+  "b48-q9954": {
+    "exhibitText": "[Exhibit — Cognitive Performance Scores at Week 72 (Higher = Worse Impairment; Mild vs Moderate Alzheimer Disease, Placebo vs mAb):\n• Score 1: Mild Placebo 5.2 vs mAb 3.7 (diff −1.5 [−2.9 to 0.8], P=0.19); Moderate Placebo 11.1 vs mAb 10.3 (diff −0.8 [−2.8 to 1.4], P=0.45); Q-test for heterogeneity P = 0.57\n• Score 2: Mild Placebo 6.2 vs mAb 4.6 (diff −1.6 [−3.6 to 1.2], P=0.42); Moderate Placebo 13.5 vs mAb 11.6 (diff −1.9 [−3.4 to 1.1], P=0.37); Q-test heterogeneity P = 0.86\n• Score 3: Mild Placebo 2.7 vs mAb 2.1 (diff −0.6 [−0.7 to 0.3], P=0.18); Moderate Placebo 3.6 vs mAb 2.9 (diff −0.7 [−0.9 to 0.2], P=0.49); Q-test heterogeneity P = 0.94]",
+    "note": "Study results table formatted cleanly from source screenshot."
+  },
+  "b48-q7943": {
+    "exhibitText": "[Exhibit — Zettiga (Extended-Release Niacin) Drug Advertisement (LIPID2 36-week RCT comparing Zettiga 1200 mg + simvastatin 20 mg [n=206] vs simvastatin 20 mg alone [n=202]):\n• Simvastatin 20 mg alone: HDL-C +9%, non-HDL-C −6%, LDL-C −8%, TG −16%, Apo B −5%.\n• Zettiga 1200 mg + simvastatin 20 mg (mean % change from baseline; * = p < 0.05 vs simvastatin 20 mg):\n  - HDL-C (baseline 41 mg/dL): +23%*\n  - non-HDL-C (baseline 162 mg/dL, primary endpoint): −14%*\n  - LDL-C (baseline 121 mg/dL): −11% (not statistically significant vs simvastatin alone)\n  - TG (baseline 214 mg/dL, median % change): −25%*\n  - Apo B (baseline 105 mg/dL): −16%*]",
+    "note": "Drug advertisement chart transcribed from source screenshot."
+  },
+  "b48-q7944": {
+    "exhibitText": "[Exhibit — Zettiga Drug Advertisement: Mean values and mean % changes were reported for HDL-C, non-HDL-C, LDL-C, and Apo B, whereas median value (214 mg/dL) and median % change (−25%) were reported specifically for triglycerides (TG).]",
+    "note": "Drug advertisement footnote transcribed from source screenshot."
+  },
+  "b48-q1109": {
+    "exhibitText": "[Exhibit — Glutamine & Antioxidants RCT Table (N = 1,223 critically ill ICU patients; 2×2 factorial design):\n• Death at day 28: Glutamine 32.4% vs No glutamine 27.2% (P = 0.05); Antioxidants 30.8% vs No antioxidants 28.8%\n• Death at day 14: Glutamine 157/611 (25.7%) vs No glutamine 129/607 (21.3%) (P = 0.07); Antioxidants 154/617 (25.0%) vs No antioxidants 132/601 (22.0%)\n• In-hospital death: Glutamine 227/611 (37.2%) vs No glutamine 188/607 (31.0%) (P = 0.02); Antioxidants 216/617 (35.0%) vs No antioxidants 199/601 (33.1%)\n• Death at 6 months: Glutamine 259/611 (42.3%) vs No glutamine 218/607 (35.9%) (P = 0.02); Antioxidants 242/617 (39.2%) vs No antioxidants 235/601 (39.1%)\n• Hospital LOS (median days): Glutamine 16.0 vs No glutamine 17.1 (P = 0.15); ICU LOS: 8.4 vs 8.9 days (P = 0.62).]",
+    "note": "Structured abstract table formatted cleanly from source screenshot."
+  },
+  "b48-i16-q1109": {
+    "exhibitText": "[Exhibit — Glutamine & Antioxidants RCT (N = 1,223): Patients were randomized simultaneously to glutamine vs no glutamine and antioxidants vs no antioxidants (4 arms: glutamine alone, antioxidants alone, both, or placebo).]",
+    "note": "Structured abstract summary formatted cleanly from source screenshot."
+  },
+  "b48-q9910": {
+    "exhibitText": "[Exhibit — Funnel Plot (Y-axis: Standard error from 0 at top to 0.45 at bottom; X-axis: Log[odds ratio] from −0.5 to +0.5, vertical line at ~−0.08): Large high-precision studies near the top (SE 0.05–0.15) cluster tightly around the center; smaller low-precision studies near the bottom (SE 0.25–0.40) appear ONLY on the right side (positive log OR, +0.1 to +0.4) with a marked empty gap on the bottom-left (asymmetric funnel).]",
+    "note": "Biostatistics figure transcribed from source screenshot."
+  },
+  "b48-q9889": {
+    "exhibitText": "[Exhibit — ROC Curve (Sensitivity on Y-axis vs 1 − Specificity on X-axis, with X marking each biomarker's 99th-percentile cutoff point):\n• Biomarker 1 (red): Moderate curve; X cutoff at Sensitivity ~0.60, (1−Spec) ~0.12.\n• Biomarker 2 (black, highest curve closest to top-left): X cutoff at Sensitivity ~0.88, (1−Spec) ~0.13 (highest sensitivity at its 99th-percentile cutoff).\n• Biomarker 3 (blue): X cutoff at Sensitivity ~0.40, (1−Spec) ~0.07.\n• Biomarker 4 (green, closest to diagonal): X cutoff at Sensitivity ~0.28, (1−Spec) ~0.06.]",
+    "note": "Biostatistics figure transcribed from source screenshot."
+  },
+  "b48-q9951": {
+    "exhibitText": "[Exhibit — Urine Sodium Excretion & Systolic BP Change Table (mm Hg per 1-g increase in urine Na, 95% CI):\n• Total (N=98,029): 2.01 (2.00–2.31)\n• Sodium excretion (P-interaction < 0.001): <3 g/day = 0.68 (−0.32 to 1.92); 3–5 g/day = 1.90 (1.19–2.09); >5 g/day = 2.71 (2.37–2.81)\n• Hypertensive state (P-interaction < 0.001): No hypertension (N=55,271) = 1.38 (1.24–1.41); Hypertension (N=42,758) = 2.37 (2.31–2.71)\n• Age (P-interaction < 0.001): <45 yrs = 2.01 (1.91–2.21); 45–55 yrs = 2.48 (2.26–2.71); >55 yrs = 3.01 (2.80–3.23)]",
+    "note": "Study results table formatted cleanly from source screenshot."
+  },
+  "b48-q1030": {
+    "exhibitText": "[Exhibit — Right-Skewed (Positively Skewed) Distribution Graph (Admissions vs Length of Stay in Days, 0–12 days): Sharp peak near day 2 with a long tail extending rightward to day 12. Three vertical markers from left to right: 1 = peak of the distribution (~2.0 days); 2 = slightly right of peak (~2.7 days); 3 = furthest right toward the tail (~4.0 days).]",
+    "note": "Biostatistics figure transcribed from source screenshot."
+  },
+  "b48-q9982": {
+    "exhibitText": "[Exhibit — Forest Plot / Results Table comparing Medication X (N=7,063) vs Placebo (N=7,132), Rate Ratio (95% CI), P-value:\n• Any Myocardial Infarction: 343 (4.9%) vs 357 (5.0%), RR 0.96 (0.88–1.08), P = 0.52\n• Any Cerebrovascular Accident: 252 (3.6%) vs 254 (3.6%), RR 1.01 (0.88–1.12), P = 0.59 (Hemorrhagic CVA 58 [0.8%] vs 44 [0.6%], CI crosses 1.0)\n• Any Revascularization: 415 (5.9%) vs 450 (6.3%), RR 0.89 (0.82–0.94), P = 0.03 (CI entirely < 1.0, favors Medication X)\n• Any Major Vascular Event: 1,010 (14.3%) vs 1,061 (14.8%), RR 0.92 (0.85–1.03), P = 0.31]",
+    "note": "Study results table/forest plot transcribed from source screenshot."
+  },
+  "b48-q11225": {
+    "exhibitText": "[Exhibit — Hazard Ratio Plots over Time (2006–2012, T1 = end of active trial, followed by post-trial follow-up; HR < 1.0 favors combination pill):\n• Cardiovascular mortality: HR ~0.82 at T1 (P = 0.03) and ~0.88 at 2012 (P = 0.04) — sustained statistically significant reduction.\n• All-cause mortality (noted alongside CV mortality in trial): sustained statistically significant reduction (P < 0.05 at both T1 and end of follow-up).\n• Major clinical microvascular events: HR ~0.88 at T1 (P = 0.23), ~0.92 at 2012 (P = 0.42) — not significant.\n• Myocardial infarction: P = 0.58 at T1, P = 0.32 at 2012 — not significant.\n• Stroke: P = 0.64 at T1, P = 0.33 at 2012 — not significant.]",
+    "note": "Biostatistics figure transcribed from source screenshot."
+  },
+  "b48-q1009": {
+    "exhibitText": "[Exhibit — Adjusted Hazard Ratio (HR) for Myocardial Infarction vs Time Since Surgery (0–48 weeks; dashed line HR = 1.0):\n• Total Hip Replacement (THR, solid black dots): HR peaks at ~25 during weeks 0–2, drops to ~5 at week 4, ~2.5 at week 6, and reaches HR = 1.0 (baseline risk) by ~6–8 weeks.\n• Total Knee Replacement (TKR, open circles): HR peaks at ~31 during weeks 0–2, drops rapidly to ~1.0 by ~2–4 weeks.]",
+    "note": "Biostatistics figure transcribed from source screenshot."
+  },
+  "b48-q1004": {
+    "exhibitText": "[Exhibit — Predicted 5-Year All-Cause Mortality (%) vs % LVEF in Dilated Cardiomyopathy (3 curves):\n• Fibrosis (solid red curve): At LVEF 10% -> ~58%; LVEF 20% -> ~40%; LVEF 30% -> ~28%; LVEF 40% -> ~20%; LVEF 50% -> ~15%.\n• LVEF alone (dashed black curve): At LVEF 20% -> ~25%; LVEF 30% -> ~15%.\n• No fibrosis (dotted blue curve): At LVEF 20% -> ~12%; LVEF 30% -> ~8%; LVEF 40% -> ~6%.]",
+    "note": "Biostatistics figure transcribed from source screenshot."
+  },
+  "b48-q5180": {
+    "exhibitText": "[Exhibit — Kaplan-Meier Survival Curves over 6 Years (Treatment group vs Placebo group): The Treatment and Placebo survival curves completely overlap for Years 1 through 4, and only begin to diverge during Year 5–6 (higher survival in the Treatment group after year 4).]",
+    "note": "Biostatistics figure transcribed from source screenshot."
+  },
+  "b49-q9928": {
+    "exhibitText": "[Exhibit — Non-Inferiority Forest Plot (0 = no difference; right of 0 = Favors drug A; left of 0 = Favors warfarin; dashed vertical line to left of 0 = Non-inferiority margin):\n• Hemorrhagic stroke: Point estimate and entire 95% CI lie strictly to the right of 0 (superior).\n• Myocardial infarction: Point estimate slightly left of 0; 95% CI crosses 0 but its left bound stays strictly to the right of the non-inferiority margin (non-inferior, not superior).\n• All-cause mortality: 95% CI crosses 0 and stays right of non-inferiority margin.\n• Ischemic stroke: 95% CI crosses 0 and stays right of non-inferiority margin.]",
+    "note": "Biostatistics figure transcribed from source screenshot."
+  },
+  "b1-q6364": {
+    "clearMissingContext": true,
+    "context": "[Note: Item 1 of 2 from Block 1 was not present in the source archive; this Item 2 of 2 clinical vignette (female patient evaluated for idiopathic pulmonary arterial hypertension) is self-contained.]",
+    "note": "Shared Item 1 context was absent in the source archive; Item 2 is complete and answerable."
+  },
+  "b5-q5238": {
+    "topic": "Subacute (de Quervain) Thyroiditis",
+    "question": "A 38-year-old woman comes to the office due to a 1-week history of anterior neck pain radiating to the jaw, low-grade fever, palpitations, and heat intolerance. Three weeks ago, she recovered from a viral upper respiratory tract infection. Physical examination shows a diffusely enlarged, firm, and markedly tender thyroid gland. Laboratory studies reveal suppressed thyroid-stimulating hormone (TSH), elevated free T4 (elevated out of proportion to T3), and a markedly elevated erythrocyte sedimentation rate (ESR). Which of the following findings is most likely to be seen on a 24-hour radioactive iodine uptake (RAIU) scan?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Normal uniform radioiodine uptake"
+      },
+      {
+        "key": "B",
+        "text": "Single 'hot' nodule with suppression of surrounding thyroid tissue"
+      },
+      {
+        "key": "C",
+        "text": "Diffusely increased radioiodine uptake"
+      },
+      {
+        "key": "D",
+        "text": "Increased patchy radioiodine uptake"
+      },
+      {
+        "key": "E",
+        "text": "Markedly decreased radioiodine uptake"
+      }
+    ],
+    "answer": "E",
+    "note": "Question stem and choices reconstructed to match the verbatim source archive explanation (question screenshot was absent from Block 5)."
+  },
+  "b18-q6225": {
+    "topic": "Gestational Thrombocytopenia",
+    "explanation": "Gestational (incidental) thrombocytopenia is the most common cause of thrombocytopenia during pregnancy (accounting for ~75% of cases) and affects 5%–10% of uncomplicated pregnancies. It typically presents in the late second or third trimester as mild, asymptomatic thrombocytopenia (usually platelets 70,000–150,000/mm3, rarely <70,000/mm3) in a healthy pregnant woman with normal baseline platelets earlier in pregnancy, normal blood pressure, and no evidence of hemolysis, liver dysfunction, or bleeding.\nThe exact mechanism involves hemodilution from expanded plasma volume and accelerated platelet turnover/clearance in the placental circulation. It carries no risk of maternal or fetal hemorrhage, requires no treatment, and resolves spontaneously after delivery.\n(Choice B) HELLP syndrome (hemolysis, elevated liver enzymes, low platelets) is a severe complication of preeclampsia characterized by hypertension, microangiopathic hemolytic anemia, and right upper quadrant pain/elevated transaminases, all absent in this patient.\n(Choice C) HIV-associated thrombocytopenia can occur at any stage, but gestational thrombocytopenia is far more common in an otherwise healthy third-trimester patient with normal first-trimester labs.\n(Choice D) Immune thrombocytopenic purpura (ITP) typically presents earlier in pregnancy (or prior to pregnancy) and often causes more severe thrombocytopenia (<70,000/mm3) or mucocutaneous bleeding.\n(Choice E) Thrombotic thrombocytopenic purpura (TTP) presents with microangiopathic hemolytic anemia, severe thrombocytopenia, neurologic deficits, renal dysfunction, and fever.\nEducational objective:\nGestational thrombocytopenia is the most common cause of mild, asymptomatic thrombocytopenia (typically >70,000/mm3) arising in the late second or third trimester of an otherwise normal pregnancy. It is a benign diagnosis of exclusion that requires observation only.",
+    "note": "Explanation reconstructed (source archive contained confirmed answer key A without explanation screenshot)."
+  },
+  "b13-q8944": {
+    "topic": "Postoperative Urinary Retention",
+    "answer": "E",
+    "explanation": "Postoperative urinary retention (POUR) is a common complication following outpatient pelvic and laparoscopic surgery (occurring in up to 10%–20% of pelvic procedures). Contributing factors include general anesthesia, perioperative opioids/anticholinergics, pelvic floor pain/spasm, and aggressive perioperative fluid resuscitation/transfusions. Patients typically present within hours of discharge with increasing lower abdominal discomfort, mild distension, suprapubic tenderness, and an inability to void despite stable vital signs. The tympany under the right costal margin represents expected residual subdiaphragmatic CO2 gas from laparoscopic insufflation and should not be mistaken for bowel perforation.\n(Choice A) Intraabdominal hemorrhage after ruptured ectopic surgery would present with tachycardia, hypotension, dizziness, or worsening anemia.\n(Choice B) Intraoperative cystotomy (bladder injury) typically presents with gross hematuria, oliguria, rising serum creatinine/BUN from peritoneal urine reabsorption, or signs of peritonitis.\n(Choice C) Ureteral injury usually presents days later with flank pain, fever, hydronephrosis, or a urinoma/vaginal fluid leak.\n(Choice D) Small bowel obstruction typically presents with bilious vomiting, colicky pain, and high-pitched bowel sounds; absence of flatus 8 hours postoperatively is normal.\nEducational objective:\nPostoperative urinary retention should be suspected in a hemodynamically stable patient with abdominal discomfort and inability to void hours after pelvic laparoscopy. Residual subdiaphragmatic CO2 gas commonly produces transient right subcostal tympany.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5683": {
+    "topic": "Hypertensive Nephrosclerosis & CKD Evaluation",
+    "answer": "E",
+    "explanation": "This patient has longstanding poorly controlled hypertension, left ventricular hypertrophy, and progressive chronic kidney disease (creatinine rising from 1.6 to 2.0 mg/dL over 1 year). Quantifying urine protein excretion (spot urine albumin-to-creatinine or protein-to-creatinine ratio, or 24-hour urine protein) is essential to stage CKD, estimate prognosis, evaluate for glomerular disease, and guide antihypertensive therapy—specifically indicating an ACE inhibitor or ARB (which slows CKD progression, especially when proteinuria is present).\n(Choice A) Routine exercise stress testing is not indicated in an asymptomatic patient who can walk 7 blocks without angina, dyspnea, or syncope.\n(Choice B) His fasting plasma glucose is normal (78 mg/dL), making diabetes mellitus unlikely.\n(Choice C) Urine electrolytes (e.g., FENa) are used in acute kidney injury to distinguish prerenal azotemia from ATN, not for outpatient CKD workup.\n(Choice D) Urine metanephrines screen for pheochromocytoma, which presents with episodic headaches, diaphoresis, and palpitations.\nEducational objective:\nIn patients with chronic hypertension and progressive renal insufficiency, measuring urine protein excretion is a key initial step to assess renal damage and guide renoprotective therapy with ACE inhibitors or ARBs.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5839": {
+    "topic": "Pediatric Kidney Transplantation Donor Selection",
+    "answer": "C",
+    "explanation": "Living-donor kidney transplantation provides superior long-term graft and patient survival compared with deceased-donor transplantation and minimizes dialysis time, which is critical for growth and development in children with ESRD. The patient's mother is an ABO-compatible (both A+), healthy adult with normal renal function who is freely willing to donate; well-controlled asthma is not a contraindication to kidney donation.\n(Choice A) A deceased donor requires a longer waiting period and has lower graft survival than a healthy living-related donor.\n(Choices B and D) Minors (ages 7 and 12) cannot provide autonomous informed consent and are ethically excluded from serving as living kidney donors when suitable adult donors are available.\n(Choice E) Diabetes mellitus and hypertension with target-organ damage (LVH) are absolute contraindications to living kidney donation due to high risk of future renal failure in the donor.\nEducational objective:\nA healthy, ABO-compatible adult family member (such as a parent) is the preferred kidney donor for a child with ESRD. Minors and adults with diabetes or hypertension with end-organ damage are excluded from living donation.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5792": {
+    "topic": "Posterior Urethral Valves - Diagnosis",
+    "answer": "D",
+    "explanation": "Posterior urethral valves (PUV) are obstructing congenital membranous folds in the posterior urethra and represent the most common cause of bladder outlet obstruction in newborn boys. Affected neonates present with a palpably distended bladder, weak or dribbling urinary stream, and ultrasound findings of bladder distention, bladder wall thickening (hypertrophy/trabeculation), and often bilateral hydroureteronephrosis.\n(Choice A) Dehydration causes oliguria with a small/empty bladder, not bladder distention and wall thickening.\n(Choice B) Hypospadias is a ventral urethral meatus anomaly that does not typically cause bladder outlet obstruction or bladder wall hypertrophy.\n(Choice C) Nephrolithiasis is extremely rare in healthy term newborns and would not cause a thickened bladder wall.\n(Choice E) Prune belly syndrome presents with absent abdominal wall musculature, cryptorchidism, and urinary tract dilation, none of which are noted here.\nEducational objective:\nPosterior urethral valves are the most common cause of lower urinary tract obstruction in male neonates, presenting with a weak urinary stream, distended bladder, and bladder wall thickening on ultrasound.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5793": {
+    "topic": "Posterior Urethral Valves - Diagnostic Workup",
+    "answer": "A",
+    "explanation": "Voiding cystourethrogram (VCUG) is the gold-standard postnatal study to definitively diagnose posterior urethral valves. VCUG directly visualizes a dilated, elongated posterior urethra proximal to the obstructing valve, a thickened trabeculated bladder, and any coexisting vesicoureteral reflux (present in ~50% of cases).\n(Choices B and C) Plain abdominal radiographs (KUB) and abdominal CT cannot adequately visualize the posterior urethral membrane and expose the neonate to unnecessary radiation.\n(Choice D) Serum electrolytes are important for monitoring renal function and acidosis after catheter decompression, but they do not establish the anatomic diagnosis.\n(Choice E) PUV is a sporadic congenital anatomic anomaly rather than a chromosomal disorder requiring karyotyping.\nEducational objective:\nVoiding cystourethrogram (VCUG) is the definitive diagnostic test for posterior urethral valves, demonstrating a dilated posterior urethra and bladder trabeculation.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5996": {
+    "topic": "Urethral Diverticulum - Clinical Presentation",
+    "answer": "E",
+    "explanation": "Urethral diverticulum is a localized outpouching of the urethra into the anterior vaginal wall, typically resulting from recurrent infection and obstruction of the periurethral (Skene) glands or birth trauma. It classically presents in multiparous women aged 30–50 with the '3 Ds': dysuria, dyspareunia, and post-void dribbling, along with recurrent urinary tract infections and a tender or full anterior vaginal wall mass (sometimes expressing purulent fluid on compression).\n(Choice A) Endometriosis causes cyclic dysmenorrhea and pelvic pain, not post-void dribbling or an anterior vaginal wall fullness.\n(Choice B) Pelvic inflammatory disease presents with fever, cervical motion tenderness, adnexal tenderness, and mucopurulent cervical discharge.\n(Choice C) Posterior urethral valves occur almost exclusively in male infants.\n(Choice D) Stress urinary incontinence causes urine leakage with coughing/straining rather than dysuria, dyspareunia, and post-void dribbling.\nEducational objective:\nSuspect a urethral diverticulum in a woman presenting with the classic triad of dysuria, dyspareunia, and post-void dribbling ('3 Ds'), recurrent UTIs, and anterior vaginal wall fullness.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5997": {
+    "topic": "Urethral Diverticulum - Diagnosis",
+    "answer": "E",
+    "explanation": "Among the listed options, voiding cystourethrogram (VCUG) is the classic definitive diagnostic study for urethral diverticulum because contrast fills the urethral outpouching during voiding, confirming its size, number, and communication with the urethral lumen. (Note: pelvic MRI is also highly sensitive and widely used clinically when available, though not listed here.)\n(Choice A) Methylene blue instillation into the bladder is used to detect vesicovaginal fistulas (tampon test), not urethral diverticula.\n(Choice B) Intravenous pyelography evaluates the upper urinary tract (kidneys and ureters) and poorly visualizes the female urethra.\n(Choice C) Transvaginal ultrasound is operator-dependent and less definitive for demonstrating urethral communication than VCUG or MRI.\n(Choice D) The Q-tip test evaluates urethral hypermobility in stress urinary incontinence.\nEducational objective:\nVoiding cystourethrogram (or pelvic MRI) confirms the diagnosis of a urethral diverticulum by demonstrating contrast filling the periurethral outpouching.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5546": {
+    "topic": "Stress Urinary Incontinence - Diagnosis",
+    "answer": "A",
+    "explanation": "Uncomplicated stress urinary incontinence (SUI)—urine leakage with increased intraabdominal pressure (coughing, laughing, straining) in a multiparous woman—is primarily a clinical diagnosis established by history and physical examination (including a cough stress test showing involuntary urethral leakage synchronized with coughing).\n(Choices B, C, and D) Urinalysis/culture, post-void residual measurement, and blood glucose are useful adjuncts to exclude contributing or reversible causes (UTI, overflow incontinence, polyuria from uncontrolled diabetes), but they do not establish the diagnosis of SUI itself.\n(Choice E) Formal urodynamic testing is invasive and reserved for complicated, mixed, refractory, or preoperative cases—not routine initial diagnosis.\nEducational objective:\nUncomplicated stress urinary incontinence is diagnosed clinically via a thorough history and physical examination (including a cough stress test); urodynamic studies are unnecessary in straightforward cases.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5366": {
+    "topic": "NSAID-Induced Nephropathy (AIN + Nephrotic Syndrome)",
+    "answer": "E",
+    "explanation": "Chronic NSAID (ibuprofen) use can produce a distinctive combined renal injury featuring acute interstitial nephritis (sterile pyuria with 20–25 WBC/hpf, granular casts, acute rise in creatinine) together with nephrotic-range proteinuria (7 g/24h, 4+ dipstick protein, hypoalbuminemia 2.8 g/dL, bilateral pedal edema) due to NSAID-associated minimal change disease or membranous nephropathy. Discontinuing the offending NSAID is the cornerstone of management.\n(Choice A) Multiple myeloma produces light-chain (Bence Jones) proteinuria, which is NOT detected strongly (4+) by standard urine dipstick (which primarily detects albumin), and typically causes hypercalcemia and anemia.\n(Choice B) Poststreptococcal glomerulonephritis causes a nephritic syndrome with hematuria, RBC casts, and hypertension 1–3 weeks after a streptococcal infection; this patient has 0–1 RBC/hpf and heavy nephrotic proteinuria.\n(Choice C) Hydralazine-induced lupus rarely involves the kidneys (renal sparing) and typically presents with arthralgias, serositis, and high-titer anti-histone antibodies; an ANA of 1:40 is low and nonspecific in a 70-year-old.\n(Choice D) Hypertensive nephrosclerosis typically causes slowly progressive CKD with mild (<1–2 g/day) proteinuria and small shrunken kidneys on ultrasound, not 7 g/day proteinuria and pyuria.\nEducational objective:\nNSAIDs can cause both acute interstitial nephritis (sterile pyuria, rising creatinine) and heavy nephrotic-range proteinuria (minimal change or membranous pattern). Always review OTC analgesic use in unexplained AKI with proteinuria.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q8896": {
+    "topic": "Hypoalbuminemia & Corrected Serum Calcium",
+    "answer": "D",
+    "explanation": "Roughly 40%–45% of total serum calcium is bound to albumin, while ionized calcium is the physiologically active fraction. In patients with cirrhosis and hypoalbuminemia (albumin 2.5 g/dL), total serum calcium must be corrected using: Corrected Ca = Measured Ca + 0.8 × (4.0 − Albumin) = 7.5 + 0.8 × (4.0 − 2.5) = 8.7 mg/dL, which is completely normal (8.5–10.2 mg/dL). Because this asymptomatic patient has pseudohypocalcemia with normal physiologically active ionized calcium, no intervention is required.\n(Choices A and E) Intravenous calcium gluconate is reserved for severe symptomatic hypocalcemia (tetany, seizures, prolonged QT), and oral calcium is unnecessary when corrected/ionized calcium is normal.\n(Choices B and C) Measuring PTH or vitamin D is unwarranted before confirming true hypocalcemia (corrected or ionized calcium).\nEducational objective:\nAlways adjust total serum calcium for hypoalbuminemia (add 0.8 mg/dL for every 1 g/dL albumin is below 4.0 g/dL) before diagnosing or treating hypocalcemia.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q6371": {
+    "topic": "Renovascular Hypertension in CKD - Diagnostic Imaging",
+    "answer": "A",
+    "explanation": "This older smoker with diffuse atherosclerosis (CAD, claudication, ED), resistant hypertension on 5 agents, mild hypokalemia (secondary hyperaldosteronism), CKD (Cr 2.8 mg/dL), and a periumbilical bruit has a classic presentation of atherosclerotic renal artery stenosis (RAS). Because his renal function is significantly impaired (Cr 2.8 mg/dL), iodinated contrast (CT angiography or conventional renal angiography) carries a high risk of contrast-induced nephropathy, and gadolinium (MRA) carries a risk of nephrogenic systemic fibrosis. Therefore, abdominal duplex Doppler ultrasonography is the safest and most appropriate initial diagnostic test.\n(Choice B) Secondary hyperaldosteronism from RAS elevates both renin and aldosterone; diagnosing anatomic RAS takes priority over isolated aldosterone testing.\n(Choice C) Invasive renal angiography is the gold standard but should not be the first step in a patient with Cr 2.8 mg/dL due to contrast nephropathy and atheroembolism risks.\n(Choice D) The patient is already taking an ACE inhibitor (lisinopril); adding an ARB (losartan) is contraindicated (dual RAAS blockade worsens AKI and hyperkalemia).\n(Choice E) Spironolactone may be used for resistant HTN once RAS is evaluated, but carries a high risk of hyperkalemia with Cr 2.8 mg/dL + lisinopril and does not establish the underlying diagnosis.\nEducational objective:\nIn patients with suspected renal artery stenosis and significant renal insufficiency, duplex Doppler ultrasonography is the preferred initial imaging test because it avoids nephrotoxic iodinated contrast and gadolinium.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q4996": {
+    "topic": "ADPKD & Peritoneal Dialysis Evaluation",
+    "answer": "E",
+    "explanation": "Autosomal dominant polycystic kidney disease (ADPKD) is strongly associated with colonic diverticulosis (occurring in up to 50%–80% of older ADPKD patients with ESRD), which carries an elevated risk of diverticulitis and colonic perforation—especially when intraabdominal pressure is increased by peritoneal dialysate. Severe diverticular disease can predispose patients on peritoneal dialysis (PD) to recurrent enteric peritonitis and perforation; therefore, evaluating the colon (colonoscopy) is important before selecting peritoneal dialysis in an older ADPKD patient (in addition to standard age-appropriate colorectal cancer screening).\n(Choice A) Routine brain imaging (MRA, not head CT) for intracranial aneurysms in ADPKD is reserved for patients with a family history of aneurysm/SAH, high-risk occupations, or prior rupture—not as a prerequisite for PD.\n(Choices B and C) Echocardiography and chest x-ray do not specifically evaluate intraabdominal contraindications to peritoneal dialysis.\n(Choice D) Intravenous pyelography uses nephrotoxic contrast and has no role in pre-dialysis planning.\nEducational objective:\nPatients with ADPKD have a high prevalence of colonic diverticulosis, increasing the risk of diverticulitis and enteric peritonitis during peritoneal dialysis; colonic evaluation is warranted before initiating PD.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q6016": {
+    "topic": "Refeeding Syndrome & Hypophosphatemia",
+    "answer": "D",
+    "explanation": "This severely malnourished patient with chronic alcohol use disorder (BMI 16 kg/m2) received IV dextrose and rapidly developed severe proximal muscle weakness on hospital day 2—the classic presentation of refeeding syndrome. Carbohydrate administration triggers an insulin surge that drives extracellular phosphate, potassium, and magnesium rapidly into cells (for glycolysis and ATP synthesis). Because total body phosphate stores are already depleted in malnutrition/alcoholism, serum phosphate plummets (even if admission phosphate was normal at 3.2 mg/dL), causing ATP depletion, severe proximal myopathy, rhabdomyolysis, respiratory failure, arrhythmias, and encephalopathy.\n(Choice A) Hypocalcemia causes paresthesias, Chvostek/Trousseau signs, and tetany rather than isolated severe proximal myopathy after dextrose infusion.\n(Choice B) Hypoglycemia presents with diaphoresis, tremor, confusion, or coma and would be less likely during IV dextrose infusion.\n(Choice C) Hyponatremia causes headache, nausea, confusion, and seizures rather than isolated proximal arm weakness.\n(Choice E) Mild acidosis (bicarbonate 21 mEq/L) does not cause acute inability to raise the arms.\nEducational objective:\nRefeeding syndrome occurs when malnourished or alcoholic patients receive carbohydrate/dextrose refeeding, provoking an insulin-mediated intracellular shift of phosphate. Severe hypophosphatemia causes acute muscle weakness, respiratory failure, and cardiac dysfunction.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q1019": {
+    "topic": "Orthostatic Proteinuria - Evaluation",
+    "answer": "C",
+    "explanation": "This asymptomatic, normotensive adolescent boy has persistent mild isolated proteinuria (600 mg/24h, <1 g/day) with normal creatinine (0.6 mg/dL) and a completely bland urine sediment (no hematuria or casts). The most common cause of isolated asymptomatic proteinuria in adolescents and young adults (<30 years) is benign orthostatic (postural) proteinuria, in which protein is excreted during upright daytime activity but normalizes while recumbent overnight. The best next step is a split (daytime upright vs overnight supine) 24-hour urine protein collection (or a first-morning spot urine protein-to-creatinine ratio).\n(Choices A and E) Serologic workup for lupus/glomerulonephritis (ANA, complements) and UPEP (for myeloma in older adults) are unnecessary before ruling out benign orthostatic proteinuria.\n(Choice B) Contrast CT is not indicated for isolated mild proteinuria.\n(Choice D) Kidney biopsy is invasive and reserved for nephrotic-range proteinuria, active urine sediment, or declining renal function.\nEducational objective:\nIn healthy adolescents and young adults with isolated, asymptomatic, sub-nephrotic proteinuria and normal renal function, first evaluate for benign orthostatic proteinuria with a split daytime/nighttime urine collection or first-morning urine protein-to-creatinine ratio.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-i15-q1019": {
+    "topic": "Orthostatic Proteinuria - Management",
+    "answer": "B",
+    "explanation": "The split 24-hour urine collection shows normal overnight recumbent protein excretion (40 mg over 8 hours; normal <50 mg) and elevated daytime upright protein excretion (500 mg over 16 hours), confirming benign orthostatic (postural) proteinuria. Orthostatic proteinuria has an excellent long-term prognosis without progression to chronic kidney disease; it typically resolves spontaneously in adulthood and requires reassurance and no further intervention (aside from routine periodic blood pressure/urinalysis monitoring).\n(Choices A and C) ACE inhibitors (lisinopril) and corticosteroids (prednisone) are not indicated for benign orthostatic proteinuria.\n(Choice D) Renal biopsy is unwarranted given normal renal ultrasound, normal creatinine, bland sediment, and confirmed orthostatic pattern.\n(Choice E) Orthostatic proteinuria is not a hereditary nephropathy requiring family screening.\nEducational objective:\nConfirmed orthostatic proteinuria (normal overnight supine protein excretion <50 mg/8h with elevated daytime excretion) is a benign condition requiring reassurance and no pharmacologic or invasive intervention.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5884": {
+    "topic": "Renovascular Hypertension with Normal Renal Function",
+    "answer": "D",
+    "explanation": "Abrupt worsening of previously well-controlled hypertension in an older smoker with generalized atherosclerosis (carotid bruit, diminished pedal pulses) strongly suggests atherosclerotic renal artery stenosis (RAS). Because his serum creatinine is normal (1.1 mg/dL), MR angiography (or CT angiography) of the renal arteries is a highly sensitive and specific noninvasive test to confirm the diagnosis.\n(Choice A) Captopril renal scintigraphy has lower sensitivity and specificity (especially in bilateral stenosis) and has largely been replaced by MRA, CTA, and duplex Doppler ultrasound.\n(Choice B) Intravenous pyelography is outdated and insensitive for RAS.\n(Choices C and E) Dexamethasone suppression testing (Cushing syndrome) and urine metanephrines (pheochromocytoma) are not indicated without cushingoid features or episodic adrenergic paroxysms.\nEducational objective:\nAbruptly worsening hypertension in an older smoker with systemic atherosclerosis suggests renal artery stenosis. In patients with normal renal function, MR angiography (or CT angiography) of the renal arteries is a preferred noninvasive diagnostic test.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5685": {
+    "topic": "Acute Bacterial Prostatitis with Urinary Retention",
+    "answer": "C",
+    "explanation": "This patient has fever (38.3°C), dysuria, myalgias, acute urinary retention (palpable hypogastric bladder), and anterior rectal wall (prostatic) tenderness—classic acute bacterial prostatitis complicated by bladder outlet obstruction. In acute bacterial prostatitis with urinary retention, urethral Foley catheterization can traumatize the acutely inflamed prostate and precipitate gram-negative bacteremia/sepsis; therefore, suprapubic catheterization is the safest method to decompress the bladder (alongside IV broad-spectrum antibiotics).\n(Choice A) Oral antibiotics and alpha blockers alone will not relieve acute urinary retention of 18 hours' duration.\n(Choices B and D) Prostatic massage and transrectal prostate biopsy are strictly contraindicated in acute bacterial prostatitis because they carry a high risk of causing bacteremia and urosepsis.\nEducational objective:\nAcute bacterial prostatitis complicated by acute urinary retention should be decompressed with a suprapubic catheter rather than aggressive urethral instrumentation; prostatic massage and biopsy are contraindicated due to sepsis risk.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5470": {
+    "topic": "Rhabdomyolysis - Initial Management",
+    "answer": "B",
+    "explanation": "Severe myalgias/weakness after prolonged alcohol bingeing with volume depletion (BP 100/60 mm Hg, HR 116/min, dry mucous membranes), hyperkalemia (5.2 mEq/L), AKI (Cr 2.3 mg/dL), hypocalcemia (8.2 mg/dL), and markedly elevated CK (60,000 U/L) establishes rhabdomyolysis. Aggressive intravenous fluid resuscitation with isotonic saline is the cornerstone and most important initial intervention to restore renal perfusion, dilute myoglobin in the renal tubules, and prevent heme-pigment cast obstruction and acute tubular necrosis.\n(Choice A) Loop diuretics (furosemide) can worsen volume depletion and acidify urine, promoting myoglobin cast precipitation; they should not be given to a hypovolemic patient.\n(Choice C) Serum potassium is only mildly elevated (5.2 mEq/L) without ECG changes; Kayexalate is slow and not the priority over IV volume resuscitation.\n(Choice D) IV sodium bicarbonate for urinary alkalinization is controversial/adjunctive and is never given ahead of isotonic saline resuscitation (and can worsen hypocalcemia).\n(Choice E) Immediate fluid resuscitation should never be delayed waiting for a nephrology consult.\nEducational objective:\nEarly, aggressive intravenous isotonic saline infusion is the single most effective intervention to prevent and treat acute kidney injury in rhabdomyolysis.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q6407": {
+    "topic": "Uncomplicated Cystitis in Women of Childbearing Age",
+    "answer": "D",
+    "explanation": "Before prescribing trimethoprim-sulfamethoxazole (TMP-SMX) to any sexually active woman of reproductive age, a urine beta-hCG pregnancy test must be performed. Trimethoprim is a folate antagonist associated with neural tube defects and congenital anomalies in the first trimester, and sulfonamides carry a risk of neonatal kernicterus near term; therefore, TMP-SMX is avoided in early and late pregnancy.\n(Choice A) CBC is unnecessary for uncomplicated outpatient cystitis.\n(Choice B) Her exam lacks cervical discharge or cervical motion tenderness, and her UA shows classic bacteriuria/pyuria (nitrites + leukocyte esterase); while STI screening is reasonable for routine care, pregnancy testing is specifically required before starting TMP-SMX.\n(Choice C) Urine culture is not routinely required for uncomplicated cystitis in nonpregnant women (though it will be indicated if she is pregnant).\n(Choice E) Routine G6PD testing is not needed prior to TMP-SMX unless the patient has a suggestive history or ethnicity/hemolysis.\nEducational objective:\nAlways obtain a pregnancy test (urine beta-hCG) before prescribing potentially teratogenic antibiotics such as trimethoprim-sulfamethoxazole or fluoroquinolones to a woman of childbearing age.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q6408": {
+    "topic": "Treatment of Acute Cystitis in Pregnancy",
+    "answer": "B",
+    "explanation": "Nitrofurantoin (typically for 5–7 days) is a first-line, safe oral antibiotic for acute uncomplicated cystitis during pregnancy (first and second trimesters; avoided only near term [>38 weeks] or in G6PD deficiency due to neonatal hemolytic anemia risk). Other safe oral options in pregnancy include amoxicillin-clavulanate, cephalexin, and fosfomycin. Treating cystitis in pregnancy is crucial to prevent progression to pyelonephritis and preterm labor.\n(Choice A) Fluoroquinolones (ciprofloxacin) are contraindicated in pregnancy due to potential fetal cartilage/arthropathy toxicity.\n(Choice C) Trimethoprim-sulfamethoxazole is a folate antagonist avoided in the first trimester (risk of neural tube defects) and late third trimester (kernicterus).\n(Choice D) Intravenous ceftriaxone is reserved for inpatient management of acute pyelonephritis in pregnancy, not uncomplicated outpatient cystitis.\n(Choice E) Aminoglycosides (gentamicin) are nephrotoxic and can cause fetal eighth-cranial-nerve ototoxicity.\nEducational objective:\nOral nitrofurantoin (or beta-lactams such as cephalexin/amoxicillin-clavulanate, or fosfomycin) is first-line therapy for uncomplicated cystitis in early-to-mid pregnancy. Avoid fluoroquinolones, aminoglycosides, and first-trimester TMP-SMX.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q4992": {
+    "topic": "Lupus Nephritis - Role of Renal Biopsy",
+    "answer": "A",
+    "explanation": "This patient with SLE has new hypertension, elevated creatinine (2.2 mg/dL, previously normal 2 months ago), proteinuria (2+), and active nephritic sediment (many RBCs and RBC casts), indicating acute lupus nephritis. Admitting the patient for a renal biopsy is essential to determine the histologic ISN/RPS class (e.g., Class III/IV proliferative vs Class V membranous) and the degree of active inflammation versus chronic scarring, because clinical labs alone cannot reliably predict histologic class and biopsy guides the choice and intensity of immunosuppressive therapy.\n(Choices B, C, and D) Empiric pulse IV methylprednisolone and/or cyclophosphamide (or mycophenolate mofetil) are used for severe proliferative lupus nephritis (Class III/IV), but histologic confirmation by renal biopsy is performed first unless the patient is rapidly deteriorating and biopsy must be delayed.\n(Choice E) Sending a patient with acute nephritic syndrome and Cr 2.2 mg/dL home on oral prednisone without histologic staging is unsafe and inadequate.\nEducational objective:\nRenal biopsy is required in patients with SLE who develop active nephritic sediment, significant proteinuria, or rising serum creatinine in order to classify lupus nephritis and direct immunosuppressive therapy.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q4993": {
+    "topic": "Monitoring SLE Disease Activity",
+    "answer": "A",
+    "explanation": "Serum complement levels (C3, C4) and anti-double-stranded DNA (anti-dsDNA) antibody titers correlate closely with SLE disease activity—especially lupus nephritis. During active flares, immune complex deposition consumes complement (causing C3 and C4 to fall) while anti-dsDNA titers rise; with successful immunosuppressive treatment, complement levels normalize and anti-dsDNA titers decline.\n(Choices B, C, D, and E) Antinuclear antibodies (ANA) are used for initial screening and remain positive regardless of disease activity. Anti-Smith (anti-Sm) antibodies are highly specific for SLE diagnosis, but their titers do not fluctuate reliably with disease flares or treatment response.\nEducational objective:\nMonitor SLE and lupus nephritis disease activity using serum complement levels (C3, C4 — decreased in flares) and anti-dsDNA titers (increased in flares), not ANA or anti-Smith antibodies.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5074": {
+    "topic": "Severe Hyperkalemia with ECG Changes - Emergency Management",
+    "answer": "B",
+    "explanation": "This patient has life-threatening hyperkalemia (K+ 7.1 mEq/L, precipitated by dehydration, UTI, lisinopril, and ibuprofen) with severe cardiac toxicity on ECG (bradycardia 48/min, absent P waves, wide QRS complexes—approaching a sine-wave pattern). The immediate, first-line lifesaving step is intravenous calcium gluconate, which acts within 1–3 minutes to raise the cardiac action potential threshold and stabilize the myocardial membrane against ventricular fibrillation or asystole (without lowering serum K+).\nImmediately after calcium gluconate, therapies to shift K+ intracellularly (IV regular insulin + dextrose, nebulized albuterol) and eliminate K+ from the body (IV fluids, loop diuretics, potassium binders, or hemodialysis) should be initiated.\n(Choices A and C) Amiodarone and dobutamine do not reverse hyperkalemic conduction block and may worsen bradyarrhythmias.\n(Choice D) IV sodium bicarbonate shifts K+ slowly and only as an adjunct in severe metabolic acidosis; it does not provide immediate membrane stabilization.\n(Choice E) Transvenous pacing is rarely effective in hyperkalemic myocardium (high capture threshold) and delays immediate pharmacologic stabilization with IV calcium.\nEducational objective:\nIn hyperkalemia with ECG changes (peaked T waves, PR prolongation, lost P waves, widened QRS), the immediate first step is IV calcium gluconate to stabilize the cardiac membrane.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5009": {
+    "topic": "Evaluation of Gross Hematuria",
+    "answer": "D",
+    "explanation": "Although a 54-year-old woman with a 30-pack-year smoking history and painless gross hematuria is at high risk for urothelial (bladder) carcinoma and will require upper-tract imaging (CT urography) and cystoscopy, the essential FIRST step in evaluating reported blood in the urine is a urinalysis with microscopy. Urinalysis confirms true hematuria (distinguishing red blood cells from hemoglobinuria, myoglobinuria, medications/foods, or postmenopausal vaginal bleeding), assesses for infection (pyuria/nitrites), and checks for dysmorphic RBCs or RBC casts suggesting glomerular disease.\n(Choices A and E) CT urography and urology referral for cystoscopy are the next critical diagnostic steps for painless gross hematuria in a high-risk adult smoker once urinalysis confirms true non-infectious, non-glomerular hematuria.\n(Choice B) Renal biopsy is reserved for glomerular disease (RBC casts, dysmorphic RBCs, heavy proteinuria).\n(Choice C) Renal ultrasound is less sensitive than CT urography for small urothelial or renal masses.\nEducational objective:\nThe initial step in evaluating suspected hematuria is always a urinalysis with microscopy to confirm true RBCs and screen for infection or glomerular disease before proceeding to CT urography and cystoscopy.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5737": {
+    "topic": "Living Kidney Donor Counseling - Long-Term Risks",
+    "answer": "D",
+    "explanation": "Carefully screened living kidney donors have normal overall life expectancy and a very low absolute lifetime risk of ESRD. However, female living kidney donors of childbearing age have a modestly increased relative risk (~1.5- to 2-fold higher) of hypertensive disorders of pregnancy—specifically gestational hypertension and preeclampsia—due to reduced functional renal reserve after unilateral nephrectomy. Although most post-donation pregnancies succeed without major complications, women of reproductive potential must be explicitly counseled about gestational risks prior to donation.\n(Choice A) Living kidney donors do not have decreased life expectancy compared with the general population.\n(Choice B) Most living donors report stable or improved quality of life without an elevated long-term risk of depression.\n(Choice C) While relative risk of ESRD is slightly higher than in super-selected healthy non-donors, the absolute lifetime risk of ESRD in screened living donors remains very low (<1%) and is far less common than gestational hypertensive complications in young female donors.\n(Choice E) Kidney donation does not increase the risk of renal cell carcinoma.\nEducational objective:\nFemale living kidney donors of childbearing age should be counseled regarding a modestly increased risk of gestational hypertension and preeclampsia in future pregnancies.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q4944": {
+    "topic": "Acute Urinary Retention due to BPH",
+    "answer": "D",
+    "explanation": "This 60-year-old man has acute urinary retention (inability to void, severe suprapubic tenderness, postrenal AKI with Cr 2.9 mg/dL and BUN 57 mg/dL) secondary to benign prostatic hyperplasia (enlarged, smooth prostate) with no fever (ruling out acute prostatitis) and no urethral trauma. Immediate bladder decompression via urethral (Foley) catheterization is the first-line treatment to relieve pain and reverse postrenal obstruction.\n(Choices A and C) Suprapubic catheterization is reserved for cases where urethral catheterization fails, is contraindicated (urethral trauma/stricture, acute bacterial prostatitis), or after initial urethral attempts.\n(Choice B) Bladder decompression should be performed immediately in the ED rather than waiting for subspecialty consultation.\n(Choice E) PSA is falsely elevated by acute urinary retention and catheterization and is not useful in the acute setting.\nEducational objective:\nImmediate urethral (Foley) catheterization is the first-line management for uncomplicated acute urinary retention due to BPH. Avoid checking PSA during acute retention.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5697": {
+    "topic": "Primary Nocturnal Enuresis - Initial Evaluation",
+    "answer": "C",
+    "explanation": "This 5-year-old boy has primary monosymptomatic nocturnal enuresis (daytime dryness achieved, never consistently dry at night, normal growth and physical exam). At age >=5 years, the recommended initial evaluation for every child presenting with enuresis is a thorough history, physical examination, and a screening urinalysis (to exclude occult urinary tract infection, diabetes mellitus [glucosuria], and diabetes insipidus [low specific gravity]) prior to reassurance and behavioral management.\n(Choices A, B, and D) Sleep studies, renal/bladder ultrasonography, and VCUG are not indicated in uncomplicated monosymptomatic nocturnal enuresis with a normal physical exam and no daytime voiding dysfunction or UTI history.\n(Choice E) Reassurance and behavioral education are the mainstays of management after—not instead of—obtaining a basic screening urinalysis to exclude organic pathology.\nEducational objective:\nAll children aged 5 years or older presenting with nocturnal enuresis should undergo a screening urinalysis to rule out UTI, diabetes mellitus, and diabetes insipidus before initiating reassurance or behavioral therapy.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5191": {
+    "topic": "Acute Symptomatic Hyponatremia",
+    "answer": "A",
+    "explanation": "This postoperative patient received hypotonic fluids (0.45% normal saline) in the setting of high postoperative/pain/opioid-induced ADH secretion, leading to acute, severe hyponatremia (Na 114 mEq/L) complicated by generalized tonic-clonic seizures and lethargy (cerebral edema). Severe symptomatic hyponatremia (seizures, coma, obtundation) is a medical emergency requiring immediate administration of hypertonic 3% sodium chloride to rapidly raise serum sodium by 4–6 mEq/L and reverse cerebral edema (while monitoring closely to avoid exceeding 8–10 mEq/L in 24 hours).\n(Choices B and D) Isotonic fluids (0.9% NS or lactated Ringer) are insufficient for active hyponatremic seizures and can even worsen hyponatremia in SIADH if urine osmolality exceeds the fluid osmolality.\n(Choice C) Naloxone reverses opioid respiratory depression, not hyponatremic seizures.\n(Choice E) Fluid restriction is far too slow for acute symptomatic hyponatremia with seizures.\nEducational objective:\nSevere symptomatic hyponatremia (e.g., seizures, coma) requires emergent treatment with hypertonic (3%) saline to prevent brain herniation, with close serum sodium monitoring to avoid overly rapid overcorrection.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q6288": {
+    "topic": "Renal Cell Carcinoma - Diagnostic Imaging",
+    "answer": "A",
+    "explanation": "This 55-year-old heavy smoker with right flank pain, constitutional symptoms (night sweats), a palpable RUQ mass, and paraneoplastic erythrocytosis (Hb 18.0 g/dL, Hct 52% from ectopic erythropoietin secretion) has a classic presentation of renal cell carcinoma (RCC). Contrast-enhanced CT scan of the abdomen is the diagnostic test of choice to confirm a solid enhancing renal mass, assess renal vein/IVC thrombus, and stage local lymph nodes and abdominal metastases.\n(Choice B) Abdominal MRI is reserved for patients with contrast allergy, renal insufficiency, or to further evaluate IVC thrombus extension.\n(Choice C) He is afebrile with no dysuria or leukocytosis, making pyelonephritis/abscess unlikely.\n(Choice D) 24-hour urine protein evaluates nephrotic syndrome, not a palpable renal mass with erythrocytosis.\n(Choice E) IVP cannot reliably differentiate solid tumors from benign cysts and has been replaced by CT.\nEducational objective:\nSuspect renal cell carcinoma in older smokers presenting with flank pain, palpable abdominal mass, constitutional symptoms, or paraneoplastic erythrocytosis. Contrast-enhanced abdominal CT is the diagnostic and staging test of choice.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q6289": {
+    "topic": "Renal Cell Carcinoma - Paraneoplastic Manifestations",
+    "answer": "D",
+    "explanation": "Renal cell carcinoma (RCC) is strongly linked to cigarette smoking (the most important modifiable risk factor) and classically presents with flank pain, hematuria, a palpable abdominal mass, constitutional symptoms (fever, night sweats, weight loss), and paraneoplastic syndromes—including secondary polycythemia from ectopic erythropoietin production (Hb 18.0 g/dL, Hct 52%), hypercalcemia (PTHrP), hypertension (renin), and Stauffer syndrome (non-metastatic hepatic dysfunction).\n(Choices A and B) ADPKD and simple renal cysts do not cause night sweats and paraneoplastic erythrocytosis with a unilateral solid mass.\n(Choice C) Pyelonephritis presents with fever, dysuria, and pyuria, not chronic night sweats and erythrocytosis.\n(Choice E) Wilms tumor (nephroblastoma) occurs primarily in young children (ages 2–5), not 55-year-old smokers.\nEducational objective:\nRenal cell carcinoma is associated with smoking and paraneoplastic syndromes such as ectopic erythropoietin secretion causing polycythemia.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5956": {
+    "topic": "Analgesic Nephropathy & Renal Papillary Necrosis",
+    "answer": "B",
+    "explanation": "Ten years of daily combination analgesics (ibuprofen + acetaminophen/oxycodone) with flank pain radiating to the groin, gross hematuria, mild pelvicalyceal dilation without a stone on CT (representing a sloughed necrotic renal papilla obstructing the ureter), sterile pyuria (50+ WBC/hpf, WBC casts, negative nitrites/bacteria), impaired concentrating ability (low specific gravity 1.006), CKD (Cr 1.8 mg/dL), and microcytic anemia (likely GI blood loss from chronic NSAIDs) is the textbook presentation of analgesic nephropathy complicated by renal papillary necrosis.\n(Choice A) Acute glomerulonephritis presents with dysmorphic RBCs, RBC casts, edema, and heavier proteinuria rather than sterile pyuria with WBC casts and sloughed-papilla colic.\n(Choice C) Prerenal azotemia causes concentrated urine (high specific gravity >1.020) and bland sediment.\n(Choice D) Pyelonephritis causes fever, positive nitrites/bacteria, and leukocytosis, all absent here.\n(Choice E) Noncontrast CT is >95% sensitive for kidney stones and explicitly showed no calculus.\nEducational objective:\nLong-term heavy use of NSAIDs and combination analgesics causes analgesic nephropathy (chronic tubulointerstitial nephritis with sterile pyuria and WBC casts) and renal papillary necrosis, which can mimic nephrolithiasis with gross hematuria and flank-to-groin pain.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q6146": {
+    "topic": "Contrast-Induced Nephropathy Prevention",
+    "answer": "D",
+    "explanation": "This patient with preexisting CKD (Cr 1.8 mg/dL) and diabetes mellitus developed acute kidney injury (Cr rising to 2.6 mg/dL within 48 hours of IV iodinated contrast)—classic contrast-induced nephropathy (CIN). The most effective evidence-based intervention to prevent CIN is periprocedural intravenous isotonic saline volume expansion before and after contrast administration (along with using low-/iso-osmolar contrast at the minimal dose and holding nephrotoxins/metformin).\n(Choice A) Prophylactic hemodialysis after contrast administration does not prevent CIN and may worsen renal ischemia.\n(Choice B) Diuretics (hydrochlorothiazide, furosemide) promote volume depletion and increase the risk of CIN.\n(Choices C and E) Oral water intake alone and oral sodium bicarbonate are inferior to controlled intravenous isotonic crystalloid hydration in high-risk CKD patients.\nEducational objective:\nPeriprocedural intravenous isotonic saline hydration before and after iodinated contrast administration is the cornerstone for preventing contrast-induced nephropathy in patients with CKD and diabetes.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5961": {
+    "topic": "ADPKD - Long-Term Follow-Up",
+    "answer": "A",
+    "explanation": "Hypertension develops early in most patients with ADPKD (due to cyst compression causing intrarenal ischemia and RAAS activation) and accelerates both progression to ESRD and cardiovascular morbidity/mortality (the leading cause of death in ADPKD). Regular blood pressure monitoring and tight blood pressure control (preferentially with an ACE inhibitor or ARB, targeting <130/80 mm Hg) is the most important routine follow-up measure.\n(Choice B) A diastolic BP target of <95 mm Hg is far too lenient; strict BP control (<130/80 mm Hg) is required.\n(Choices C and D) Routine annual kidney ultrasound or abdominal CT does not alter management in stable ADPKD unless complications (infection, hemorrhage, flank pain, hematuria) arise.\n(Choice E) Screening MRA (noncontrast, not contrast MRI) for intracranial berry aneurysms is reserved for ADPKD patients with a family history of aneurysm/SAH, prior rupture, high-risk occupations, or new neurologic symptoms—not routine screening for all patients.\nEducational objective:\nRegular blood pressure monitoring and aggressive antihypertensive therapy (preferably with ACE inhibitors or ARBs) are the cornerstone of long-term follow-up in ADPKD.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5962": {
+    "topic": "ADPKD - Extrarenal Manifestations",
+    "answer": "C",
+    "explanation": "Hepatic cysts are the most common extrarenal manifestation of autosomal dominant polycystic kidney disease (ADPKD), occurring in up to 80% of patients by age 60 (especially women). They are usually asymptomatic and do not impair hepatic synthetic function, though rarely they can cause hepatomegaly, pain, or cyst infection.\n(Choices A, B, and E) Colonic diverticula, pancreatic/splenic/arachnoid cysts, mitral valve prolapse, and intracranial berry aneurysms are well-recognized extrarenal associations of ADPKD, but all are less frequent than hepatic cysts.\n(Choice D) Hypertension is a secondary renal consequence (intrarenal RAAS activation), not an extrarenal structural manifestation.\nEducational objective:\nHepatic cysts are the most common extrarenal manifestation of ADPKD, followed by other visceral cysts, colonic diverticula, mitral valve prolapse, and cerebral berry aneurysms.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5963": {
+    "topic": "ADPKD - Family Screening",
+    "answer": "B",
+    "explanation": "ADPKD is inherited in an autosomal dominant fashion (50% risk to first-degree relatives). When adult family members request screening, abdominal/renal ultrasonography is the preferred initial test because it is noninvasive, inexpensive, radiation-free, and highly sensitive (age-dependent Pei criteria for bilateral renal cysts).\n(Choices A and D) Blood pressure checks and serum BUN/creatinine are important for monitoring known disease but cannot reliably exclude early ADPKD before renal function declines.\n(Choice C) Abdominal CT exposes asymptomatic relatives to unnecessary ionizing radiation and is reserved for equivocal ultrasound findings.\n(Choice E) PKD1/PKD2 genetic testing is expensive and reserved for equivocal imaging cases or when evaluating a young at-risk relative as a potential living kidney donor.\nEducational objective:\nRenal ultrasonography is the first-line screening modality for adult first-degree relatives of patients with ADPKD who request screening.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q6206": {
+    "topic": "Alcoholic Ketoacidosis - Diagnosis",
+    "answer": "C",
+    "explanation": "Alcoholic ketoacidosis (AKA) typically occurs in chronic alcohol users after binge drinking followed by abrupt cessation of alcohol and poor oral intake/starvation. Patients present with abdominal pain, nausea/vomiting, tachypnea, anion-gap metabolic acidosis, and ketonuria/ketonemia—crucially with a normal, low, or only mildly elevated plasma glucose (typically <200–250 mg/dL, here 167 mg/dL), distinguishing it from classic diabetic ketoacidosis.\n(Choices A and B) Appendicitis and cholecystitis typically present with localized tenderness, fever, and peritoneal signs rather than confusion, ketonuria, and a soft abdomen.\n(Choice D) Henoch-Schönlein purpura is an IgA vasculitis mainly in children presenting with palpable purpura, arthralgias, and abdominal pain.\n(Choice E) Classic diabetic ketoacidosis typically presents with marked hyperglycemia (>250 mg/dL); mild glucose elevation (167 mg/dL) with ketonuria and confusion in an unidentifiable wandering patient favors AKA.\nEducational objective:\nSuspect alcoholic ketoacidosis in a patient with ketonuria/anion-gap metabolic acidosis, abdominal pain, and a low, normal, or only mildly elevated plasma glucose (<250 mg/dL).",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q6207": {
+    "topic": "Alcoholic Ketoacidosis - Management",
+    "answer": "A",
+    "explanation": "The mainstay of treatment for alcoholic ketoacidosis is intravenous fluids (isotonic saline followed by dextrose-containing saline once glucose is normal/low) plus intravenous thiamine (given before or with dextrose to prevent precipitating Wernicke encephalopathy in malnourished/alcoholic patients), along with electrolyte repletion (especially potassium, magnesium, and phosphate). Dextrose stimulates endogenous insulin secretion and suppresses lipolysis and ketogenesis.\n(Choice B) Exogenous insulin is contraindicated in alcoholic ketoacidosis (unless true DKA is present) because depleted hepatic glycogen stores place the patient at severe risk of life-threatening hypoglycemia.\n(Choice C) There are no peritoneal signs or biliary findings to suggest a surgical abdomen.\n(Choice D) A confused, disoriented patient with ketoacidosis requires inpatient monitoring and serial electrolyte checks, not ED discharge.\n(Choice E) Corticosteroids have no role in AKA.\nEducational objective:\nTreat alcoholic ketoacidosis with IV fluids (including dextrose once glucose is <200–250 mg/dL), IV thiamine (to prevent Wernicke encephalopathy), and electrolyte repletion; avoid insulin.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5325": {
+    "topic": "Recurrent Uncomplicated UTIs in Young Women",
+    "answer": "B",
+    "explanation": "This healthy, sexually active 18-year-old woman meets criteria for recurrent uncomplicated UTIs (>=2 culture-proven episodes in 6 months or >=3 in 1 year; she has had 2 in the last 6 months plus the current episode). Because recurrent UTIs in young sexually active women are almost always due to reinfection from periurethral colonization rather than anatomic urinary tract abnormalities, after treating the acute episode and counseling on behavioral measures, low-dose antibiotic prophylaxis (postcoital or continuous daily, e.g., TMP-SMX or nitrofurantoin) is the most appropriate preventive management.\n(Choices A, C, and D) Abdominal ultrasound, cystoscopy, and noncontrast CT are not indicated in otherwise healthy young women with uncomplicated recurrent cystitis unless there are red flags (persistent hematuria, nephrolithiasis, pyelonephritis, or atypical/urea-splitting organisms).\n(Choice E) Potassium citrate is used to alkalinize urine in uric acid or hypocitraturic calcium kidney stones, not UTI prevention.\nEducational objective:\nIn healthy young women with recurrent uncomplicated UTIs (>=2 in 6 months or >=3 in 1 year), anatomic imaging/cystoscopy is unnecessary; offer behavioral counseling and postcoital or continuous low-dose antibiotic prophylaxis.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5364": {
+    "topic": "Primary Nocturnal Enuresis - Active Therapy",
+    "answer": "D",
+    "explanation": "For children aged >=5–6 years with primary monosymptomatic nocturnal enuresis who fail to achieve dryness after an adequate trial of motivational/behavioral therapy (here 6 months of reward charts) and are socially distressed, an enuresis moisture alarm is the first-line active treatment. Enuresis alarms work via behavioral conditioning, achieve the highest long-term cure rate (~65%–75%), and have the lowest relapse rate compared with pharmacotherapy.\n(Choice A) Scheduled nighttime waking by parents does not teach the child to recognize a full bladder independently and disrupts sleep.\n(Choice B) Desmopressin provides rapid short-term dryness (useful for sleepovers/camp) but has a very high relapse rate (~60%–80%) once discontinued.\n(Choice C) Enuresis alarms have a LOW relapse rate (not high); desmopressin has the high relapse rate.\n(Choice E) Continuing motivational therapy alone for nearly 2 more years after 6 months of partial response ignores the child's distress and delays effective first-line alarm therapy.\nEducational objective:\nEnuresis alarm therapy is the most effective first-line active treatment for persistent primary nocturnal enuresis refractory to motivational therapy, offering the highest long-term cure rate and lowest relapse rate.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  },
+  "b13-q5548": {
+    "topic": "Nephrolithiasis - Outpatient Management & Medical Expulsive Therapy",
+    "answer": "E",
+    "explanation": "This patient has an uncomplicated 8-mm ureteral stone with controlled pain and nausea, normal vital signs (afebrile), normal renal function, normal urinalysis (no infection), and NO hydronephrosis. Hospital admission is reserved for patients with intractable pain/vomiting, urinary tract infection/urosepsis, acute kidney injury, solitary kidney, or severe obstructing hydronephrosis. Because she is clinically stable and meets none of these admission criteria, the best next step among the options is outpatient management with an alpha-1 blocker (e.g., tamsulosin, medical expulsive therapy to relax ureteral smooth muscle and aid stone passage), oral analgesics, hydration, urine straining, and close urology follow-up (with elective ureteroscopy/lithotripsy if the stone fails to pass within 4 weeks).\n(Choices A and B) Inpatient admission and forced IV hyperhydration are unnecessary once pain and nausea are controlled and do not accelerate stone passage.\n(Choice C) Urgent inpatient surgical stone removal is reserved for stones >10 mm, refractory pain, AKI, or obstructing stones with infection; stable patients with 5–10 mm stones can be discharged for a trial of passage with urology follow-up.\n(Choice D) Antibiotics are not indicated when the patient is afebrile with a normal urinalysis.\nEducational objective:\nStable patients with ureteral stones <=10 mm, controlled pain, normal renal function, and no infection or severe obstruction can be managed as outpatients with analgesics, alpha-blocker therapy (tamsulosin), and close urology follow-up.",
+    "note": "Answer and explanation reconstructed for study (source archive contained question screenshot only)."
+  }
+}
