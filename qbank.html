@@ -37,6 +37,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .pill-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
 .empty-card { background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 2rem 1.25rem; text-align: center; color: var(--muted); }
 </style>
+<link rel="stylesheet" href="qbank.css">
 </head>
 <body>
 <div class="page">
@@ -52,16 +53,43 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
       </div>
     </div>
     <h1>Step 3 Qbank</h1>
+    <p class="intro">Read the question, choose your answer, then work through the explanation.</p>
   </header>
 
-  <main class="empty-card">
-    <p>No Qbank content yet.</p>
+  <main id="qbank">
+    <p id="loading" role="status">Loading your question bank…</p>
+    <div id="study" class="study-layout" hidden>
+      <aside class="filters" aria-label="Question filters">
+        <label class="field search-field">Search questions<input id="search" type="search" placeholder="Keyword or question ID" autocomplete="off"></label>
+        <label class="field">Subject<select id="subject"><option value="">All subjects</option></select></label>
+        <label class="field">Block<select id="block"><option value="">All blocks</option></select></label>
+        <label class="field">Question set<select id="availability"><option value="ready">Practice questions</option><option value="all">All extracted questions</option><option value="review">Needs source review</option></select></label>
+        <label class="field">Progress<select id="practice"><option value="all">All progress</option><option value="new">Unanswered</option><option value="incorrect">Incorrect</option><option value="bookmarked">Bookmarked</option><option value="answered">Answered</option></select></label>
+        <button id="shuffle" class="action" type="button">Shuffle questions</button>
+        <button id="clear-filters" class="action" type="button">Clear filters</button>
+        <div id="stats" class="stats" aria-live="polite"></div>
+        <p id="storage-note" class="storage-note">Progress is saved in this browser.</p>
+        <button id="reset-progress" class="action subtle" type="button">Reset progress</button>
+      </aside>
+      <section class="study-area" aria-label="Question practice">
+        <div class="question-nav" id="question-nav">
+          <button class="action" type="button" id="previous" aria-label="Previous question">Previous</button>
+          <label class="sr-only" for="jump">Choose question</label><select id="jump"></select>
+          <button class="action" type="button" id="next" aria-label="Next question">Next</button>
+        </div>
+        <div id="question-host"></div>
+        <p class="shortcut-hint" aria-hidden="true">Shortcuts: A–E select · Enter check / next · ←/→ navigate · M bookmark · Right-click choice to cross out</p>
+      </section>
+    </div>
+    <noscript><p>Enable JavaScript to load questions and check answers.</p></noscript>
   </main>
+  <details class="library-note"><summary id="library-summary">About this question collection</summary><p id="library-details"></p><p>Extracted from the supplied 2016 archive. Text recognition may contain errors; the source answers have not been updated or clinically revalidated. Items with missing text, an uncertain answer key, or a required visual are kept under “Needs source review” and excluded from scored practice.</p><a href="qbank-import-report.json" download>Download import report</a></details>
 </div>
 
 <script>
 const THEMES = ["auto", "light", "dark"];
-let theme = localStorage.getItem("ccs-theme") || "auto";
+let theme = "auto";
+try { const saved = localStorage.getItem("ccs-theme"); if (THEMES.includes(saved)) theme = saved; } catch (e) {}
 const btn = document.getElementById("theme-btn");
 function applyTheme() {
   if (theme === "auto") document.documentElement.removeAttribute("data-theme");
@@ -72,5 +100,7 @@ function applyTheme() {
 applyTheme();
 btn.onclick = () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]; applyTheme(); };
 </script>
+<script src="qbank-core.js" defer></script>
+<script src="qbank.js" defer></script>
 </body>
 </html>
