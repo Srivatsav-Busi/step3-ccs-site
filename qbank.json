@@ -1627,7 +1627,8 @@
         "Erythema multiforme has classic target lesions, minimal detachment, and is usually HSV-triggered — this is life-threatening SJS/TEN.",
         "Re-exposure/patch testing is contraindicated in SJS/TEN."
       ],
-      "objective": "SJS/TEN (mucosal erosions + Nikolsky+ epidermal detachment): stop offending drug immediately, manage in Burn ICU, and consult ophthalmology early."
+      "objective": "SJS/TEN (mucosal erosions + Nikolsky+ epidermal detachment): stop offending drug immediately, manage in Burn ICU, and consult ophthalmology early.",
+      "caseLink": "Stevens-Johnson syndrome (SJS)"
     }
   ],
   "flashcards": [

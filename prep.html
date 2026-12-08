@@ -239,7 +239,7 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
       </div>
     </div>
     <h1>Step 3 CCS Preparation Hub</h1>
-    <p class="lede">Follow the 7-step path below: master the Primum rules, visualize clinical patterns on 7 interactive mindmaps, lock them in with active-recall drills, review rapid prep notes for all 140 cases, and launch directly into the Simulator.</p>
+    <p class="lede">Follow the 7-step path below: master the Primum rules, visualize clinical patterns on 7 interactive mindmaps, lock them in with active-recall drills, review rapid prep notes for all 224 cases, and launch directly into the Simulator.</p>
 
     <!-- Live Readiness Dashboard synced with Simulator & Prep drills -->
     <div class="readiness no-print" id="readiness-bar">
@@ -272,7 +272,7 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
     <button type="button" role="tab" data-tab="tested" aria-selected="false"><span class="step-dot">4</span>High-Yield &amp; Traps</button>
     <button type="button" role="tab" data-tab="shortcuts" aria-selected="false"><span class="step-dot">5</span>Bundles &amp; Shortcuts</button>
     <button type="button" role="tab" data-tab="blueprint" aria-selected="false"><span class="step-dot">6</span>6-Min Scratch Sheet</button>
-    <button type="button" role="tab" data-tab="all140" aria-selected="false"><span class="step-dot">7</span>All 140 Prep Notes</button>
+    <button type="button" role="tab" data-tab="all140" aria-selected="false"><span class="step-dot">7</span>All 224 Prep Notes</button>
   </nav>
 
   <!-- =====================================================================
@@ -541,7 +541,7 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
     <div class="card-top">
       <div>
         <h2>27 Most Frequently Tested Step 3 CCS Presentations</h2>
-        <p class="hint">Synthesized from Reddit <code>r/Step3</code> test-day write-ups and USMLE Step 3 prep guides. Every card links straight into matching Simulator cases with your live completion scores (see Tab 7 for all 140 rapid prep notes).</p>
+        <p class="hint">Synthesized from Reddit <code>r/Step3</code> test-day write-ups and USMLE Step 3 prep guides. Every card links straight into matching Simulator cases with your live completion scores (see Tab 7 for all 224 rapid prep notes).</p>
       </div>
       <div class="row">
         <button type="button" class="act sm" id="tf-unpracticed" aria-pressed="false">Unpracticed Only</button>
@@ -634,7 +634,7 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
 
     <div class="card">
       <div class="card-top">
-        <h2>Primum Abbreviation Cheat Sheet (397 Orders)</h2>
+        <h2>Primum Abbreviation Cheat Sheet (486 Orders)</h2>
         <span class="badge" id="abbr-count">Loading...</span>
       </div>
       <div class="search-row">
@@ -729,16 +729,16 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
     <div class="card" id="all140-shell">
       <div class="card-top">
         <div>
-          <h2>All 140 Cases · Complete Rapid Prep Notes</h2>
-          <p class="hint">Every single case in the Simulator distilled into <b>Cue &amp; Vitals &rarr; 1st Priority Move &rarr; Must-Order Checklist &rarr; Fatal Traps &rarr; Disposition</b>. Turn on <b>Study Mode</b> to hide answers and rapid-drill all 140 topics.</p>
+          <h2>All 224 Cases · Complete Rapid Prep Notes</h2>
+          <p class="hint">Every single case in the Simulator distilled into <b>Cue &amp; Vitals &rarr; 1st Priority Move &rarr; Must-Order Checklist &rarr; Fatal Traps &rarr; Disposition</b>. Turn on <b>Study Mode</b> to hide answers and rapid-drill all 224 topics.</p>
         </div>
         <div class="row">
-          <span class="badge" id="a140-count">Loading 140 cases...</span>
+          <span class="badge" id="a140-count">Loading 224 cases...</span>
           <button type="button" class="act sm" id="a140-study-btn" aria-pressed="false">Study Mode: Hide Answers</button>
         </div>
       </div>
       <div class="search-row">
-        <input type="search" id="a140-search" placeholder="Search all 140 cases by diagnosis, cue, order, or trap (e.g. Bell palsy, VTach, pyelo, gout, rhabdo, migraine)..." aria-label="Search all 140 case prep notes">
+        <input type="search" id="a140-search" placeholder="Search all 224 cases by diagnosis, cue, order, or trap (e.g. Bell palsy, SJS, SLE, PKU, celiac, RV MI)..." aria-label="Search all 224 case prep notes">
       </div>
       <div class="chips" id="a140-modes" role="group" aria-label="Filter by mode or setting"></div>
       <div class="chips" id="a140-specs" role="group" aria-label="Filter by specialty"></div>
@@ -2688,7 +2688,7 @@ function renderAll140Filters() {
 function renderAll140() {
   if (!ALL_CASES.length) {
     $("a140-count").textContent = "Offline";
-    $("a140-grid").innerHTML = '<p class="hint">Open via a local server (<code>python3 -m http.server 8000</code>) or GitHub Pages to load all 140 case prep notes.</p>';
+    $("a140-grid").innerHTML = '<p class="hint">Open via a local server (<code>python3 -m http.server 8000</code>) or GitHub Pages to load all 224 case prep notes.</p>';
     return;
   }
   const q = a140Query.trim().toLowerCase();
@@ -2834,7 +2834,7 @@ Promise.all([
     renderBundles();
   } else {
     $("abbr-count").textContent = "Offline";
-    $("abbr-body").innerHTML = '<tr><td colspan="5" class="hint">Open via a local server (<code>python3 -m http.server 8000</code>) or GitHub Pages to load all 397 orders.</td></tr>';
+    $("abbr-body").innerHTML = '<tr><td colspan="5" class="hint">Open via a local server (<code>python3 -m http.server 8000</code>) or GitHub Pages to load all 486 orders.</td></tr>';
   }
 });
 </script>
