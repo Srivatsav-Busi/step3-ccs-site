@@ -456,7 +456,7 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
       <div class="chips" id="drill-mode-picker" role="group" aria-label="Select drill mode">
         <button type="button" data-dm="seq" aria-pressed="true">1. "Which Comes First?" Blitz (30)</button>
         <button type="button" data-dm="alias" aria-pressed="false">2. Speed Alias Typing (30)</button>
-        <button type="button" data-dm="cards" aria-pressed="false">3. Mnemonic &amp; Trap Flashcards (16)</button>
+        <button type="button" data-dm="cards" aria-pressed="false">3. Mnemonic, Trap &amp; Exception Flashcards (26)</button>
       </div>
     </div>
 
@@ -504,8 +504,8 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
     <div id="drill-cards" class="drill-shell" hidden>
       <div class="card-top">
         <div class="row">
-          <span class="badge" id="dc-meta">Card 1 of 16</span>
-          <span class="badge good" id="dc-known">Known: 0/16</span>
+          <span class="badge" id="dc-meta">Card 1 of 26</span>
+          <span class="badge good" id="dc-known">Known: 0/26</span>
         </div>
         <div class="row">
           <button type="button" class="act sm" id="dc-shuffle">Shuffle Deck</button>
@@ -539,11 +539,34 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
     <div class="chips" id="tier-filter" role="group" aria-label="Filter high-yield cases by tier"></div>
     <div class="grid-2" id="tested-grid"></div>
 
+    <div class="card" id="exc-card">
+      <div class="card-top">
+        <div>
+          <h2>16 Clinical Exception Conditions ("Autopilot Trap &rarr; Step 3 Safe Swap")</h2>
+          <p class="hint">Where standard management gets heavily penalized on CCS (pregnancy, renal/contrast/metformin, allergies, live vaccines, asplenia, driving safety, platelets, pediatric exceptions). Turn on <b>Study Mode</b> to hide the safe exception and test yourself.</p>
+        </div>
+        <div class="row">
+          <button type="button" class="act sm" id="exc-study-btn" aria-pressed="false">Study Mode: Hide Exceptions</button>
+          <button type="button" class="act sm main" id="exc-to-cards">Drill Exception Flashcards &rarr;</button>
+        </div>
+      </div>
+      <div class="search-row">
+        <input type="search" id="exc-search" placeholder="Filter exceptions (e.g. pregnancy, metformin, live vaccine, asplenia, driving, platelets, nitro, doxycycline)..." aria-label="Filter clinical exception conditions">
+      </div>
+      <div class="chips" id="exc-cats" role="group" aria-label="Filter exceptions by category"></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Patient / Exception Trigger</th><th>Autopilot Trap (Don't Do)</th><th>Mandatory Step 3 Exception / Safe Swap</th><th>Simulator</th></tr></thead>
+          <tbody id="exc-body"></tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-top">
         <div>
-          <h2>8 Reddit <code>r/Step3</code> Surprise Curveballs, Ethics &amp; Ward Traps</h2>
-          <p class="hint">The exact non-textbook traps test-takers report losing points on during Day 2 CCS — linked to practice cases where available.</p>
+          <h2>12 Reddit <code>r/Step3</code> Surprise Curveballs, Workflow &amp; Ethics Traps</h2>
+          <p class="hint">The exact non-textbook traps and Primum software quirks test-takers report losing points on during Day 2 CCS — linked to practice cases where available.</p>
         </div>
         <span class="badge bad">Must-Know Day 2 Traps</span>
       </div>
@@ -2086,7 +2109,17 @@ const FLASHCARDS = [
   { id: "f13", tag: "Primum Rule", q: "Which vital sign is ALWAYS hidden when a Primum CCS case starts?", a: ["Pulse oximetry (SpO2) is omitted from initial vitals!", "Type spo2 automatically in every acute, respiratory, cardiac, or trauma case."] },
   { id: "f14", tag: "Primum Rule", q: "Your 20-minute case suddenly jumps to the 2-minute wrap-up screen at minute 9. Good or bad?", a: ["Usually GREAT NEWS — it means the patient stabilized after your core diagnosis and therapy!", "Bonus: ALL unused real minutes roll straight into your Day 2 Break Time bank!"] },
   { id: "f15", tag: "Sequence Rule", q: "DKA Potassium Cutoff: When do you HOLD insulin vs. GIVE K+ with insulin?", a: ["K+ < 3.3 mEq/L: HOLD insulin! Give IV Normal Saline + IV KCl until K+ ≥ 3.3", "K+ 3.3–5.2 mEq/L: Start IV Regular Insulin drip AND add IV KCl", "K+ > 5.2 mEq/L: Start insulin without KCl and recheck BMP q2h"] },
-  { id: "f16", tag: "10-Min Sprint", q: "How many ACTIVE minutes do you actually have in a 10-minute CCS case?", a: ["Only ~8 active minutes! At 02:00 remaining, PE, Clock, and Location lock.", "Front-load VOMICAA / CUBE T3 in the first 60s and advance using 'With next available result'."] }
+  { id: "f16", tag: "10-Min Sprint", q: "How many ACTIVE minutes do you actually have in a 10-minute CCS case?", a: ["Only ~8 active minutes! At 02:00 remaining, PE, Clock, and Location lock.", "Front-load VOMICAA / CUBE T3 in the first 60s and advance using 'With next available result'."] },
+  { id: "f17", tag: "Exception", q: "Pregnancy Exception (Women 12–55): Safe swaps for HTN, VTE, Pain (3rd trim), and CT imaging?", a: ["Always check Beta-hCG first even if she denies pregnancy!", "HTN: Labetalol, Nifedipine, or Methyldopa (NO ACEi/ARB)", "VTE: LMWH / Enoxaparin (NO Warfarin/DOAC)", "Pain (3rd trim): Acetaminophen (NO NSAIDs -> closes ductus arteriosus)", "Imaging: Ultrasound or non-contrast MRI (or leg Doppler / V/Q for PE) instead of CT"] },
+  { id: "f18", tag: "Exception", q: "Renal / Contrast / Metformin Exception: When must you HOLD Metformin and when can you restart?", a: ["Always check BMP/Creatinine BEFORE ordering IV iodinated contrast or nephrotoxic drugs!", "HOLD Metformin in AKI, eGFR <30, or when giving IV iodinated contrast with renal insufficiency (lactic acidosis risk)", "Restart Metformin only AFTER 48 hours once repeat renal function is confirmed stable"] },
+  { id: "f19", tag: "Exception", q: "Live Vaccine Exception: Which patients must NEVER receive MMR, Varicella, Rotavirus, or LAIV (nasal flu)?", a: ["Pregnant women", "HIV patients with CD4 < 200", "Patients on active chemotherapy or high-dose systemic corticosteroids", "Always choose the inactivated injectable flu shot (IIV) instead of LAIV!"] },
+  { id: "f20", tag: "Exception", q: "Asplenia / Splenectomy / Sickle Cell Exception: Which 3 vaccines & timing are mandatory?", a: ["Encapsulated Trio: Pneumococcal + Meningococcal + Haemophilus influenzae type b (Hib)", "Timing: At least 2 weeks BEFORE elective splenectomy, OR >=14 days post-op / before discharge for emergent trauma", "Also provide standby home Amoxicillin for immediate empiric use at the first sign of fever!"] },
+  { id: "f21", tag: "Exception", q: "Driving Restriction Exception: Which 4 conditions require a 'No Driving' counseling order before discharge?", a: ["New-onset Seizure / Epilepsy (seizure-free interval per neurology)", "Syncope or unstable Arrhythmia until evaluated/stabilized", "Untreated Obstructive Sleep Apnea (OSA) with daytime sleepiness (until CPAP-controlled)", "Acute intoxication or newly started heavily sedating medications"] },
+  { id: "f22", tag: "Exception", q: "Cardiac Drug Exceptions: When must you HOLD Nitroglycerin or Beta-blockers/Diltiazem?", a: ["HOLD Nitroglycerin in Inferior/RV STEMI (preload-dependent hypotension) or PDE-5 inhibitor (sildenafil/tadalafil) use within 24–48h", "NEVER give Beta-blockers or non-DHP CCBs (diltiazem/verapamil) in acute HF shock, 2nd/3rd-degree AV block, or WPW + AFib (use procainamide or cardioversion!)"] },
+  { id: "f23", tag: "Exception", q: "Platelet Transfusion Exception: In which 3 thrombocytopenic emergencies are platelets CONTRAINDICATED?", a: ["TTP (Thrombotic thrombocytopenic purpura) -> Plasma exchange, NOT platelets!", "HUS (Hemolytic uremic syndrome) -> Supportive care, NOT platelets!", "Acute HIT (Heparin-induced thrombocytopenia) -> Stop heparin + Argatroban, NOT platelets or warfarin!", "Platelets act as 'fuel on the fire' and worsen fatal microvascular thrombosis."] },
+  { id: "f24", tag: "Exception", q: "Pediatric & ID Exceptions: Bloody diarrhea (E. coli O157) vs. RMSF in a young child?", a: ["E. coli O157 / STEC: NO antibiotics and NO loperamide (increases Shiga toxin release & HUS risk) -> IV fluids only", "Rocky Mountain Spotted Fever (RMSF): ALWAYS give Doxycycline IMMEDIATELY even in children <8 years — never wait for serology!"] },
+  { id: "f25", tag: "Primum Trap", q: "Cultures + Antibiotics Timestamp Trap: Why shouldn't you submit them in the exact same minute?", a: ["Primum can grade simultaneous timestamps as antibiotics given before cultures, costing sequencing credit!", "Fix: Order blood cultures first -> advance clock 1–5 min -> then submit empiric IV antibiotics (for endocarditis, space 3 sets apart before vancomycin)."] },
+  { id: "f26", tag: "Primum Trap", q: "What if your well-managed case refuses to end early — and what 4 inpatient boilerplate orders do students forget?", a: ["Do NOT panic or spam invasive tests — some cases run the full 10 or 20 min even when managed perfectly; keep calm monitoring + follow-up.", "Never forget: (1) DVT prophylaxis (enoxaparin/SCDs), (2) Activity level, (3) Lifting NPO -> Diet once stabilized, and (4) Reconciling/continuing safe home meds."] }
 ];
 let dcDeck = FLASHCARDS.slice(), dcIdx = 0, dcFlipped = false, dcReviewOnly = false;
 
@@ -2166,6 +2199,29 @@ const TESTED_CASES = [
   { tier: "Tier 4 · Office 10–20m", key: "t4", dur: "10–20 min", title: "Adult Preventive & Prenatal Health Maintenance", cases: ["Health check at 50", "First prenatal visit"], must: "Complete PE, USPSTF screenings (mammo, Pap, colon, DEXA, lipids, A1c, HIV), P-MIST vaccines, SASS counseling.", trap: "Ordering live vaccines in pregnancy or forgetting age-specific screenings." }
 ];
 
+// [id, category, trigger, autopilotTrap, exceptionSwap, simCase]
+const EXCEPTIONS = [
+  ["e01", "Pregnancy & Peds", "Pregnant woman needing imaging (PE / Abdomen)", "Ordering CT abdomen/pelvis or CTPA reflexively", "Check Beta-hCG even if she denies pregnancy! Use Ultrasound or non-contrast MRI (or leg Doppler / V/Q scan for PE) unless life-threatening trauma.", "Ectopic pregnancy"],
+  ["e02", "Pregnancy & Peds", "Pregnant woman with HTN, VTE, pain, or infection", "ACEi/ARB, Warfarin/DOAC, NSAIDs (3rd trim), Doxycycline, or Fluoroquinolones", "HTN -> Labetalol / Nifedipine / Methyldopa. VTE -> LMWH (Enoxaparin). Pain -> Acetaminophen. Infection -> Beta-lactams / Azithromycin.", "Preeclampsia with severe features"],
+  ["e03", "Pregnancy & Peds", "Child (<8 yrs) with fever, headache & wrist/ankle rash (RMSF)", "Avoiding Doxycycline due to pediatric age (<8 yrs)", "ALWAYS start Doxycycline IMMEDIATELY in suspected RMSF at ANY age — never delay for serology!", "Rocky Mountain spotted fever (RMSF)"],
+  ["e04", "Pregnancy & Peds", "Child with bloody diarrhea (suspected E. coli O157 / STEC)", "Ordering empiric antibiotics or loperamide", "NO antibiotics and NO anti-motility agents (increases Shiga toxin release & HUS risk) — give supportive IV fluids only.", "Hemolytic uremic syndrome (HUS)"],
+  ["e05", "Pregnancy & Peds", "Child with drooling, stridor, tripod posture (Epiglottitis)", "Throat exam with tongue depressor, painful IV line, or blood draw first", "Keep child calm on parent's lap -> STAT Anesthesia & ENT for controlled OR airway BEFORE IV sticks or labs!", "Acute epiglottitis"],
+
+  ["e06", "Renal & Meds", "IV iodinated contrast CT in AKI / CKD or Metformin user", "Ordering contrast CT without checking BMP/Cr or continuing Metformin", "Check BMP/Cr first! Avoid contrast & NSAIDs in AKI/CKD. HOLD Metformin in AKI, eGFR <30, or contrast + renal risk; restart only after 48h with stable Cr.", "New type 2 diabetes"],
+  ["e07", "Renal & Meds", "Severe drug allergy (Penicillin / Sulfa anaphylaxis)", "Firing autopilot Ceftriaxone / Pip-tazo / Ampicillin bundle", "Always scan the Intro chart allergies before ordering! Pivot to a safe non-cross-reactive class (e.g., Aztreonam, Macrolide, Vancomycin).", "Bacterial meningitis"],
+  ["e08", "Renal & Meds", "Postpartum hemorrhage needing 2nd-line uterotonic", "Ordering Methylergonovine in HTN or Carboprost in Asthma", "Avoid Methylergonovine in hypertension/preeclampsia (stroke risk); avoid Carboprost in asthma (severe bronchospasm). Use Misoprostol + TXA.", "Postpartum hemorrhage"],
+  ["e09", "Renal & Meds", "Alcoholic / malnourished patient with altered mental status", "Giving IV Dextrose (D50/D5W) before Thiamine", "Always administer IV Thiamine BEFORE IV Dextrose to prevent precipitating acute Wernicke encephalopathy.", "Alcohol withdrawal"],
+
+  ["e10", "Cardiopulm & Heme", "Inferior / RV STEMI or recent PDE-5 inhibitor (sildenafil)", "Giving sublingual or IV Nitroglycerin for chest pain", "HOLD Nitroglycerin! RV infarcts are preload-dependent (give NS bolus if hypotensive), and PDE-5 + nitrates cause refractory shock.", "ST-elevation myocardial infarction"],
+  ["e11", "Cardiopulm & Heme", "AFib with WPW (wide irregular) or Acute HF Shock / AV Block", "Giving AV nodal blockers (Beta-blocker, Diltiazem, Verapamil, Digoxin)", "In WPW + AFib, AV blockers trigger ventricular fibrillation (use IV Procainamide or cardioversion!). Avoid BB/CCB in acute HF shock or 2nd/3rd-degree AV block.", "Atrial fibrillation with fast rate"],
+  ["e12", "Cardiopulm & Heme", "Severe thrombocytopenia in TTP, HUS, or acute HIT", "Ordering a Platelet Transfusion (or Warfarin in acute HIT)", "NEVER transfuse platelets in TTP, HUS, or HIT ('fuel on the fire' -> thrombosis). TTP -> Plasma exchange; HIT -> Stop all heparin + Argatroban.", "Thrombotic thrombocytopenic purpura (TTP)"],
+  ["e13", "Cardiopulm & Heme", "Suspected Aortic Dissection or Acute Stroke pre-CT", "Giving Aspirin, Heparin, or Alteplase immediately", "NEVER anticoagulate Aortic Dissection (use IV Esmolol -> CTA -> CT Surgery). In stroke, NEVER give aspirin/tPA before non-contrast CT head excludes bleed.", "Ascending aortic dissection"],
+
+  ["e14", "Vaccines & Safety", "Pregnant or Immunocompromised patient (HIV CD4 <200, Chemo, High-dose Steroids)", "Ordering live vaccines (MMR, Varicella, Rotavirus, LAIV nasal flu)", "NEVER give live vaccines! Always choose inactivated injectable Influenza (IIV) and defer live vaccines until immune recovery or postpartum.", "Pneumocystis pneumonia with new HIV"],
+  ["e15", "Vaccines & Safety", "Asplenia / Splenectomy / Sickle Cell Disease", "Ordering only routine adult vaccines", "Mandatory encapsulated trio: Pneumococcal + Meningococcal + Hib (>=2w before elective splenectomy, or >=14d post-op / pre-discharge) + standby home Amoxicillin for fever.", "Sickle cell pain crisis"],
+  ["e16", "Vaccines & Safety", "Seizure, Syncope, untreated OSA, or Acute Intoxication at discharge", "Discharging Home without public-safety driving counseling", "Order explicit 'No driving / Driving restriction' counseling until seizure-free / arrhythmia-stabilized / CPAP-compliant!", "Status epilepticus"]
+];
+
 const CURVEBALLS = [
   { num: "Reddit Trap 1", tone: "bad", title: "Child Abuse (NAT) — Report Without Tipping Off Parents", body: "You are legally mandated to report suspected child abuse to CPS, and you are NOT required to warn hostile/defensive parents beforehand (flight/retaliation risk). Admit child for safety, order skeletal survey, CT head, ophthalmology (retinal exam), coags, Social Work, and CPS report.", cases: ["Child physical abuse (non-accidental trauma)"] },
   { num: "Reddit Trap 2", tone: "warn", title: "Domestic Violence (IPV) — Safety Plan + Adult Autonomy", body: "Never just treat an injury and discharge. Interview alone, order Social Work consult, Domestic Violence Counseling, and a Safety Plan. Never force a police report against a competent adult's wishes.", cases: ["Intimate partner violence"] },
@@ -2174,8 +2230,56 @@ const CURVEBALLS = [
   { num: "Reddit Trap 5", tone: "", title: "Parental / Religious Refusal of Care", body: "Respect competent adult refusals and non-emergent parental vaccine hesitancy (educate + document, don't spam orders). ALWAYS override parental refusal when a child faces imminent death or disability (e.g., emergency blood transfusion).", cases: ["Health check at 50"] },
   { num: "Reddit Trap 6", tone: "", title: "Sexual Assault — Don't Miss PEP, EC & Forensic Kit", body: "Beyond emotional support and Social Work, CCS scores forensic rape evidence kit, Beta-hCG + emergency contraception, empiric STI coverage (ceftriaxone + doxycycline + metronidazole), HIV PEP, and Hepatitis B vaccine.", cases: ["Sexual assault evaluation"] },
   { num: "Reddit Trap 7", tone: "", title: "10-Minute Case Sprint Reality (~8 Active Minutes)", body: "A 10-minute case locks PE, Clock, and Location at 02:00 left — leaving only 8 real minutes to stabilize, diagnose, and treat. Front-load VOMICAA / CUBE T3 immediately and advance with 'With next available result'.", cases: ["Tension pneumothorax", "Anaphylaxis"] },
-  { num: "Reddit Trap 8", tone: "good", title: "Abrupt Early Ending or Murky Updates ≠ Failure", body: "High scorers on r/Step3 frequently report cases ending abruptly without a cheerful 'patient cured' note. Stabilizing ABCs, avoiding harmful traps, placing definitive therapy + location, and adding 2-min preventive care earns top marks — and banks Break Time!", cases: ["ST-elevation myocardial infarction"] }
+  { num: "Reddit Trap 8", tone: "good", title: "Abrupt Early Ending or Murky Updates ≠ Failure", body: "High scorers on r/Step3 frequently report cases ending abruptly without a cheerful 'patient cured' note. Stabilizing ABCs, avoiding harmful traps, placing definitive therapy + location, and adding 2-min preventive care earns top marks — and banks Break Time!", cases: ["ST-elevation myocardial infarction"] },
+  { num: "Primum Trap 9", tone: "bad", title: "Blood Cultures & Antibiotics in the Exact Same Timestamp", body: "Submitting blood cultures and IV antibiotics in the exact same minute can be penalized as giving antibiotics before cultures! Place cultures first, advance the clock 1–5 minutes, THEN start empiric IV antibiotics (space 3 sets apart for endocarditis).", cases: ["Sepsis from pneumonia", "Infective endocarditis"] },
+  { num: "Primum Trap 10", tone: "warn", title: "Driving Restrictions & Public Safety Counseling", body: "Discharging a patient after a new seizure, syncope, symptomatic arrhythmia, untreated OSA with daytime sleepiness, or acute intoxication without explicit 'No driving / Driving restriction' counseling is a classic missed safety point.", cases: ["Status epilepticus"] },
+  { num: "Primum Trap 11", tone: "", title: "The 'Case That Won't End' & Boilerplate Inpatient Gaps", body: "Some cases run the full 10–20 minutes even when managed perfectly — don't panic-order invasive tests (follow the diagnostic ladder!). Instead check inpatient boilerplate: DVT prophylaxis, Activity, lifting NPO to Diet once stable, and home med reconciliation.", cases: ["Acute pancreatitis", "Upper gastrointestinal bleed"] },
+  { num: "Reddit Trap 12", tone: "purple", title: "Masqueraders & Occult Triggers (PNA Abdomen, DKA, Teens)", body: "Watch for RLL pneumonia masquerading as acute abdominal pain (always get a CXR!), DKA failing to close because an occult infection trigger (UTI/pneumonia) went untreated, and adolescent STI/behavioral cases needing confidentiality/counseling + Social Work rather than extra labs.", cases: ["Sepsis from pneumonia", "Diabetic ketoacidosis", "Pelvic inflammatory disease"] }
 ];
+
+let excCat = "All", excQuery = "", excStudyMode = false;
+const EXC_CATS = ["All", "Pregnancy & Peds", "Renal & Meds", "Cardiopulm & Heme", "Vaccines & Safety"];
+function renderExcCats() {
+  $("exc-cats").innerHTML = EXC_CATS.map(c => {
+    const n = c === "All" ? EXCEPTIONS.length : EXCEPTIONS.filter(e => e[1] === c).length;
+    return '<button type="button" data-ec="' + esc(c) + '" aria-pressed="' + (excCat === c) + '">' + esc(c) + ' (' + n + ')</button>';
+  }).join("");
+}
+function renderExceptions() {
+  const q = excQuery.trim().toLowerCase();
+  const rows = EXCEPTIONS.filter(r => {
+    if (excCat !== "All" && r[1] !== excCat) return false;
+    if (!q) return true;
+    return r.slice(1, 5).some(cell => cell.toLowerCase().includes(q));
+  });
+  $("exc-card").classList.toggle("study-on", excStudyMode);
+  $("exc-body").innerHTML = rows.map(r =>
+    '<tr>' +
+    '<td><span class="badge warn" style="margin-bottom:.25rem;display:inline-block">' + esc(r[1]) + '</span><br><b>' + esc(r[2]) + '</b></td>' +
+    '<td class="trap-txt">' + esc(r[3]) + '</td>' +
+    '<td><div class="maskable" title="Click to reveal"><span class="seq-arrow">Safe &rarr;</span> ' + esc(r[4]) + '</div></td>' +
+    '<td>' + (casePillHtml(r[5], true) || '<span class="hint">—</span>') + '</td>' +
+    '</tr>'
+  ).join("") || '<tr><td colspan="4" class="hint">No matching exception condition.</td></tr>';
+}
+$("exc-cats").onclick = e => {
+  const b = e.target.closest("button[data-ec]");
+  if (!b) return;
+  excCat = b.dataset.ec;
+  renderExcCats(); renderExceptions();
+};
+$("exc-search").oninput = e => { excQuery = e.target.value; renderExceptions(); };
+$("exc-study-btn").onclick = () => {
+  excStudyMode = !excStudyMode;
+  $("exc-study-btn").setAttribute("aria-pressed", String(excStudyMode));
+  $("exc-study-btn").textContent = excStudyMode ? "Study Mode: ON (Click cell to peek)" : "Study Mode: Hide Exceptions";
+  renderExceptions();
+};
+$("exc-body").onclick = e => {
+  const m = e.target.closest(".maskable");
+  if (m && excStudyMode) m.classList.toggle("revealed");
+};
+$("exc-to-cards").onclick = () => { openTab("drills"); setDrillMode("cards"); };
 
 let activeTier = "all", tfUnpracticedOnly = false;
 function isTestedPracticed(item) {
@@ -2459,6 +2563,8 @@ renderAliasDrill();
 renderFlashcard();
 renderTierFilter();
 renderTestedCases();
+renderExcCats();
+renderExceptions();
 renderCurveballs();
 renderBundles();
 renderAbbrCats();
@@ -2476,6 +2582,7 @@ Promise.all([
     renderSequences();
     renderMindmap();
     renderTestedCases();
+    renderExceptions();
     renderCurveballs();
     updateReadiness();
   }
