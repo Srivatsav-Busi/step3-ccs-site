@@ -203,6 +203,15 @@ td.mono { font-family: var(--mono); font-size: .81rem; font-weight: 600; color: 
 .bp-box h4 { font-family: var(--mono); font-size: .84rem; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
 .bp-box ul { margin: 0; padding-left: 1.1rem; font-size: .86rem; display: flex; flex-direction: column; gap: .22rem; }
 
+/* All 140 Prep Notes cards */
+.note-card { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 10px; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.note-card.urgent { border-top-color: var(--bad); }
+.note-card.office { border-top-color: var(--good); }
+.note-card.ward { border-top-color: var(--purple); }
+.vitals-strip { font-family: var(--mono); font-size: .78rem; background: var(--bg); border: 1px dashed var(--line); border-radius: 6px; padding: .35rem .58rem; color: var(--ink); }
+.k-pills { display: flex; flex-wrap: wrap; gap: .3rem; }
+.k-pill { font-size: .76rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .14rem .46rem; }
+
 .toast { position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: .82rem; padding: .55rem .9rem; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.22); z-index: 50; opacity: 0; transform: translateY(8px); transition: all .2s ease; pointer-events: none; }
 .toast.show { opacity: 1; transform: translateY(0); }
 
@@ -229,13 +238,13 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
       </div>
     </div>
     <h1>Step 3 CCS Preparation Hub</h1>
-    <p class="lede">Follow the 6-step path below: learn the Primum rules, visualize clinical patterns on 7 interactive mindmaps, lock them in with active-recall drills, and practice directly in the 140-case Simulator.</p>
+    <p class="lede">Follow the 7-step path below: master the Primum rules, visualize clinical patterns on 7 interactive mindmaps, lock them in with active-recall drills, review rapid prep notes for all 140 cases, and launch directly into the Simulator.</p>
 
     <!-- Live Readiness Dashboard synced with Simulator & Prep drills -->
     <div class="readiness no-print" id="readiness-bar">
       <div class="stat-cell">
-        <span class="stat-label">High-Yield Cases (Simulator)</span>
-        <span class="stat-val"><span id="st-hy">0/24</span> <small id="st-hy-sub">practiced</small></span>
+        <span class="stat-label">High-Yield Topics (Simulator)</span>
+        <span class="stat-val"><span id="st-hy">0/27</span> <small id="st-hy-sub">practiced</small></span>
         <div class="mini-bar good"><i id="bar-hy" style="width:0%"></i></div>
       </div>
       <div class="stat-cell">
@@ -262,6 +271,7 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
     <button type="button" role="tab" data-tab="tested" aria-selected="false"><span class="step-dot">4</span>High-Yield &amp; Traps</button>
     <button type="button" role="tab" data-tab="shortcuts" aria-selected="false"><span class="step-dot">5</span>Bundles &amp; Shortcuts</button>
     <button type="button" role="tab" data-tab="blueprint" aria-selected="false"><span class="step-dot">6</span>6-Min Scratch Sheet</button>
+    <button type="button" role="tab" data-tab="all140" aria-selected="false"><span class="step-dot">7</span>All 140 Prep Notes</button>
   </nav>
 
   <!-- =====================================================================
@@ -529,8 +539,8 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
   <section id="panel-tested" hidden>
     <div class="card-top">
       <div>
-        <h2>24 Most Frequently Tested Step 3 CCS Presentations</h2>
-        <p class="hint">Synthesized from Reddit <code>r/Step3</code> test-day write-ups and USMLE Step 3 prep guides. Every card links straight into matching Simulator cases with your live completion scores.</p>
+        <h2>27 Most Frequently Tested Step 3 CCS Presentations</h2>
+        <p class="hint">Synthesized from Reddit <code>r/Step3</code> test-day write-ups and USMLE Step 3 prep guides. Every card links straight into matching Simulator cases with your live completion scores (see Tab 7 for all 140 rapid prep notes).</p>
       </div>
       <div class="row">
         <button type="button" class="act sm" id="tf-unpracticed" aria-pressed="false">Unpracticed Only</button>
@@ -707,6 +717,33 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
     </div>
   </section>
 
+  <!-- =====================================================================
+       TAB 7: ALL 140 CASES · COMPLETE RAPID PREP NOTES
+       ===================================================================== -->
+  <section id="panel-all140" hidden>
+    <div class="card" id="all140-shell">
+      <div class="card-top">
+        <div>
+          <h2>All 140 Cases · Complete Rapid Prep Notes</h2>
+          <p class="hint">Every single case in the Simulator distilled into <b>Cue &amp; Vitals &rarr; 1st Priority Move &rarr; Must-Order Checklist &rarr; Fatal Traps &rarr; Disposition</b>. Turn on <b>Study Mode</b> to hide answers and rapid-drill all 140 topics.</p>
+        </div>
+        <div class="row">
+          <span class="badge" id="a140-count">Loading 140 cases...</span>
+          <button type="button" class="act sm" id="a140-study-btn" aria-pressed="false">Study Mode: Hide Answers</button>
+        </div>
+      </div>
+      <div class="search-row">
+        <input type="search" id="a140-search" placeholder="Search all 140 cases by diagnosis, cue, order, or trap (e.g. Bell palsy, VTach, pyelo, gout, rhabdo, migraine)..." aria-label="Search all 140 case prep notes">
+      </div>
+      <div class="chips" id="a140-modes" role="group" aria-label="Filter by mode or setting"></div>
+      <div class="chips" id="a140-specs" role="group" aria-label="Filter by specialty"></div>
+      <div class="grid-2" id="a140-grid"></div>
+      <div class="row" id="a140-more-row" hidden>
+        <button type="button" class="act main" id="a140-more-btn">Show All Matching Notes</button>
+      </div>
+    </div>
+  </section>
+
   <footer>Step 3 CCS Preparation Hub · Syncs theme, progress, and Scratchpad directly with the <a href="index.html">Simulator</a> and <a href="casebook.html">Casebook</a>.</footer>
 </div>
 
@@ -781,6 +818,7 @@ loadPrep();
 
 // Live loaded JSON data
 let ALL_ORDERS = [];
+let ALL_CASES = [];
 let CASE_INDEX_MAP = new Map();
 let CASE_OBJ_MAP = new Map();
 
@@ -821,8 +859,8 @@ function matchSimOrder(q) {
   return scored.length ? scored[0].o : null;
 }
 
-// Sub-tab switching (backward compatible with all old hashes + #drills)
-const TABS = ["logics", "mindmaps", "drills", "tested", "shortcuts", "blueprint"];
+// Sub-tab switching (backward compatible with all old hashes + #drills + #all140)
+const TABS = ["logics", "mindmaps", "drills", "tested", "shortcuts", "blueprint", "all140"];
 function openTab(t) {
   if (!TABS.includes(t)) t = "logics";
   TABS.forEach(k => {
@@ -1157,6 +1195,18 @@ const MINDMAPS = [
             trap: "NEVER give aspirin, heparin, or tPA — anticoagulating a dissection is fatal!",
             orders: "esmolol, cta chest, t&c, ct surgery, icu",
             cases: ["Ascending aortic dissection", "Ruptured abdominal aortic aneurysm"]
+          },
+          {
+            id: "cp-arr", title: "Arrhythmias & HTN", sub: "VTach · SVT · CHB · HTN",
+            clue: "Unstable VTach (pulseless/hypotensive), narrow regular SVT (HR >150), bradycardia w/ AV dissociation (CHB), BP >180/120 + organ injury.",
+            moves: [
+              "Unstable VTach -> Synchronized cardioversion (or Defibrillation if pulseless) IMMEDIATELY.",
+              "Stable SVT -> Vagal maneuvers -> IV Adenosine. Symptomatic Complete Heart Block -> Atropine + Transcutaneous pacing -> Cardiology.",
+              "Hypertensive Emergency -> IV Nicardipine/Labetalol (lower MAP by 20–25% max in 1st hour — don't crash BP!)."
+            ],
+            trap: "Giving AV blockers in WPW + AFib, or dropping BP >25% in the first hour of hypertensive emergency (watershed stroke!).",
+            orders: "ekg, monitor, adenosine, nicardipine, cardiology consult",
+            cases: ["Unstable ventricular tachycardia", "Supraventricular tachycardia", "Complete heart block", "Hypertensive emergency"]
           }
         ]
       },
@@ -1270,9 +1320,9 @@ const MINDMAPS = [
           "Ischemic stroke <4.5h (no bleed, BP <185/110) -> IV Alteplase + CTA head/neck + Neurology/ICU.",
           "SAH -> CT head (LP if CT neg) + Nimodipine + Neurosurgery consult + ICU."
         ],
-        trap: "Lowering BP aggressively in acute ischemic stroke (permissive HTN up to 220/120 if no tPA) or giving aspirin before CT.",
+        trap: "Lowering BP aggressively in acute ischemic stroke (permissive HTN up to 220/120 if no tPA) or giving aspirin before CT. In Bell palsy (forehead involved!), give PO Prednisone + eye lubrication — don't waste time on MRI unless atypical.",
         orders: "fsbg, ct head, alteplase, cta head, neuro",
-        cases: ["Acute ischemic stroke", "Subarachnoid hemorrhage", "Subdural hematoma", "Epidural hematoma"],
+        cases: ["Acute ischemic stroke", "Transient ischemic attack", "Subarachnoid hemorrhage", "Subdural hematoma", "Epidural hematoma", "Bell palsy"],
         children: [
           {
             id: "ns-seiz", title: "Status Epilepticus", sub: "Seizing > 5 min",
@@ -1361,11 +1411,11 @@ const MINDMAPS = [
             moves: [
               "Adrenal Crisis: Draw cortisol/ACTH + IMMEDIATE IV Hydrocortisone + Normal Saline (don't wait for stim test!).",
               "Thyroid Storm: PTU/Methimazole FIRST -> Potassium Iodide 1h AFTER -> Propranolol + Hydrocortisone.",
-              "Pheochromocytoma: Alpha-blocker (phenoxybenzamine) ALWAYS BEFORE Beta-blocker."
+              "Pheochromocytoma: Alpha-blocker (phenoxybenzamine) ALWAYS BEFORE Beta-blocker. Cushing/Hyperaldo: confirm biochemically BEFORE MRI/CT!"
             ],
-            trap: "Giving iodine BEFORE PTU in thyroid storm, or beta-blocker BEFORE alpha-blocker in pheo!",
+            trap: "Giving iodine BEFORE PTU in thyroid storm, beta-blocker BEFORE alpha-blocker in pheo, or pituitary MRI before biochemical confirmation in Cushing!",
             orders: "hydrocortisone, ivf, ptu, propranolol",
-            cases: ["Adrenal crisis", "Thyroid storm", "Pheochromocytoma"]
+            cases: ["Adrenal crisis", "Thyroid storm", "Pheochromocytoma", "Cushing syndrome", "Primary hyperaldosteronism"]
           }
         ]
       }
@@ -1440,6 +1490,18 @@ const MINDMAPS = [
             trap: "Delaying surgical detorsion for a scrotal Doppler ultrasound when testicular torsion is clinically clear (>6h = necrosis).",
             orders: "npo, urology, tvus, gyn",
             cases: ["Testicular torsion", "Ovarian torsion"]
+          },
+          {
+            id: "ab-ren", title: "Pyelo / Rhabdo / Stone", sub: "Flank Pain · High CK · Tight Limb",
+            clue: "Pyelo: fever + CVA tenderness. Stone: colicky flank pain + hematuria. Rhabdo/Compartment: dark urine + high CK + pain with passive stretch.",
+            moves: [
+              "Pyelonephritis: UA + Urine/Blood cultures -> IV Ceftriaxone + Fluids (admit if pregnant/vomiting/septic).",
+              "Rhabdomyolysis: Aggressive IV Normal Saline (UOP >200 mL/h) + BMP (watch K+!) + ECG + CK.",
+              "Compartment Syndrome (pain out of proportion/passive stretch): STAT Orthopedic Surgery consult for emergent fasciotomy!"
+            ],
+            trap: "Missing compartment syndrome (never wait for pulselessness — that's too late!) or delaying antibiotics in obstructing infected stone.",
+            orders: "ivf, ua, bcx, ceftriaxone, bmp, ck, ortho",
+            cases: ["Acute pyelonephritis", "Kidney stone", "Rhabdomyolysis and compartment syndrome"]
           }
         ]
       },
@@ -2177,6 +2239,7 @@ const TESTED_CASES = [
   { tier: "Tier 1 · Acute 20m", key: "t1", dur: "20 min", title: "Upper / Lower GI Bleed", cases: ["Upper gastrointestinal bleed", "Lower gastrointestinal bleed"], must: "2 large-bore IVs, NS/LR, Type & Cross, PRBCs if Hgb <7/unstable, NPO, IV PPI (+ octreotide/ceftriaxone if variceal) -> EGD.", trap: "Sending an unresuscitated hypotensive bleeder to endoscopy before IV fluids/blood." },
   { tier: "Tier 1 · Acute 20m", key: "t1", dur: "10 min", title: "Anaphylaxis & Tension Pneumothorax", cases: ["Anaphylaxis", "Tension pneumothorax"], must: "IM Epinephrine STAT (anaphylaxis) or Needle Thoracostomy BEFORE CXR (tension PTX).", trap: "Ordering antihistamines before IM epi or CXR before needle decompression!" },
   { tier: "Tier 1 · Acute 20m", key: "t1", dur: "20 min", title: "Bacterial Meningitis & HSV Encephalitis", cases: ["Bacterial meningitis", "Herpes simplex encephalitis"], must: "Droplet iso + 2x blood cultures -> Dexamethasone + Ceftriaxone + Vancomycin (+ Acyclovir if encephalitis) -> LP.", trap: "Delaying empiric antibiotics for CT head or Lumbar Puncture." },
+  { tier: "Tier 1 · Acute 20m", key: "t1", dur: "10–20 min", title: "Arrhythmias & Hypertensive Emergency (VTach, SVT, CHB)", cases: ["Unstable ventricular tachycardia", "Supraventricular tachycardia", "Complete heart block", "Hypertensive emergency"], must: "Unstable VTach -> Cardioversion/Defib STAT. SVT -> Vagal/Adenosine. CHB -> Atropine + Pacing. HTN Emerg -> IV Nicardipine/Labetalol (max 20–25% MAP drop 1st hr).", trap: "Giving AV blockers in WPW + AFib, or dropping BP >25% in hour 1 of hypertensive emergency." },
 
   // Tier 2: Peds & OB/GYN
   { tier: "Tier 2 · Peds & OB", key: "t2", dur: "20 min", title: "Ectopic Pregnancy", cases: ["Ectopic pregnancy", "Incomplete miscarriage"], must: "Beta-hCG + Rh/T&C + TVUS + Gyn consult. Ruptured -> 2 large-bore IVs, PRBCs, laparoscopy. Stable -> IM MTX + RhoGAM.", trap: "Forgetting RhoGAM in Rh-negative women or giving MTX to unstable patients." },
@@ -2192,11 +2255,13 @@ const TESTED_CASES = [
   { tier: "Tier 3 · Ward/Tox/Surg", key: "t3", dur: "10–20 min", title: "Surgical Abdomen: Appendicitis, Perforation, Torsion", cases: ["Acute appendicitis", "Perforated peptic ulcer", "Testicular torsion"], must: "NPO, IV fluids, broad-spectrum IV abx, TPN A CSF pre-op, STAT Surgery / Urology consult.", trap: "Delaying testicular torsion surgery for ultrasound or skipping Beta-hCG in females." },
   { tier: "Tier 3 · Ward/Tox/Surg", key: "t3", dur: "20 min", title: "Endocrine Emergencies: Thyroid Storm & Adrenal Crisis", cases: ["Thyroid storm", "Adrenal crisis", "Pheochromocytoma"], must: "Adrenal: IV Hydrocortisone + NS immediately. Storm: PTU -> Iodine (1h later) + Propranolol + Hydrocortisone.", trap: "Giving iodine BEFORE PTU or beta-blocker BEFORE alpha-blocker in pheo." },
   { tier: "Tier 3 · Ward/Tox/Surg", key: "t3", dur: "20 min", title: "Heme/Onc Crises: Neutropenic Fever, TTP, Cord", cases: ["Neutropenic fever", "Thrombotic thrombocytopenic purpura (TTP)", "Malignant spinal cord compression"], must: "NF: Blood cx -> Cefepime <1h. TTP: Smear + Plasma exchange. Cord: IV Dexamethasone BEFORE MRI.", trap: "Platelet transfusion in TTP or rectal exam in neutropenic fever." },
+  { tier: "Tier 3 · Ward/Tox/Surg", key: "t3", dur: "10–20 min", title: "Renal & Ortho Emergencies (Pyelo, Rhabdo / Compartment)", cases: ["Acute pyelonephritis", "Rhabdomyolysis and compartment syndrome", "Kidney stone"], must: "Pyelo: UA/cultures + IV Ceftriaxone. Rhabdo: Aggressive NS (high UOP) + watch K+/ECG + STAT Ortho fasciotomy if compartment syndrome.", trap: "Waiting for pulselessness in compartment syndrome or missing obstructing infected stone." },
 
   // Tier 4: Office 10-20m
   { tier: "Tier 4 · Office 10–20m", key: "t4", dur: "10–20 min", title: "Chronic Care (RA, T2DM, Hypothyroid, GCA)", cases: ["Rheumatoid arthritis", "New type 2 diabetes", "Hypothyroidism", "Giant cell arteritis"], must: "Complete PE, targeted labs, first-line oral therapy, advance 1–4 weeks to monitor response + preventive care.", trap: "Starting MTX without hCG/LFT/TB screen or delaying steroids for temporal biopsy in GCA." },
   { tier: "Tier 4 · Office 10–20m", key: "t4", dur: "10–20 min", title: "Depression & Suicidal Ideation Triage", cases: ["Major depression", "First episode of psychosis"], must: "Assess SI plan/intent/means! Active plan -> Inpatient Psych + 1:1 sitter. Low-risk MDD -> Outpatient SSRI + CBT + 2w f/u.", trap: "Admitting a stable low-risk depressed patient OR discharging active SI." },
-  { tier: "Tier 4 · Office 10–20m", key: "t4", dur: "10–20 min", title: "Adult Preventive & Prenatal Health Maintenance", cases: ["Health check at 50", "First prenatal visit"], must: "Complete PE, USPSTF screenings (mammo, Pap, colon, DEXA, lipids, A1c, HIV), P-MIST vaccines, SASS counseling.", trap: "Ordering live vaccines in pregnancy or forgetting age-specific screenings." }
+  { tier: "Tier 4 · Office 10–20m", key: "t4", dur: "10–20 min", title: "Adult Preventive & Prenatal Health Maintenance", cases: ["Health check at 50", "First prenatal visit"], must: "Complete PE, USPSTF screenings (mammo, Pap, colon, DEXA, lipids, A1c, HIV), P-MIST vaccines, SASS counseling.", trap: "Ordering live vaccines in pregnancy or forgetting age-specific screenings." },
+  { tier: "Tier 4 · Office 10–20m", key: "t4", dur: "10–20 min", title: "Neuro & Endocrine Office (Bell Palsy, TIA, Cushing)", cases: ["Bell palsy", "Transient ischemic attack", "Cushing syndrome", "Primary hyperaldosteronism"], must: "Bell palsy: PO Prednisone + eye drops (forehead involved!). TIA: CT head + Carotid US + Echo + Aspirin/Statin. Cushing/Hyperaldo: biochemical test FIRST before MRI/CT.", trap: "Ordering pituitary MRI or adrenal CT before confirming Cushing/Hyperaldosteronism biochemically." }
 ];
 
 // [id, category, trigger, autopilotTrap, exceptionSwap, simCase]
@@ -2531,6 +2596,124 @@ $("bp-sheet").onclick = e => {
 };
 
 // =========================================================================
+// 7. ALL 140 CASES · COMPLETE RAPID PREP NOTES (Powered live by cases.json)
+// =========================================================================
+const SPEC_LABELS = {
+  all: "All Specialties", heart: "Heart", lungs: "Lungs", abdomen: "Abdomen",
+  brain: "Brain / Neuro", hormones: "Endocrine", kidney: "Kidney / GU",
+  women: "OB / GYN", children: "Pediatrics", infection: "Infection",
+  blood: "Blood / MSK", tox: "Tox / Psych"
+};
+let a140Mode = "all", a140Spec = "all", a140Query = "", a140Study = false, a140ShowAll = false;
+
+function renderAll140Filters() {
+  const nHy = ALL_CASES.filter(c => c.hy).length;
+  const nUrg = ALL_CASES.filter(c => c.urgent).length;
+  const nEd = ALL_CASES.filter(c => c.s === "Emergency").length;
+  const nOff = ALL_CASES.filter(c => c.s === "Office").length;
+  const nWard = ALL_CASES.filter(c => c.s === "Inpatient ward").length;
+  const modes = [
+    ["all", "All (" + ALL_CASES.length + ")"],
+    ["hy", "High-Yield (" + nHy + ")"],
+    ["urgent", "Urgent (" + nUrg + ")"],
+    ["Emergency", "ED (" + nEd + ")"],
+    ["Office", "Office (" + nOff + ")"],
+    ["Inpatient ward", "Ward (" + nWard + ")"],
+    ["unpracticed", "Unpracticed Only"]
+  ];
+  $("a140-modes").innerHTML = modes.map(([k, l]) =>
+    '<button type="button" data-am="' + esc(k) + '" aria-pressed="' + (a140Mode === k) + '">' + esc(l) + '</button>'
+  ).join("");
+  $("a140-specs").innerHTML = Object.keys(SPEC_LABELS).map(k => {
+    const cnt = k === "all" ? ALL_CASES.length : ALL_CASES.filter(c => c.c === k).length;
+    return '<button type="button" data-as="' + esc(k) + '" aria-pressed="' + (a140Spec === k) + '">' + esc(SPEC_LABELS[k]) + (k === "all" ? "" : " (" + cnt + ")") + '</button>';
+  }).join("");
+}
+
+function renderAll140() {
+  if (!ALL_CASES.length) {
+    $("a140-count").textContent = "Offline";
+    $("a140-grid").innerHTML = '<p class="hint">Open via a local server (<code>python3 -m http.server 8000</code>) or GitHub Pages to load all 140 case prep notes.</p>';
+    return;
+  }
+  const q = a140Query.trim().toLowerCase();
+  const list = ALL_CASES.filter(c => {
+    if (a140Mode === "hy" && !c.hy) return false;
+    if (a140Mode === "urgent" && !c.urgent) return false;
+    if ((a140Mode === "Emergency" || a140Mode === "Office" || a140Mode === "Inpatient ward") && c.s !== a140Mode) return false;
+    if (a140Mode === "unpracticed" && SIM_PROG[c.t] && (SIM_PROG[c.t].attempts > 0 || SIM_PROG[c.t].st)) return false;
+    if (a140Spec !== "all" && c.c !== a140Spec) return false;
+    if (!q) return true;
+    const hay = [c.t, c.c, c.s, c.cue, c.f, c.y, (c.k || []).join(" "), (c.x || []).map(p => p.join(" ")).join(" "), (c.prev || []).join(" ")].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+  const pracN = ALL_CASES.filter(c => SIM_PROG[c.t] && (SIM_PROG[c.t].attempts > 0 || SIM_PROG[c.t].st)).length;
+  $("a140-count").textContent = list.length + " of " + ALL_CASES.length + " · Practiced " + pracN + "/" + ALL_CASES.length;
+  $("all140-shell").classList.toggle("study-on", a140Study);
+
+  const limit = a140ShowAll ? list.length : 30;
+  $("a140-grid").innerHTML = list.slice(0, limit).map(c => {
+    const toneCls = c.s === "Inpatient ward" ? "ward" : c.s === "Office" ? "office" : c.urgent ? "urgent" : "";
+    const trapsHtml = (c.x || []).map(p => '<li><b>' + esc(p[0]) + ':</b> ' + esc(p[1]) + '</li>').join("");
+    const seqHtml = (c.seq || []).map(s => '<li><b>Sequence:</b> ' + esc(s[2]) + '</li>').join("");
+    const dispTxt = (c.disp || []).join(" / ");
+    const prevTxt = (c.prev || []).join(", ");
+    return '<div class="note-card ' + toneCls + '">' +
+      '<div class="card-top">' +
+        '<div class="row">' +
+          '<span class="badge">' + esc(SPEC_LABELS[c.c] || c.c) + '</span>' +
+          '<span class="badge ' + (c.s === "Office" ? "good" : c.s === "Inpatient ward" ? "purple" : "blue") + '">' + esc(c.s) + ' · ' + c.min + 'm</span>' +
+          (c.hy ? '<span class="badge warn">HY</span>' : '') +
+        '</div>' +
+        casePillHtml(c.t, true) +
+      '</div>' +
+      '<h3>' + esc(c.t) + '</h3>' +
+      '<p class="hint" style="color:var(--ink)">' + esc(c.cue) + '</p>' +
+      '<div class="vitals-strip">' + esc(c.v) + '</div>' +
+      '<div class="maskable" title="Click to reveal">' +
+        '<div class="callout good"><b>1st Move: ' + esc(c.f) + '</b> — ' + esc(c.y) + '</div>' +
+        '<div style="margin-top:.45rem"><span class="eyebrow">Must-Order Checklist</span>' +
+        '<div class="k-pills" style="margin-top:.25rem">' + (c.k || []).map(k => '<span class="k-pill">' + esc(k) + '</span>').join("") + '</div></div>' +
+        ((trapsHtml || seqHtml) ? '<div class="callout bad" style="margin-top:.45rem"><b>Traps &amp; Sequences:</b><ul style="margin:.2rem 0 0;padding-left:1.1rem">' + trapsHtml + seqHtml + '</ul></div>' : '') +
+        '<p class="hint" style="margin-top:.4rem"><b>Disposition:</b> ' + esc(dispTxt || "Per acuity") + (prevTxt ? ' · <b>2-Min Wrap-Up:</b> ' + esc(prevTxt) : '') + '</p>' +
+      '</div>' +
+    '</div>';
+  }).join("") || '<p class="hint">No cases match that search or filter.</p>';
+
+  const moreRow = $("a140-more-row");
+  if (!a140ShowAll && list.length > 30) {
+    moreRow.hidden = false;
+    $("a140-more-btn").textContent = "Show all " + list.length + " matching prep notes";
+  } else {
+    moreRow.hidden = true;
+  }
+}
+$("a140-modes").onclick = e => {
+  const b = e.target.closest("button[data-am]");
+  if (!b) return;
+  a140Mode = b.dataset.am; a140ShowAll = false;
+  renderAll140Filters(); renderAll140();
+};
+$("a140-specs").onclick = e => {
+  const b = e.target.closest("button[data-as]");
+  if (!b) return;
+  a140Spec = b.dataset.as; a140ShowAll = false;
+  renderAll140Filters(); renderAll140();
+};
+$("a140-search").oninput = e => { a140Query = e.target.value; a140ShowAll = false; renderAll140(); };
+$("a140-more-btn").onclick = () => { a140ShowAll = true; renderAll140(); };
+$("a140-study-btn").onclick = () => {
+  a140Study = !a140Study;
+  $("a140-study-btn").setAttribute("aria-pressed", String(a140Study));
+  $("a140-study-btn").textContent = a140Study ? "Study Mode: ON (Click card to peek)" : "Study Mode: Hide Answers";
+  renderAll140();
+};
+$("a140-grid").onclick = e => {
+  const m = e.target.closest(".maskable");
+  if (m && a140Study) m.classList.toggle("revealed");
+};
+
+// =========================================================================
 // READINESS DASHBOARD UPDATE
 // =========================================================================
 function updateReadiness() {
@@ -2575,6 +2758,7 @@ Promise.all([
   fetch("cases.json").then(r => r.json()).catch(() => [])
 ]).then(([ords, cases]) => {
   if (cases.length) {
+    ALL_CASES = cases;
     cases.forEach((c, i) => {
       CASE_INDEX_MAP.set(c.t.toLowerCase(), i);
       CASE_OBJ_MAP.set(c.t.toLowerCase(), c);
@@ -2584,6 +2768,8 @@ Promise.all([
     renderTestedCases();
     renderExceptions();
     renderCurveballs();
+    renderAll140Filters();
+    renderAll140();
     updateReadiness();
   }
   if (ords.length) {
