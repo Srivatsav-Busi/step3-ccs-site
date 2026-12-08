@@ -95,8 +95,27 @@ ul, ol { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column
 
 .pane { background: var(--bg); }
 .pane-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
-.pane input[type="text"], .pane textarea { background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: .52rem .75rem; width: 100%; }
+.pane input[type="text"], .pane input[type="number"], .pane input[type="time"], .pane select, .pane textarea { background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: .48rem .7rem; }
+.pane input[type="text"], .pane textarea { width: 100%; }
 .pane textarea { min-height: 5.5rem; font-family: var(--mono); font-size: .86rem; resize: vertical; }
+.confirm-card { background: var(--surface); border: 1.5px solid var(--c); border-radius: 9px; padding: .85rem .95rem; display: flex; flex-direction: column; gap: .65rem; }
+.confirm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .55rem; }
+.confirm-field { display: flex; flex-direction: column; gap: .22rem; font-size: .82rem; }
+.confirm-field label { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.confirm-field select, .confirm-field input { width: 100%; }
+.clock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .6rem; }
+.clock-box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .65rem .75rem; display: flex; flex-direction: column; gap: .45rem; }
+.clock-box b { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--c); }
+.clock-inline { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.clock-inline input[type="number"] { width: 4.5rem; }
+.lab-ref-wrap { max-height: 22rem; overflow-y: auto; display: flex; flex-direction: column; gap: .8rem; }
+.lab-ref-grp h5 { font-family: var(--mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--c); margin: 0 0 .3rem; }
+.st-pill { display: inline-block; font-family: var(--mono); font-size: .7rem; font-weight: 600; text-transform: uppercase; padding: .1rem .4rem; border-radius: 999px; border: 1px solid var(--line); }
+.st-pill.act { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.st-pill.pend { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.st-pill.dc { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.st-pill.rep { background: var(--cs); border-color: var(--cm); color: var(--c); }
+.spo2-muted { font-style: italic; color: var(--muted); font-size: .82rem; }
 .cat-bar { display: flex; flex-wrap: wrap; gap: .32rem; }
 .cat-bar button { font-size: .75rem; font-family: var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .58rem; color: var(--muted); }
 .cat-bar button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--bg); }
@@ -196,7 +215,7 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
       </div>
     </div>
     <h1>Step 3 CCS Simulator</h1>
-    <p class="lede">Practice <span id="n-cases">140</span> clinical cases with atomic US orders, abbreviation shortcuts, focused organ-system exams, granular clock control, live vitals trends, early case stabilization, and 6-domain Step 3 scoring.</p>
+    <p class="lede">Practice <span id="n-cases">140</span> clinical cases with Primum-style order confirmation (route, frequency, start time, consult reason), active order discontinuation, SpO2 pulse-ox gating, 7 EHR chart tabs, Lab Values reference, custom clock controls, and a 13-case Exam Mode with 6-minute tutorial and break-time rollover.</p>
     <div class="progress">
       <span id="prog-text">Loading cases...</span>
       <div class="bar" aria-hidden="true"><i class="d" id="bar-d"></i><i class="r" id="bar-r"></i></div>
@@ -232,10 +251,10 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
   <section>
     <h2>How this simulator matches Step 3 Primum CCS</h2>
     <ul>
-      <li><b>Atomic US order catalog &amp; shortcuts:</b> Type standard abbreviations (<code>cxr</code>, <code>ekg</code>, <code>o2</code>, <code>ivf</code>, <code>npo</code>, <code>cbc</code>, <code>bmp</code>, <code>cmp</code>, <code>ua</code>, <code>abg</code>, <code>ctpa</code>, <code>lp</code>, <code>hcg</code>) or paste multi-line batch orders. Trap orders are never spoiled in autocomplete.</li>
-      <li><b>Realistic turnaround &amp; granular clock:</b> Bedside interventions return in 2–5 minutes, labs in 15–45 minutes, imaging in 25–60 minutes, and cultures in 24 hours. Advance to the next result or by exact time increments (15m to 4w).</li>
-      <li><b>Focused physical exams &amp; live vitals:</b> Select specific organ systems (2 simulated min each). Vitals update dynamically in the banner and Vitals Trend tab as the patient responds to treatment.</li>
-      <li><b>Automatic early case completion:</b> Just like real Primum, once the patient stabilizes after completing key workup and definitive management, advancing the clock triggers the 2-minute wrap-up screen early.</li>
+      <li><b>Primum order entry &amp; confirmation:</b> Type abbreviations (<code>cxr</code>, <code>ekg</code>, <code>o2</code>, <code>ivf</code>, <code>npo</code>, <code>cbc</code>, <code>bmp</code>, <code>cmp</code>, <code>ua</code>, <code>abg</code>, <code>ctpa</code>, <code>lp</code>, <code>hcg</code>) or paste multi-line batch orders. Confirm route, frequency, start time, and Reason for Consultation—and discontinue active continuous or pre-existing inpatient orders at any time.</li>
+      <li><b>Realistic initial vitals &amp; 7 EHR tabs:</b> Just like real Primum, initial vitals omit SpO<sub>2</sub> until you order <code>Pulse oximetry</code>. Review results across <b>Treatment / Orders</b>, <b>Lab Reports</b>, <b>Imaging</b>, <b>Other Tests</b>, <b>Progress Notes</b>, <b>Vital Signs</b>, and <b>History &amp; PE</b>, plus a zero-cost <b>Lab Values</b> reference table.</li>
+      <li><b>Full Primum PE &amp; 4-mode clock dialog:</b> Order Interval History or any of 11 physical exam systems (including Breast, Rectal, and Genitalia/Pelvic) with variable simulated time costs. Advance simulated time via <i>With next available result</i>, <i>Call/See me as needed</i>, <i>In X min/hr/day/wk</i>, or <i>On Day X at HH:MM</i>.</li>
+      <li><b>Transfer timing, early endings &amp; Exam break bank:</b> Care-setting transfers cost simulated time; discharging Home prompts for follow-up scheduling. Stabilized cases trigger the 2-minute wrap-up early, and unused Exam Mode time rolls into your Day 2 Break Time bank.</li>
       <li><b>6-domain practice score:</b> Evaluates key orders, focused exam, location/disposition, timing &amp; sequencing, 2-minute preventive/follow-up care, and harmful/contraindicated orders.</li>
     </ul>
     <div class="note"><b>Study tool, not official USMLE keys.</b> Cases, lab values, and model sheets are study notes for exam preparation, not official NBME/USMLE answer keys or medical advice. Practice the official software and 6 sample cases on <a href="https://www.usmle.org/step-3-sample-test-questions">usmle.org</a>.</div>
@@ -253,18 +272,101 @@ const CATS = {
   tox: ["Psych & Tox", 180], blood: ["Heme & MSK", 230]
 };
 const LOCS = ["Office", "Emergency department", "Inpatient ward", "Intensive care unit", "Home"];
-const PE = ["Interval history", "General appearance", "Skin", "HEENT/Neck", "Chest/Lung", "CV", "Abdomen", "Genitourinary", "Extremities/Spine", "Neuro/Psych"];
+const PE_ITEMS = [
+  { key: "interval", label: "Interval history", mins: 1, mapKey: null },
+  { key: "gen", label: "General appearance", mins: 1, mapKey: "General appearance" },
+  { key: "skin", label: "Skin", mins: 1, mapKey: "Skin" },
+  { key: "heent", label: "HEENT/Neck", mins: 2, mapKey: "HEENT/Neck" },
+  { key: "breast", label: "Breast", mins: 2, mapKey: "Breast" },
+  { key: "chest", label: "Chest/Lung", mins: 2, mapKey: "Chest/Lung" },
+  { key: "cv", label: "CV", mins: 2, mapKey: "CV" },
+  { key: "abd", label: "Abdomen", mins: 2, mapKey: "Abdomen" },
+  { key: "rectal", label: "Rectal", mins: 2, mapKey: "Rectal" },
+  { key: "gu", label: "Genitalia / Pelvic", mins: 3, mapKey: "Genitourinary" },
+  { key: "ext", label: "Extremities/Spine", mins: 2, mapKey: "Extremities/Spine" },
+  { key: "neuro", label: "Neuro/Psych", mins: 3, mapKey: "Neuro/Psych" }
+];
 const PE_NORM = {
   "General appearance": "Alert, oriented, in no acute distress.",
   "Skin": "Warm, dry, intact; no rash, jaundice, or petechiae.",
   "HEENT/Neck": "Normocephalic; pupils equal and reactive; pharynx clear; neck supple without JVD or lymphadenopathy.",
+  "Breast": "Symmetric without palpable masses, skin dimpling, nipple discharge, or axillary lymphadenopathy.",
   "Chest/Lung": "Clear to auscultation bilaterally; normal respiratory effort.",
   "CV": "Regular rate and rhythm; normal S1/S2; no murmurs, rubs, or gallops.",
   "Abdomen": "Soft, nontender, nondistended; normal bowel sounds; no rebound or guarding.",
-  "Genitourinary": "No costovertebral angle tenderness; external exam unremarkable.",
+  "Rectal": "Normal sphincter tone; no rectal masses or tenderness; stool guaiac negative.",
+  "Genitalia / Pelvic": "No costovertebral angle tenderness; external genitalia and pelvic exam unremarkable.",
   "Extremities/Spine": "No cyanosis, clubbing, or edema; full range of motion; pulses intact.",
   "Neuro/Psych": "Cranial nerves II-XII intact; 5/5 strength; normal reflexes, sensation, and orientation."
 };
+const PRE_EXISTING_ORDERS = {
+  "Hospital-acquired delirium": [
+    { n: "Diphenhydramine (standing ward PRN)", cat: "Medications", r: "PO", freq: "Every 6h PRN", stopAlias: "Stop serotonergic / offending medications" },
+    { n: "Vital signs, routine", cat: "Monitoring & Support", r: "Monitoring", freq: "Every 4h" }
+  ],
+  "Heparin-induced thrombocytopenia (HIT)": [
+    { n: "Unfractionated heparin (DVT prophylaxis)", cat: "Medications", r: "SubQ", freq: "Every 8h", stopAlias: "Stop heparin (all forms)" },
+    { n: "Vital signs, routine", cat: "Monitoring & Support", r: "Monitoring", freq: "Every 4h" }
+  ],
+  "Acute hemolytic transfusion reaction": [
+    { n: "Packed red blood cells (PRBC) transfusion", cat: "Procedures", r: "IV", freq: "Continuous", stopAlias: "Stop blood transfusion immediately" },
+    { n: "Vital signs, routine", cat: "Monitoring & Support", r: "Monitoring", freq: "Every 4h" }
+  ],
+  "Postoperative anastomotic leak": [
+    { n: "Clear liquid diet (post-op)", cat: "Diet & Precautions", r: "PO", freq: "Continuous" },
+    { n: "Vital signs, routine", cat: "Monitoring & Support", r: "Monitoring", freq: "Every 4h" }
+  ],
+  "Chorioamnionitis": [
+    { n: "Vital signs, routine", cat: "Monitoring & Support", r: "Monitoring", freq: "Every 4h" }
+  ],
+  "Severe hyperkalemia": [
+    { n: "Lisinopril (home medication)", cat: "Medications", r: "PO", freq: "Daily", stopAlias: "Stop lisinopril and spironolactone" },
+    { n: "Spironolactone (home medication)", cat: "Medications", r: "PO", freq: "Daily", stopAlias: "Stop lisinopril and spironolactone" }
+  ],
+  "Severe hyponatremia": [
+    { n: "Sertraline (home medication)", cat: "Medications", r: "PO", freq: "Daily", stopAlias: "Stop sertraline (SSRI)" }
+  ],
+  "Deep vein thrombosis": [
+    { n: "Combined oral contraceptive pill (home medication)", cat: "Medications", r: "PO", freq: "Daily", stopAlias: "Stop estrogen-containing pill" }
+  ],
+  "Acute gout": [
+    { n: "Hydrochlorothiazide (home medication)", cat: "Medications", r: "PO", freq: "Daily", stopAlias: "Review / stop thiazide diuretic" }
+  ]
+};
+const LAB_REFS = [
+  ["Serum Chemistry (BMP / CMP)", [
+    ["Sodium (Na+)", "136–146 mEq/L"], ["Potassium (K+)", "3.5–5.0 mEq/L"], ["Chloride (Cl-)", "95–105 mEq/L"],
+    ["Bicarbonate (HCO3-)", "22–28 mEq/L"], ["BUN", "7–18 mg/dL"], ["Creatinine", "0.6–1.2 mg/dL"],
+    ["Glucose (fasting)", "70–100 mg/dL"], ["Calcium (total)", "8.4–10.2 mg/dL"], ["Magnesium", "1.5–2.0 mEq/L"],
+    ["Phosphorus", "3.0–4.5 mg/dL"], ["AST / ALT", "12–38 / 10–40 U/L"], ["Alkaline phosphatase", "25–100 U/L"],
+    ["Total bilirubin", "0.1–1.0 mg/dL"], ["Albumin", "3.5–5.5 g/dL"], ["Lipase", "10–140 U/L"],
+    ["Lactate (venous/art)", "0.5–2.0 mmol/L"], ["Osmolality", "275–295 mOsmol/kg"]
+  ]],
+  ["Hematology & Coagulation", [
+    ["WBC", "4,500–11,000 /mm3"], ["Hemoglobin (M / F)", "13.5–17.5 / 12.0–16.0 g/dL"], ["Hematocrit (M / F)", "41–53% / 36–46%"],
+    ["MCV", "80–100 fL"], ["Platelets", "150,000–400,000 /mm3"], ["Reticulocyte count", "0.5–1.5%"],
+    ["PT / INR", "11–15 sec / 0.8–1.2"], ["aPTT", "25–40 sec"], ["Fibrinogen", "200–400 mg/dL"],
+    ["D-dimer", "< 500 ng/mL (< 0.5 ug/mL)"], ["ESR (M / F)", "0–15 / 0–20 mm/h"], ["CRP", "< 0.8 mg/dL"],
+    ["Ferritin (M / F)", "20–250 / 10–120 ng/mL"], ["Haptoglobin", "30–200 mg/dL"], ["LDH", "45–200 U/L"]
+  ]],
+  ["Cardiac, Lipids & Endocrine", [
+    ["Troponin I", "< 0.04 ng/mL"], ["BNP", "< 100 pg/mL"], ["TSH", "0.5–5.0 mIU/L"],
+    ["Free T4", "0.9–1.7 ng/dL"], ["HbA1c", "< 5.7% (diabetes >= 6.5%)"],
+    ["Total Cholesterol", "< 200 mg/dL"], ["LDL", "< 100 mg/dL"], ["HDL", "> 40 mg/dL (M) / > 50 (F)"],
+    ["Triglycerides", "< 150 mg/dL"], ["Cortisol (AM)", "5–23 ug/dL"], ["PTH", "10–65 pg/mL"]
+  ]],
+  ["Arterial Blood Gas (Room Air)", [
+    ["pH", "7.35–7.45"], ["PaCO2", "33–45 mmHg"], ["PaO2", "75–105 mmHg"], ["HCO3-", "22–28 mEq/L"], ["SaO2", "95–100%"]
+  ]],
+  ["Cerebrospinal Fluid (CSF)", [
+    ["Opening pressure", "70–180 mm H2O"], ["Cell count (WBC)", "0–5 /mm3 (lymphocytes)"],
+    ["Glucose", "40–70 mg/dL (>= 60% serum)"], ["Protein", "< 40 mg/dL"]
+  ]],
+  ["Urine", [
+    ["Specific gravity", "1.003–1.030"], ["pH", "4.5–8.0"], ["Protein / Glucose / Ketones", "Negative"],
+    ["Leukocyte esterase / Nitrites", "Negative"], ["RBC / WBC", "0–2 / 0–5 per hpf"]
+  ]]
+];
 const DEF = {
   "cbc": "CBC: WBC 7,800/mm3, Hb 13.8 g/dL, platelets 240,000/mm3.",
   "bmp": "BMP: Na 139, K 4.1, Cl 102, HCO3 24, BUN 14, creatinine 0.9, glucose 96 mg/dL.",
@@ -325,8 +427,10 @@ const fmtDur = m => m >= 1440 ? Math.round(m / 1440) + "d" : m >= 60 ? Math.roun
 let CASES = [], RES = {}, UPD = {}, ORDERS = [], ORDER_MAP = new Map();
 let S = null, E = null, timer = null;
 let filter = "all", modeFilter = "all", searchQ = "", blindMode = true;
-let orderCat = "All", batchMode = false, hlIdx = 0, currentSugs = [];
+let orderCat = "All", batchMode = false, confirmMode = true, hlIdx = 0, currentSugs = [];
+let pendingOrder = null, pendingDischarge = false, clockErr = "", labFilter = "";
 let showAnalytics = false;
+const fmtSec = sec => { const s = Math.max(0, Math.floor(sec)); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); };
 
 // Unified synced progress storage (v2) with automatic legacy migration
 let prog = {};
@@ -384,7 +488,82 @@ function orderMatchSet(names) {
 }
 function hasOrder(orders, allowedList, onlyDone) {
   const s = orderMatchSet(allowedList);
-  return orders.find(o => (!onlyDone || o.done) && s.has(o.n.toLowerCase()));
+  for (const o of orders) {
+    if (o.preExisting) {
+      if (o.status === "discontinued" && o.stopAlias && s.has(o.stopAlias.toLowerCase())) {
+        return { n: "Discontinued " + o.n, at: o.dcAt ?? 0, done: true };
+      }
+      continue;
+    }
+    if ((!onlyDone || o.done) && s.has(o.n.toLowerCase())) return o;
+  }
+  return null;
+}
+function hasPulseOx(s) {
+  return !!(s && s.orders && s.orders.some(o => o.done && o.status !== "discontinued" && /pulse oximetry/i.test(o.n)));
+}
+function extractSpO2(rawV) {
+  const m = String(rawV || "").match(/SpO2\s*[^·,;]+/i);
+  return m ? m[0].trim() : null;
+}
+function displayVitals(rawV, pulseOxOn) {
+  const raw = String(rawV || "");
+  const spo2 = extractSpO2(raw);
+  if (!pulseOxOn && spo2) {
+    const cleaned = raw.replace(/\s*·?\s*SpO2\s*[^·]+/gi, "").replace(/^\s*·\s*|\s*·\s*$/g, "").trim();
+    return { text: cleaned || "Baseline vitals recorded", spo2Hidden: true };
+  }
+  return { text: raw, spo2Hidden: false };
+}
+function resultTabFor(name, cat) {
+  if (cat === "Labs") return "labs";
+  if (cat === "Imaging") {
+    if (/\b(ecg|ekg|electrocardiogram|eeg|electroencephalogram|pft|spirometry|pulmonary function)\b/i.test(name)) return "other";
+    return "imaging";
+  }
+  return "other";
+}
+function inferContinuous(obj, freq) {
+  const f = (freq || obj.r || "").toLowerCase();
+  if (/continuous|every |daily|q\d+h|prn|monitoring/.test(f)) return true;
+  if (obj.cat === "Diet & Precautions" && !/one-time/i.test(f)) return true;
+  if (obj.cat === "Monitoring & Support" && !/one-time|stat/i.test(f)) return true;
+  return false;
+}
+function routeOptionsFor(obj) {
+  const base = obj.r || "One-time";
+  let opts = [];
+  if (obj.cat === "Medications") {
+    const parts = base.split("/").map(x => x.trim()).filter(Boolean);
+    opts = parts.concat(["IV", "PO", "IM", "SubQ", "Inhaled", "SL", "Topical", "Ophthalmic"]);
+  } else if (obj.cat === "Consults") {
+    opts = [base, "Consult", "STAT Consult"];
+  } else if (obj.cat === "Labs" || obj.cat === "Imaging" || obj.cat === "Procedures") {
+    opts = [base, "STAT", "One-time"];
+  } else {
+    opts = [base];
+  }
+  return Array.from(new Set(opts));
+}
+function freqOptionsFor(obj) {
+  if (obj.cat === "Medications") {
+    const def = /continuous/i.test(obj.r) ? "Continuous"
+      : /prn/i.test(obj.r) ? "PRN"
+      : /stat|discontinue|adjust/i.test(obj.r) ? "One-time (STAT)"
+      : /bolus|loading|epi|naloxone|adenosine|alteplase|tenecteplase|dextrose|atropine|glucagon|vaccine/i.test(obj.n) ? "One-time (STAT)"
+      : "Every 6h";
+    return Array.from(new Set([def, "One-time (STAT)", "Continuous", "Every 4h", "Every 6h", "Every 8h", "Every 12h", "Daily", "PRN"]));
+  }
+  if (obj.cat === "Labs") {
+    const def = /every 2h/i.test(obj.r) ? "Every 2h" : /serial/i.test(obj.r) ? "Every 4h" : "One-time (STAT)";
+    return Array.from(new Set([def, "One-time (STAT)", "Every 2h", "Every 4h", "Every 6h", "Daily"]));
+  }
+  if (obj.cat === "Monitoring & Support") {
+    const def = /every 2h/i.test(obj.r) ? "Every 2h" : /every 4h/i.test(obj.r) ? "Every 4h" : /one-time|stat/i.test(obj.r) ? "One-time (STAT)" : "Continuous";
+    return Array.from(new Set([def, "Continuous", "Every 15 min", "Every 1h", "Every 2h", "Every 4h", "One-time (STAT)"]));
+  }
+  if (obj.cat === "Diet & Precautions") return ["Continuous", "One-time"];
+  return ["One-time (STAT)"];
 }
 function resultText(name, c) {
   const n = name.toLowerCase();
@@ -498,7 +677,7 @@ function drawShelf() {
 
 function syncExam() {
   $("exam-btn").textContent = E ? "Leave Exam Mode" : "Start Exam Mode (13 cases)";
-  $("exam-hint").textContent = E ? "Exam in progress (" + (E.pos + 1) + " of " + E.list.length + "). Leaving discards this exam." : "13 mixed 10- and 20-minute cases back to back, timed, no hints or feedback until the end.";
+  $("exam-hint").textContent = E ? "Exam in progress (Case " + Math.min(E.pos + 1, E.list.length) + " of " + E.list.length + " · Break bank " + fmtSec(E.breakSec) + "). Leaving discards this exam." : "6-min optional CCS tutorial + 13 mixed 10/20-min cases, timed, break-time rollover, no hints until Case 13.";
   $("shelf-sec").hidden = !!E;
 }
 function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
@@ -507,6 +686,7 @@ function firstOpen() { const f = CASES.findIndex(c => !getRec(c.t)?.st); return 
 
 function load(i, scroll) {
   stopTimer();
+  pendingOrder = null; pendingDischarge = false; clockErr = "";
   const c = CASES[i];
   S = {
     i, phase: "start", limit: c.min || 10, opts: shuffle([c.f].concat(c.w)),
@@ -515,6 +695,7 @@ function load(i, scroll) {
   draw(); drawShelf(); if (scroll) toDesk();
 }
 function startExam() {
+  stopTimer();
   const per = {}, list = [];
   // Pick a balanced mix of ~5 ten-min and ~8 twenty-min cases across specialties
   const ten = shuffle(CASES.map((c, i) => [c, i]).filter(([c]) => c.min === 10));
@@ -530,8 +711,11 @@ function startExam() {
     const rem = CASES.findIndex((c, idx) => !list.includes(idx));
     if (rem < 0) break; list.push(rem);
   }
-  E = { list: shuffle(list), pos: 0, out: [] };
-  syncExam(); load(E.list[0], true);
+  E = { list: shuffle(list), pos: 0, out: [], breakSec: 45 * 60, tutLeft: 360, onBreak: false, lastBanked: 0 };
+  S = { i: E.list[0], phase: "tutorial", exam: true };
+  syncExam();
+  timer = setInterval(tick, 1000);
+  draw(); toDesk();
 }
 
 function startLocOf(c) { return c.s === "Office" ? "Office" : c.s === "Inpatient ward" ? "Inpatient ward" : "Emergency department"; }
@@ -539,13 +723,22 @@ function startLocOf(c) { return c.s === "Office" ? "Office" : c.s === "Inpatient
 function openChart() {
   const c = CASES[S.i];
   const initLoc = startLocOf(c);
+  pendingOrder = null; pendingDischarge = false; clockErr = "";
+  const pre = (PRE_EXISTING_ORDERS[c.t] || []).map(po => ({
+    n: po.n, cat: po.cat, r: po.r, freq: po.freq || "Continuous",
+    at: 0, startAt: 0, due: 0, done: true, status: "active",
+    isContinuous: true, preExisting: true, stopAlias: po.stopAlias || null, res: ""
+  }));
   Object.assign(S, {
-    phase: "chart", clock: 0, loc: initLoc, orders: [], log: [], results: [],
+    phase: "chart", clock: 0, loc: initLoc, orders: pre, log: [], results: [],
     peChecked: {}, peAny: false, peRelevant: false, locked: false, earlyEnd: false,
-    pane: null, tab: "orders", left: S.limit * 60, paused: false,
+    pane: null, tab: "orders", lastResultTab: "labs", left: S.limit * 60, paused: false,
     lastUp: 0, ups: 0, last: null, banner: null, curVitals: c.v,
     vitalsHist: [{ at: 0, loc: initLoc, v: c.v, note: "Initial presentation" }]
   });
+  if (pre.length) {
+    logNote("Active chart orders on arrival: " + pre.map(p => p.n).join("; ") + ". Review Order Sheet to continue or discontinue.");
+  }
   if (S.timed) { stopTimer(); timer = setInterval(tick, 1000); }
 }
 
@@ -585,11 +778,22 @@ function evaluateTraps(s, onlyDone) {
 
 function deliver() {
   const c = CASES[S.i];
-  S.orders.filter(o => !o.done && o.due <= S.clock).sort((a, b) => a.due - b.due).forEach(o => {
+  S.orders.filter(o => !o.done && o.status === "pending" && o.due <= S.clock).sort((a, b) => a.due - b.due).forEach(o => {
     o.done = true;
-    const txt = resultText(o.n, c);
+    o.status = o.isContinuous ? "active" : "reported";
+    let txt = resultText(o.n, c);
+    if (/pulse oximetry/i.test(o.n)) {
+      const spo2 = extractSpO2(S.curVitals) || extractSpO2(c.v) || "SpO2 98% (room air)";
+      txt = "Pulse oximeter placed — " + spo2 + " (continuous SpO2 now displayed in Vital Signs).";
+      S.vitalsHist.push({ at: o.due, loc: S.loc, v: S.curVitals.includes("SpO2") ? S.curVitals : S.curVitals + " · " + spo2, note: "Pulse oximetry placed" });
+    }
+    if (o.cat === "Consults" && o.reason) {
+      txt = "[Reason: " + o.reason + "] " + txt;
+    }
     o.res = txt;
-    S.results.unshift({ at: o.due, n: o.n, cat: o.cat, text: txt });
+    const rTab = resultTabFor(o.n, o.cat);
+    S.lastResultTab = rTab;
+    S.results.unshift({ at: o.due, n: o.n, cat: o.cat, tab: rTab, text: txt });
     S.log.unshift({ at: o.due, text: o.n + " — " + txt });
     // Extract improved vitals if reported directly in an emergent intervention result
     const vm = txt.match(/(?:BP \d+\/\d+|HR \d+|SpO2 \d+%)/g);
@@ -616,7 +820,8 @@ function update(force) {
     text = (S.last === "worse" ? "Patient is deteriorating further—review orders now. " : "") + (U ? U.bad : "The patient is getting worse.");
     if (U && U.vBad) { S.curVitals = U.vBad; S.vitalsHist.push({ at: S.clock, loc: S.loc, v: U.vBad, note: "Deterioration alert" }); }
   } else {
-    text = "No significant change in condition. Current vitals: " + S.curVitals + ".";
+    const dv = displayVitals(S.curVitals, hasPulseOx(S));
+    text = "No significant change in condition. Current vitals: " + dv.text + ".";
   }
   S.lastUp = S.clock; S.ups++; S.last = state; S.banner = who + text;
   logNote("Patient update — " + who + text, true);
@@ -633,11 +838,18 @@ function lock(early) {
   if (S.locked) return;
   S.locked = true;
   S.pane = "orders";
-  if (S.timed && S.left > 120) S.left = 120;
+  pendingOrder = null; pendingDischarge = false;
+  if (S.timed && S.left > 120) {
+    if (E) {
+      // Unused real time before the 2-minute wrap-up screen is preserved for break rollover on exit
+      S.bankedPreWrap = (S.bankedPreWrap || 0) + (S.left - 120);
+    }
+    S.left = 120;
+  }
   orderCat = "Counseling & Prevention";
   logNote(early
-    ? "Case stabilized early! Entering final 2-minute wrap-up screen. Add counseling, vaccines, or follow-up orders, or cancel unnecessary inpatient orders before exiting."
-    : "Case-end instructions: Final 2 minutes of real time. You may add or cancel orders (counseling, vaccines, follow-up). Physical exam, clock jumps, and location changes are locked.", true);
+    ? "Case stabilized early! Entering final 2-minute wrap-up screen. Prioritize counseling, vaccines, preventive screening, and follow-up appointments (active orders can also be discontinued)."
+    : "Case-end instructions: Final 2 minutes of real time. Add counseling, vaccines, preventive screening, or follow-up orders, or discontinue active orders. Physical exam, clock jumps, and location changes are locked.", true);
 }
 
 function finishCase() {
@@ -648,16 +860,43 @@ function finishCase() {
     drawProgress(); drawShelf();
     S.phase = "score"; draw(); toDesk(); return;
   }
+  const banked = (S.bankedPreWrap || 0) + Math.max(0, S.left || 0);
+  E.breakSec += banked;
+  E.lastBanked = banked;
+  E.onBreak = false;
   E.out.push(S); E.pos++;
-  if (E.pos < E.list.length) load(E.list[E.pos], true); else { drawReport(); toDesk(); }
+  syncExam();
+  if (E.pos < E.list.length) {
+    S = { i: E.list[E.pos], phase: "break", exam: true };
+    draw(); toDesk();
+  } else {
+    drawReport(); toDesk();
+  }
 }
 
 function tick() {
-  if (!S || S.phase !== "chart") return stopTimer();
+  if (!S) return stopTimer();
+  if (S.phase === "tutorial" && E) {
+    if (E.tutLeft > 0) E.tutLeft--;
+    const el = $("tut-rt");
+    if (el) el.textContent = fmtSec(E.tutLeft);
+    if (E.tutLeft <= 0) { stopTimer(); load(E.list[0], true); }
+    return;
+  }
+  if (S.phase === "break" && E) {
+    if (!E.onBreak) return;
+    if (E.breakSec > 0) E.breakSec--;
+    const el = $("brk-rt");
+    if (el) el.textContent = fmtSec(E.breakSec);
+    syncExam();
+    if (E.breakSec <= 0) { E.onBreak = false; stopTimer(); load(E.list[E.pos], true); }
+    return;
+  }
+  if (S.phase !== "chart") return stopTimer();
   if (S.paused) return;
   S.left--;
   const el = $("rt");
-  if (el) { el.textContent = pad(Math.floor(S.left / 60)) + ":" + pad(S.left % 60); el.className = S.left <= 120 ? "low" : ""; }
+  if (el) { el.textContent = fmtSec(S.left); el.className = S.left <= 120 ? "low" : ""; }
   if (S.left === 120 && !S.locked) { lock(false); draw(); }
   if (S.left <= 0) finishCase();
 }
@@ -746,7 +985,7 @@ function drawReport() {
   drawProgress(); drawShelf();
   S = { phase: "report", i: E.out[0].i };
   $("sim").innerHTML = '<article class="sim hue" style="--h:190"><div class="top"><span class="tag">Exam Mode · Final Report</span><h3>13-Case Exam Completed</h3><div class="score">' + avg + ' / 100</div>' +
-    '<p class="hint">6-domain Step 3 practice score across ' + rows.length + ' cases (Key Orders, Exam, Disposition, Timing/Sequencing, Preventive Care, minus Traps). Cases below 70% are automatically marked for review.</p></div>' +
+    '<p class="hint">6-domain Step 3 practice score across ' + rows.length + ' cases (Remaining Break Time Bank: <b>' + fmtSec(E.breakSec) + '</b>). Cases below 70% are automatically marked for review.</p></div>' +
     '<div><h4>Case-by-Case Breakdown</h4><div class="replist">' + rows.map((x, n) => '<details class="rep hue" ' + hue(x.c.c) + '><summary><b>' + (n + 1) + '. ' + esc(x.c.t) + '</b><span>' + x.r.nk + '/' + x.c.k.length + ' key · ' + x.r.traps + ' traps · ' + x.r.score + '%</span></summary><div class="in"><p>' + esc(x.c.cue) + '</p>' + x.r.body + '</div></details>').join("") + '</div></div>' +
     '<div class="row"><button type="button" class="act main" data-a="newexam">Start New Exam</button><button type="button" class="act" data-a="leave">Back to Practice</button></div></article>';
 }
@@ -796,94 +1035,221 @@ function renderSugs(q) {
   ).join("") + '</div>';
 }
 
-function addOrderByName(n) {
+function addOrderByName(n, opts) {
   const obj = ORDER_MAP.get(n.toLowerCase());
   if (!obj) return false;
-  if (S.orders.some(o => o.n === obj.n && !o.done)) return false;
-  S.orders.push({ n: obj.n, cat: obj.cat, r: obj.r, at: S.clock, due: S.clock + obj.t, done: false, res: "" });
+  if (S.orders.some(o => !o.preExisting && o.n === obj.n && o.status === "pending")) return false;
+  const o = opts || {};
+  const route = o.route || routeOptionsFor(obj)[0];
+  const freq = o.freq || freqOptionsFor(obj)[0];
+  const startOffset = Math.max(0, o.startOffsetMin || 0);
+  const isCont = inferContinuous(obj, freq);
+  S.orders.push({
+    n: obj.n, cat: obj.cat, r: route, freq, reason: o.reason || "",
+    at: S.clock, startAt: S.clock + startOffset, due: S.clock + startOffset + obj.t,
+    done: false, status: "pending", isContinuous: isCont, preExisting: false, res: ""
+  });
+  // If user explicitly ordered a "Stop ..." item, mirror it by discontinuing any matching pre-existing active order
+  S.orders.forEach(ex => {
+    if (ex.preExisting && ex.status === "active" && ex.stopAlias && ex.stopAlias.toLowerCase() === obj.n.toLowerCase()) {
+      ex.status = "discontinued"; ex.dcAt = S.clock;
+    }
+  });
   return true;
+}
+
+function discontinueOrder(idx) {
+  const o = S.orders[idx];
+  if (!o) return;
+  if (o.status === "pending") {
+    S.orders.splice(idx, 1);
+    logNote("Canceled pending order: " + o.n + ".");
+  } else if (o.status === "active") {
+    o.status = "discontinued";
+    o.dcAt = S.clock;
+    logNote("Discontinued active order: " + o.n + (o.stopAlias ? " (" + o.stopAlias + ")" : "") + ".");
+  }
+}
+
+function renderLabRefsHtml() {
+  const q = labFilter.trim().toLowerCase();
+  return LAB_REFS.map(([grp, rows]) => {
+    const f = q ? rows.filter(([k, v]) => k.toLowerCase().includes(q) || v.toLowerCase().includes(q) || grp.toLowerCase().includes(q)) : rows;
+    if (!f.length) return "";
+    return '<div class="lab-ref-grp"><h5>' + esc(grp) + '</h5><table><tbody>' +
+      f.map(([k, v]) => '<tr><td>' + esc(k) + '</td><td>' + esc(v) + '</td></tr>').join("") +
+      '</tbody></table></div>';
+  }).join("") || '<p class="hint">No matching reference range.</p>';
 }
 
 function draw() {
   const c = CASES[S.i];
   const head = '<div class="badge-row"><span class="tag">' + (S.exam ? 'Exam Mode · Case ' + (E.pos + 1) + ' of ' + E.list.length : num(S.i) + ' · ' + CATS[c.c][0]) + ' · ' + c.s + '</span>' +
-    '<span class="badge">' + S.limit + ' min</span>' + (!S.exam && c.hy ? '<span class="badge hy">High-Yield</span>' : '') + '</div>';
+    '<span class="badge">' + (S.limit || c.min || 10) + ' min</span>' + (!S.exam && c.hy ? '<span class="badge hy">High-Yield</span>' : '') + '</div>';
   const name = S.exam ? "Case " + (E.pos + 1) : num(S.i);
   let h = "";
 
-  if (S.phase === "start") {
+  if (S.phase === "tutorial" && E) {
+    h = '<div class="strip"><span><b>USMLE Step 3 · Day 2</b>CCS Tutorial</span><span><b>Tutorial Time</b><span id="tut-rt">' + fmtSec(E.tutLeft) + '</span></span><span><b>Break Bank</b>' + fmtSec(E.breakSec) + '</span></div>' +
+      '<div class="top"><span class="tag">Optional 6-Minute CCS Tutorial</span><h3>Primum Software Orientation</h3><p>On real USMLE Step 3 Day 2, a 6-minute CCS tutorial precedes your 13–14 cases. Any unused tutorial time and unused real time from cases that end early roll directly into your Break Time bank.</p></div>' +
+      '<div><ol>' +
+      '<li><b>Initial Vitals omit SpO<sub>2</sub>:</b> Just like real Primum, pulse oximetry is not shown automatically—order <code>Pulse oximetry</code> to reveal continuous SpO<sub>2</sub>.</li>' +
+      '<li><b>Confirm Orders &amp; Consults:</b> Select an order to confirm its route, frequency, and start time (consults require a brief Reason for Consultation). Review active inpatient/home orders in <b>Treatment / Orders</b> and click <b>Discontinue</b> on harmful ones.</li>' +
+      '<li><b>7 Chart Tabs + Lab Values:</b> Results sort into <i>Lab Reports</i>, <i>Imaging</i>, and <i>Other Tests</i>. Click <b>Lab Values</b> anytime for US normal reference ranges (0 simulated time).</li>' +
+      '<li><b>4-Mode Clock &amp; Transfers:</b> Advance time via <i>With next available result</i>, <i>Call/See me as needed</i>, <i>In X min/hr/day/wk</i>, or <i>On Day X at HH:MM</i>. Setting transfers cost 10 simulated minutes; discharging Home prompts for follow-up.</li>' +
+      '<li><b>2-Minute Wrap-Up:</b> Stabilized cases jump early into the final 2-minute wrap-up screen. Prioritize preventive care, vaccines, counseling, and follow-up appointments.</li>' +
+      '</ol><div class="row"><button type="button" class="act main" data-a="tut-done">Begin Case 1 (Bank ' + fmtSec(E.tutLeft) + ' to Break)</button></div></div>';
+  } else if (S.phase === "break" && E) {
+    h = '<div class="strip"><span><b>Exam Mode</b>Completed ' + E.pos + ' of ' + E.list.length + '</span><span><b>Break Bank</b><span id="brk-rt">' + fmtSec(E.breakSec) + '</span></span><span><b>Unused Banked</b>+' + fmtSec(E.lastBanked) + '</span></div>' +
+      '<div class="top"><span class="tag">Inter-Case Transition</span><h3>Case ' + E.pos + ' Completed</h3><p>Unused real time from Case ' + E.pos + ' (<b>+' + fmtSec(E.lastBanked) + '</b>) has been added to your Break Time bank, just like real USMLE Step 3 Day 2.</p></div>' +
+      '<div><p class="hint">Next up: <b>Case ' + (E.pos + 1) + ' of ' + E.list.length + '</b> (' + (CASES[E.list[E.pos]].min || 10) + '-minute case). Take an authorized break or proceed immediately.</p>' +
+      '<div class="row"><button type="button" class="act main" data-a="break-next">Proceed to Case ' + (E.pos + 1) + '</button>' +
+      '<button type="button" class="act' + (E.onBreak ? ' warn' : '') + '" data-a="break-toggle">' + (E.onBreak ? 'End Break (' + fmtSec(E.breakSec) + ' left)' : 'Start Break Timer') + '</button></div></div>';
+  } else if (S.phase === "start") {
     h = '<div class="top">' + head + '<h3>' + name + '</h3><p>Presenting location: <b>' + startLocOf(c) + '</b>. Maximum real time: <b>' + S.limit + ' minutes</b> (includes a 2-minute wrap-up screen).</p></div>' +
-      '<div><ol><li>Read the patient vignette and initial vital signs.</li><li>Perform a focused Interval History / Physical Exam (each organ system takes 2 simulated minutes).</li><li>Enter atomic orders via autocomplete or multi-line batch entry. Monitors, O2, and IV access are never automatic.</li><li>Advance the clock to view results and patient updates. Change location when indicated.</li><li>Complete counseling, vaccines, and follow-up during the 2-minute wrap-up screen.</li></ol>' +
-      (S.exam ? '<p class="hint">Real-time clock is locked on in Exam Mode. Scoring appears after Case 13.</p>' : '<div class="checks"><label><input type="checkbox" id="timed" checked> Run real-time countdown clock</label></div>') +
+      '<div><ol><li>Read the patient vignette and initial vital signs (SpO<sub>2</sub> is hidden until you order Pulse Oximetry).</li><li>Perform Interval History or a focused Physical Exam (each organ system costs 1–3 simulated minutes).</li><li>Enter atomic orders with Primum route/frequency confirmation or batch entry. Review and discontinue active offending orders when present.</li><li>Advance simulated time (next result, custom In / On Day, or Call/See me as needed) and change location when indicated.</li><li>Complete counseling, vaccines, and follow-up during the final 2-minute wrap-up screen.</li></ol>' +
+      (S.exam ? '<p class="hint">Real-time clock is locked on in Exam Mode · Break Bank: <b>' + fmtSec(E.breakSec) + '</b>. Scoring appears after Case 13.</p>' : '<div class="checks"><label><input type="checkbox" id="timed" checked> Run real-time countdown clock</label></div>') +
       '<button type="button" class="act main" data-a="begin">Start Case</button></div>';
   } else if (S.phase === "intro") {
     h = '<div class="top">' + head + '<h3>Initial History</h3><p>' + esc(c.cue) + '</p></div><div><p class="hint">In Primum CCS, you cannot ask free-form questions; all initial history is provided here.</p><button type="button" class="act main" data-a="vitals">View Vital Signs</button></div>';
   } else if (S.phase === "vitals") {
-    h = '<div class="top">' + head + '<h3>Initial Vital Signs</h3><div class="vitals"><span>' + esc(c.v) + '</span></div></div><div><button type="button" class="act main" data-a="priority">Continue</button></div>';
+    const dv = displayVitals(c.v, false);
+    h = '<div class="top">' + head + '<h3>Initial Vital Signs</h3><div class="vitals"><span>' + esc(dv.text) + (dv.spo2Hidden ? ' <span class="spo2-muted">· SpO<sub>2</sub> not included (order Pulse oximetry)</span>' : '') + '</span></div></div><div>' +
+      (dv.spo2Hidden ? '<p class="hint">Just like real USMLE Primum, pulse oximetry (SpO<sub>2</sub>) is omitted from initial vitals until you actively order it in the chart.</p>' : '') +
+      '<button type="button" class="act main" data-a="priority">Continue</button></div>';
   } else if (S.phase === "priority") {
-    h = '<div class="top">' + head + '<h3>Before Opening the Chart</h3><p>' + esc(c.cue) + '</p><div class="vitals"><span>' + esc(c.v) + '</span></div></div>' +
-      '<div><h4>What is your immediate clinical priority?</h4><div class="opts">' + S.opts.map((o, j) => '<button type="button" data-a="pick" data-j="' + j + '"' + (S.pick !== null ? ' disabled class="' + (o === c.f ? "ok" : j === S.pick ? "no" : "") + '"' : '') + '>' + esc(o) + '</button>').join("") + '</div>' +
+    const dv = displayVitals(c.v, false);
+    h = '<div class="top">' + head + '<h3>Before Opening the Chart</h3><p>' + esc(c.cue) + '</p><div class="vitals"><span>' + esc(dv.text) + (dv.spo2Hidden ? ' <span class="spo2-muted">· SpO<sub>2</sub> pending pulse ox</span>' : '') + '</span></div></div>' +
+      '<div><h4>What is your immediate clinical priority? <span class="hint">(Practice warm-up; skipped in Exam Mode)</span></h4><div class="opts">' + S.opts.map((o, j) => '<button type="button" data-a="pick" data-j="' + j + '"' + (S.pick !== null ? ' disabled class="' + (o === c.f ? "ok" : j === S.pick ? "no" : "") + '"' : '') + '>' + esc(o) + '</button>').join("") + '</div>' +
       (S.pick !== null ? '<p class="fb ' + (S.pr ? "good" : "poor") + '"><b>' + (S.pr ? "Correct. " : "Not quite. ") + '</b>' + esc(c.y) + '</p><button type="button" class="act main" data-a="chart">Open Patient Chart</button>' : '') + '</div>';
   } else if (S.phase === "chart") {
     const tb = (a, l, dis) => '<button type="button" data-a="pane" data-p="' + a + '" aria-pressed="' + (S.pane === a) + '"' + (dis ? " disabled" : "") + '>' + l + '</button>';
     let pane = "";
     if (S.pane === "orders") {
+      let confirmHtml = "";
+      if (pendingOrder) {
+        const po = pendingOrder;
+        const rOpts = routeOptionsFor(po);
+        const fOpts = freqOptionsFor(po);
+        const needReason = po.cat === "Consults";
+        confirmHtml = '<div class="confirm-card"><div class="pane-head"><b>Confirm Order: ' + esc(po.n) + '</b><span class="badge">' + esc(po.cat) + ' · ~' + fmtDur(po.t) + '</span></div>' +
+          '<div class="confirm-grid">' +
+          '<div class="confirm-field"><label for="cf-route">Route / Type</label><select id="cf-route">' + rOpts.map(r => '<option value="' + esc(r) + '">' + esc(r) + '</option>').join("") + '</select></div>' +
+          '<div class="confirm-field"><label for="cf-freq">Frequency</label><select id="cf-freq">' + fOpts.map(f => '<option value="' + esc(f) + '">' + esc(f) + '</option>').join("") + '</select></div>' +
+          '<div class="confirm-field"><label for="cf-start">Start Time</label><select id="cf-start"><option value="0">Now (' + fmt(S.clock) + ')</option><option value="60">In 1 hour</option><option value="240">In 4 hours</option><option value="1440">In 1 day</option></select></div>' +
+          '</div>' +
+          (needReason ? '<div class="confirm-field"><label for="cf-reason">Reason for Consultation (Primum required field)</label><input type="text" id="cf-reason" placeholder="e.g., Evaluate for emergent surgical/specialist management"></div>' : '') +
+          '<div class="row"><button type="button" class="act main sm" data-a="cf-ok">Confirm Order</button><button type="button" class="act sm" data-a="cf-cancel">Cancel</button></div></div>';
+      }
       pane = '<div class="pane-head"><h4>Write Orders' + (S.locked ? ' · Final 2-Min Wrap-Up' : '') + '</h4>' +
         '<div class="row"><button type="button" class="act sm' + (!batchMode ? ' main' : '') + '" data-a="omode" data-m="single">Single Search</button>' +
-        '<button type="button" class="act sm' + (batchMode ? ' main' : '') + '" data-a="omode" data-m="batch">Batch Entry</button></div></div>' +
-        (S.locked ? '<div class="fb mid"><b>2-Minute Wrap-Up Checklist:</b> Add counseling (smoking, alcohol, safe sex, education), vaccines (flu, pneumococcal, Tdap), follow-up appointment, or cancel orders that should not continue.</div>' : '') +
+        '<button type="button" class="act sm' + (batchMode ? ' main' : '') + '" data-a="omode" data-m="batch">Batch Entry</button>' +
+        (!batchMode ? '<button type="button" class="act sm" data-a="cmode" title="Toggle Primum Route/Frequency confirmation dialog">Confirm Step: ' + (confirmMode ? 'On' : 'Fast') + '</button>' : '') +
+        '</div></div>' +
+        (S.locked ? '<div class="fb mid"><b>2-Minute Wrap-Up Checklist:</b> Prioritize high-yield closing orders — counseling (smoking, alcohol, safe sex, medication adherence), vaccines (flu, pneumococcal, Tdap), screenings, and follow-up appointment. Active continuous orders can also be discontinued below.</div>' : '') +
+        confirmHtml +
         (!batchMode
           ? '<div class="cat-bar">' + ORDER_CATS.map(ct => '<button type="button" data-a="ocat" data-ct="' + esc(ct) + '" aria-pressed="' + (orderCat === ct) + '">' + esc(ct) + '</button>').join("") + '</div>' +
-            '<input type="text" id="oi" autocomplete="off" placeholder="Type order or abbreviation (e.g. o2, ekg, cxr, cbc, bmp, hcg, asp)..." aria-label="Search orders">' +
+            '<input type="text" id="oi" autocomplete="off" placeholder="Type order or abbreviation (e.g. o2, spo2, ekg, cxr, cbc, bmp, hcg, asp)..." aria-label="Search orders">' +
             '<div id="sug"></div>'
-          : '<textarea id="batch-in" placeholder="Type or paste one order per line (or comma-separated), e.g.:\no2\niv\nmonitor\nekg\ncbc\nbmp\ntroponin\naspirin"></textarea>' +
+          : '<textarea id="batch-in" placeholder="Type or paste one order per line (or comma-separated), e.g.:\no2\nspo2\niv\nmonitor\nekg\ncbc\nbmp\ntroponin\naspirin"></textarea>' +
             '<div class="row"><button type="button" class="act main sm" data-a="batch-go">Place Batch Orders</button><span class="hint" id="batch-fb">Matches abbreviations &amp; names automatically.</span></div>');
     } else if (S.pane === "pe") {
-      pane = '<div class="pane-head"><h4>Interval History &amp; Focused Physical Exam</h4><button type="button" class="linkbtn" data-a="pe-all">Select all systems</button></div>' +
-        '<div class="checks">' + PE.map((p, j) => '<label><input type="checkbox" id="pe' + j + '" class="pe"> ' + p + '</label>').join("") + '</div>' +
-        '<p class="hint">Each checked item takes 2 minutes of simulated time. Choose focused systems in unstable patients.</p>' +
-        '<button type="button" class="act main sm" data-a="pe">Perform Exam</button>';
+      pane = '<div class="pane-head"><h4>Interval History &amp; Physical Exam</h4>' +
+        '<div class="row"><button type="button" class="linkbtn" data-a="pe-foc">Focused (Gen + Cardiopulm)</button> · <button type="button" class="linkbtn" data-a="pe-all">Complete PE</button></div></div>' +
+        '<div class="checks">' + PE_ITEMS.map((p, j) => '<label><input type="checkbox" id="pe' + j + '" class="pe" data-mins="' + p.mins + '"> ' + esc(p.label) + ' <span class="hint">(' + p.mins + 'm)</span></label>').join("") + '</div>' +
+        '<div class="row"><button type="button" class="act main sm" data-a="pe">Perform Exam</button><span class="hint" id="pe-cost">Selected: 0 simulated min. Use focused exams in unstable patients.</span></div>';
     } else if (S.pane === "clock") {
-      const pend = S.orders.filter(o => !o.done).length;
+      const pend = S.orders.filter(o => o.status === "pending").length;
       const inAcute = S.loc === "Emergency department" || S.loc === "Intensive care unit";
-      pane = '<h4>Advance Simulated Clock</h4>' +
-        '<div class="row">' +
-        '<button type="button" class="act main sm" data-a="next">Next available result' + (pend ? ' (' + pend + ' pending)' : '') + '</button>' +
-        '<button type="button" class="act sm" data-a="jump" data-m="15">+15 min</button>' +
-        '<button type="button" class="act sm" data-a="jump" data-m="60">+1 hr</button>' +
-        '<button type="button" class="act sm" data-a="jump" data-m="240">+4 hrs</button>' +
-        '<button type="button" class="act sm" data-a="jump" data-m="1440">+1 day</button>' +
-        '<button type="button" class="act sm" data-a="jump" data-m="10080">+1 week</button>' +
-        '<button type="button" class="act sm" data-a="jump" data-m="40320">+4 weeks</button>' +
+      const curT = 540 + S.clock;
+      const curDay = Math.floor(curT / 1440) + 1;
+      const nextH = pad(Math.floor(((curT + 60) % 1440) / 60));
+      const nextM = pad((curT + 60) % 60);
+      const defDay = curT + 60 >= curDay * 1440 ? curDay + 1 : curDay;
+      pane = '<h4>Advance Simulated Clock (Primum 4-Mode Dialog)</h4>' +
+        '<div class="clock-grid">' +
+        '<div class="clock-box"><b>1. Next Result / As Needed</b><div class="row">' +
+        '<button type="button" class="act main sm" data-a="next">With next available result' + (pend ? ' (' + pend + ' pending)' : '') + '</button>' +
         '<button type="button" class="act sm" data-a="later">Call / See me as needed</button>' +
-        '</div>' +
-        (inAcute ? '<p class="hint">Tip: In acute ED/ICU cases, advance by 15–60 min or to the next result so you do not miss rapid deterioration.</p>' : '<p class="hint">Outpatient tip: Advance by days or weeks after ordering labs/treatments to check follow-up response.</p>');
+        '</div></div>' +
+        '<div class="clock-box"><b>2. In... (Relative Time)</b><div class="clock-inline">' +
+        '<input type="number" id="clk-in-n" min="1" max="999" value="30" aria-label="Time amount">' +
+        '<select id="clk-in-u" aria-label="Time unit"><option value="1">minutes</option><option value="60">hours</option><option value="1440">days</option><option value="10080">weeks</option></select>' +
+        '<button type="button" class="act sm" data-a="clk-in">Advance</button></div>' +
+        '<div class="row"><button type="button" class="act sm" data-a="jump" data-m="15">+15m</button><button type="button" class="act sm" data-a="jump" data-m="60">+1h</button><button type="button" class="act sm" data-a="jump" data-m="240">+4h</button><button type="button" class="act sm" data-a="jump" data-m="1440">+1d</button><button type="button" class="act sm" data-a="jump" data-m="10080">+1w</button></div></div>' +
+        '<div class="clock-box"><b>3. On Day... at... (Absolute Time)</b><div class="clock-inline">' +
+        '<label for="clk-on-d">Day</label><input type="number" id="clk-on-d" min="1" max="90" value="' + defDay + '">' +
+        '<label for="clk-on-t">at</label><input type="time" id="clk-on-t" value="' + nextH + ':' + nextM + '">' +
+        '<button type="button" class="act sm" data-a="clk-on">Advance</button></div>' +
+        (clockErr ? '<span class="hint" style="color:var(--bad)">' + esc(clockErr) + '</span>' : '<span class="hint">Current: ' + fmt(S.clock) + '</span>') +
+        '</div></div>' +
+        (inAcute ? '<p class="hint">Tip: In acute ED/ICU cases, use "With next available result" or short relative jumps (15–60 min) so you never miss deterioration.</p>' : '<p class="hint">Outpatient tip: Advance by days/weeks or schedule a return date ("On Day...") after ordering outpatient therapy.</p>');
     } else if (S.pane === "loc") {
-      pane = '<h4>Change Patient Location</h4><div class="row">' + LOCS.map((l, j) => '<button type="button" class="act sm' + (l === S.loc ? " main" : "") + '" data-a="loc" data-j="' + j + '">' + l + '</button>').join("") + '</div><p class="hint">Location/disposition is scored. Move unstable patients to ED/ICU and discharge stable patients home.</p>';
+      pane = '<h4>Change Patient Location</h4><div class="row">' + LOCS.map((l, j) => '<button type="button" class="act sm' + (l === S.loc ? " main" : "") + '" data-a="loc" data-j="' + j + '">' + l + '</button>').join("") + '</div>' +
+        (pendingDischarge
+          ? '<div class="confirm-card"><b>Discharge / Send Patient Home — Schedule Outpatient Follow-Up?</b><p class="hint">In Primum CCS, sending a patient home lets you schedule a clinic follow-up appointment directly.</p><div class="row">' +
+            '<button type="button" class="act main sm" data-a="dc-home" data-fu="1 day">Home + Follow-up 1d</button>' +
+            '<button type="button" class="act main sm" data-a="dc-home" data-fu="3 days">Home + Follow-up 3d</button>' +
+            '<button type="button" class="act main sm" data-a="dc-home" data-fu="1 week">Home + Follow-up 1w</button>' +
+            '<button type="button" class="act main sm" data-a="dc-home" data-fu="2 weeks">Home + Follow-up 2w</button>' +
+            '<button type="button" class="act sm" data-a="dc-home" data-fu="">Home (No follow-up)</button>' +
+            '<button type="button" class="act sm" data-a="dc-cancel">Cancel</button></div></div>'
+          : '<p class="hint">Transfers between clinical units cost 10 simulated minutes. Move unstable patients to ED/ICU and discharge stable patients Home with follow-up.</p>');
+    } else if (S.pane === "labref") {
+      pane = '<div class="pane-head"><h4>USMLE Normal Lab Reference Ranges</h4><span class="hint">Zero simulated time cost (available throughout the real exam)</span></div>' +
+        '<input type="text" id="lab-search" value="' + esc(labFilter) + '" placeholder="Filter reference values (e.g., potassium, troponin, pH, CSF, INR)..." aria-label="Filter lab reference ranges">' +
+        '<div class="lab-ref-wrap" id="lab-ref-body">' + renderLabRefsHtml() + '</div>';
     } else if (S.pane === "scratch") {
       pane = '<div class="pane-head"><h4>Primum Scratchpad</h4>' + (!S.exam ? '<span class="hint">Mnemonics: <b>VOMICAA</b> (unstable) · <b>CUBE T3</b> (baseline) · <b>AID LUV</b> (admit) · <b>P-MIST / SASS</b> (2-min)</span>' : '') + '</div>' +
         '<textarea id="scratch-box" placeholder="Jot down your differential, checklist, or copy-paste order templates...">' + esc(scratchText) + '</textarea>';
     }
 
-    // EHR Chart Tab Content
+    // Split results into official Primum Chart tabs: Lab Reports, Imaging, Other Tests
+    const labRes = S.results.filter(r => r.tab === "labs");
+    const imgRes = S.results.filter(r => r.tab === "imaging");
+    const othRes = S.results.filter(r => r.tab === "other");
+    const pulseOxOn = hasPulseOx(S);
+
     let tabBody = "";
     if (S.tab === "orders") {
       tabBody = S.orders.length
-        ? '<div class="scroll"><table><thead><tr><th>Order</th><th>Route</th><th>Ordered</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>' +
-          S.orders.map((o, j) => '<tr><td>' + esc(o.n) + '</td><td>' + esc(o.r) + '</td><td>' + fmt(o.at) + '</td><td>' + fmt(o.due) + '</td><td>' + (o.done ? "Reported" : "Pending") + '</td><td class="x">' + (o.done ? "" : '<button type="button" data-a="cancel" data-j="' + j + '">Cancel</button>') + '</td></tr>').join("") +
+        ? '<div class="scroll"><table><thead><tr><th>Order</th><th>Route / Freq</th><th>Ordered</th><th>Due</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+          S.orders.map((o, j) => {
+            const stCls = o.status === "active" ? "act" : o.status === "pending" ? "pend" : o.status === "discontinued" ? "dc" : "rep";
+            const stLbl = o.status === "active" ? "Active" : o.status === "pending" ? "Pending" : o.status === "discontinued" ? "D/C" : "Reported";
+            const actBtn = o.status === "pending"
+              ? '<button type="button" data-a="dc" data-j="' + j + '">Cancel</button>'
+              : o.status === "active"
+                ? '<button type="button" data-a="dc" data-j="' + j + '">Discontinue</button>'
+                : '';
+            const extra = (o.preExisting ? ' <span class="hint">(pre-existing)</span>' : '') + (o.reason ? ' <span class="hint">[' + esc(o.reason) + ']</span>' : '');
+            return '<tr><td>' + esc(o.n) + extra + '</td><td>' + esc(o.r) + (o.freq ? ' · ' + esc(o.freq) : '') + '</td><td>' + fmt(o.at) + '</td><td>' + fmt(o.due) + '</td><td><span class="st-pill ' + stCls + '">' + stLbl + '</span></td><td class="x">' + actBtn + '</td></tr>';
+          }).join("") +
           '</tbody></table></div>'
         : '<p class="hint">No orders placed yet. Oxygen, IV access, pulse oximetry, and cardiac monitor are not automatic.</p>';
-    } else if (S.tab === "results") {
-      tabBody = S.results.length
-        ? '<ul class="log">' + S.results.map(r => '<li><time>' + fmt(r.at) + '</time><span><b>' + esc(r.n) + ':</b> ' + esc(r.text) + '</span></li>').join("") + '</ul>'
-        : '<p class="hint">No reported results yet. Place orders and advance the clock to receive results.</p>';
+    } else if (S.tab === "labs") {
+      tabBody = labRes.length
+        ? '<ul class="log">' + labRes.map(r => '<li><time>' + fmt(r.at) + '</time><span><b>' + esc(r.n) + ':</b> ' + esc(r.text) + '</span></li>').join("") + '</ul>'
+        : '<p class="hint">No lab reports yet. Order labs and advance the clock to view results here.</p>';
+    } else if (S.tab === "imaging") {
+      tabBody = imgRes.length
+        ? '<ul class="log">' + imgRes.map(r => '<li><time>' + fmt(r.at) + '</time><span><b>' + esc(r.n) + ':</b> ' + esc(r.text) + '</span></li>').join("") + '</ul>'
+        : '<p class="hint">No imaging reports yet (X-ray, CT, MRI, ultrasound, echocardiogram).</p>';
+    } else if (S.tab === "other") {
+      tabBody = othRes.length
+        ? '<ul class="log">' + othRes.map(r => '<li><time>' + fmt(r.at) + '</time><span><b>' + esc(r.n) + ':</b> ' + esc(r.text) + '</span></li>').join("") + '</ul>'
+        : '<p class="hint">No other test, procedure, monitoring, or consultation reports yet (ECG, EEG, procedures, consults).</p>';
     } else if (S.tab === "notes") {
       tabBody = S.log.length
         ? '<ul class="log">' + S.log.map(l => '<li><time>' + fmt(l.at) + '</time><span' + (l.up ? ' class="up"' : '') + '>' + esc(l.text) + '</span></li>').join("") + '</ul>'
-        : '<p class="hint">Patient updates, exam notes, and transfers appear here.</p>';
+        : '<p class="hint">Patient updates, exam notes, order discontinuations, and transfers appear here.</p>';
     } else if (S.tab === "vitals") {
       tabBody = '<div class="scroll"><table><thead><tr><th>Time</th><th>Location</th><th>Vital Signs</th><th>Context</th></tr></thead><tbody>' +
-        S.vitalsHist.slice().reverse().map(vh => '<tr><td>' + fmt(vh.at) + '</td><td>' + esc(vh.loc) + '</td><td>' + esc(vh.v) + '</td><td>' + esc(vh.note) + '</td></tr>').join("") +
+        S.vitalsHist.slice().reverse().map(vh => {
+          const dv = displayVitals(vh.v, pulseOxOn);
+          return '<tr><td>' + fmt(vh.at) + '</td><td>' + esc(vh.loc) + '</td><td>' + esc(dv.text) + (dv.spo2Hidden ? ' <span class="spo2-muted">(SpO2 unmonitored)</span>' : '') + '</td><td>' + esc(vh.note) + '</td></tr>';
+        }).join("") +
         '</tbody></table></div>';
     } else if (S.tab === "hpe") {
       const doneSys = Object.keys(S.peChecked);
@@ -895,29 +1261,34 @@ function draw() {
 
     const vCls = S.last === "better" ? " good" : S.last === "worse" ? " bad" : "";
     const vBadge = S.last === "better" ? '<span class="badge good">Improving</span>' : S.last === "worse" ? '<span class="badge bad">Deteriorating</span>' : '<span class="badge">Initial</span>';
+    const curDv = displayVitals(S.curVitals, pulseOxOn);
 
     h = '<div class="strip"><span><b>Case</b>' + (S.exam ? (E.pos + 1) + " of " + E.list.length : pad(S.i + 1)) + '</span>' +
       '<span><b>Sim Time</b>' + fmt(S.clock) + '</span>' +
       '<span><b>Location</b>' + esc(S.loc) + '</span>' +
-      '<span><b>Real Time</b><span id="rt"' + (S.timed && S.left <= 120 ? ' class="low"' : '') + '>' + (S.timed ? pad(Math.floor(S.left / 60)) + ":" + pad(S.left % 60) : "untimed") + '</span></span>' +
+      '<span><b>Real Time</b><span id="rt"' + (S.timed && S.left <= 120 ? ' class="low"' : '') + '>' + (S.timed ? fmtSec(S.left) : "untimed") + '</span></span>' +
+      (S.exam && E ? '<span><b>Break Bank</b>' + fmtSec(E.breakSec) + '</span>' : '') +
       (S.timed && !S.exam ? '<button type="button" class="pausebtn" data-a="pause">' + (S.paused ? "Resume" : "Pause") + '</button>' : '') +
       '</div>' +
-      '<div><p>' + esc(c.cue) + '</p><div class="vitals' + vCls + '"><span>' + esc(S.curVitals) + '</span>' + vBadge + '</div></div>' +
+      '<div><p>' + esc(c.cue) + '</p><div class="vitals' + vCls + '"><span>' + esc(curDv.text) + (curDv.spo2Hidden ? ' <span class="spo2-muted">· SpO<sub>2</sub> not ordered</span>' : '') + '</span>' + vBadge + '</div></div>' +
       (S.banner ? '<div><div class="fb ' + (S.last === "better" ? "good" : S.last === "worse" ? "poor" : "mid") + '"><b>Update (' + fmt(S.lastUp) + '):</b> ' + esc(S.banner) + (S.earlyEnd ? ' <b>Case stabilized—wrap-up screen opened early.</b>' : '') + '</div><button type="button" class="act sm" data-a="ack">Acknowledge</button></div>' : '') +
       '<div class="tools">' +
       tb("pe", "Interval History / PE", S.locked) +
       tb("orders", "Write Orders") +
       tb("clock", "Advance Clock", S.locked) +
       tb("loc", "Change Location", S.locked) +
+      tb("labref", "Lab Values") +
       tb("scratch", "Scratchpad") +
       (S.locked ? '<button type="button" class="act main" data-a="exit">Exit &amp; Score Case</button>' : '<button type="button" data-a="finish">2-Min Wrap-Up</button>') +
       '</div>' +
       (pane ? '<div class="pane">' + pane + '</div>' : '') +
       '<div><div class="ehr-tabs" role="tablist">' +
-      '<button type="button" role="tab" data-a="tab" data-tb="orders" aria-selected="' + (S.tab === "orders") + '">Order Sheet <span class="cnt">(' + S.orders.length + ')</span></button>' +
-      '<button type="button" role="tab" data-a="tab" data-tb="results" aria-selected="' + (S.tab === "results") + '">Labs &amp; Results <span class="cnt">(' + S.results.length + ')</span></button>' +
+      '<button type="button" role="tab" data-a="tab" data-tb="orders" aria-selected="' + (S.tab === "orders") + '">Treatment / Orders <span class="cnt">(' + S.orders.length + ')</span></button>' +
+      '<button type="button" role="tab" data-a="tab" data-tb="labs" aria-selected="' + (S.tab === "labs") + '">Lab Reports <span class="cnt">(' + labRes.length + ')</span></button>' +
+      '<button type="button" role="tab" data-a="tab" data-tb="imaging" aria-selected="' + (S.tab === "imaging") + '">Imaging <span class="cnt">(' + imgRes.length + ')</span></button>' +
+      '<button type="button" role="tab" data-a="tab" data-tb="other" aria-selected="' + (S.tab === "other") + '">Other Tests <span class="cnt">(' + othRes.length + ')</span></button>' +
       '<button type="button" role="tab" data-a="tab" data-tb="notes" aria-selected="' + (S.tab === "notes") + '">Progress Notes <span class="cnt">(' + S.log.length + ')</span></button>' +
-      '<button type="button" role="tab" data-a="tab" data-tb="vitals" aria-selected="' + (S.tab === "vitals") + '">Vitals Trend <span class="cnt">(' + S.vitalsHist.length + ')</span></button>' +
+      '<button type="button" role="tab" data-a="tab" data-tb="vitals" aria-selected="' + (S.tab === "vitals") + '">Vital Signs <span class="cnt">(' + S.vitalsHist.length + ')</span></button>' +
       '<button type="button" role="tab" data-a="tab" data-tb="hpe" aria-selected="' + (S.tab === "hpe") + '">History &amp; PE</button>' +
       '</div>' + tabBody + '</div>';
   } else {
@@ -930,7 +1301,28 @@ function draw() {
   $("sim").innerHTML = '<article class="sim hue" ' + (S.exam ? 'style="--h:190"' : hue(c.c)) + '>' + h + '</article>';
   if (S.phase === "chart" && S.pane === "orders" && !batchMode) {
     renderSugs($("oi") ? $("oi").value : "");
-    const oi = $("oi"); if (oi) oi.focus({ preventScroll: true });
+    if (pendingOrder && $("cf-reason")) $("cf-reason").focus({ preventScroll: true });
+    else if (!pendingOrder && $("oi")) $("oi").focus({ preventScroll: true });
+  }
+}
+
+function updatePeCost() {
+  const el = $("pe-cost"); if (!el) return;
+  const mins = Array.from(document.querySelectorAll(".pe:checked")).reduce((a, x) => a + (+x.dataset.mins || 2), 0);
+  el.textContent = "Selected: " + mins + " simulated min. Use focused exams in unstable patients.";
+}
+
+function selectOrderToPlace(name) {
+  const obj = ORDER_MAP.get(name.toLowerCase());
+  if (!obj) return;
+  if (confirmMode) {
+    pendingOrder = obj;
+    draw();
+  } else {
+    if (addOrderByName(obj.n)) {
+      draw();
+      const oi = $("oi"); if (oi) { oi.value = ""; renderSugs(""); oi.focus({ preventScroll: true }); }
+    }
   }
 }
 
@@ -938,8 +1330,17 @@ function draw() {
 $("sim").addEventListener("input", e => {
   if (e.target.id === "oi") renderSugs(e.target.value);
   else if (e.target.id === "scratch-box") saveScratch(e.target.value);
+  else if (e.target.id === "lab-search") { labFilter = e.target.value; const b = $("lab-ref-body"); if (b) b.innerHTML = renderLabRefsHtml(); }
+});
+$("sim").addEventListener("change", e => {
+  if (e.target.classList.contains("pe")) updatePeCost();
 });
 $("sim").addEventListener("keydown", e => {
+  if (e.target.id === "cf-reason" && e.key === "Enter") {
+    e.preventDefault();
+    const btn = document.querySelector('button[data-a="cf-ok"]'); if (btn) btn.click();
+    return;
+  }
   if (e.target.id !== "oi") return;
   if (e.key === "ArrowDown" && currentSugs.length) {
     e.preventDefault(); hlIdx = (hlIdx + 1) % currentSugs.length;
@@ -949,11 +1350,7 @@ $("sim").addEventListener("keydown", e => {
     document.querySelectorAll("#sug .sug-item").forEach((el, idx) => el.classList.toggle("hl", idx === hlIdx));
   } else if (e.key === "Enter" && currentSugs.length) {
     e.preventDefault();
-    if (addOrderByName(currentSugs[hlIdx].n)) {
-      const q = e.target.value;
-      draw();
-      const oi = $("oi"); if (oi) { oi.value = ""; renderSugs(""); oi.focus({ preventScroll: true }); }
-    }
+    selectOrderToPlace(currentSugs[hlIdx].n);
   } else if (e.key === "Escape") {
     e.target.value = ""; renderSugs("");
   }
@@ -963,18 +1360,57 @@ $("sim").addEventListener("click", e => {
   const b = e.target.closest("button[data-a]"); if (!b || b.disabled || !S) return;
   const a = b.dataset.a, c = CASES[S.i], j = +b.dataset.j;
   if (a === "newexam") return startExam();
-  if (a === "leave") { E = null; syncExam(); return load(firstOpen(), true); }
+  if (a === "leave") { E = null; stopTimer(); syncExam(); return load(firstOpen(), true); }
+  if (a === "tut-done" && E) {
+    stopTimer();
+    E.breakSec += Math.max(0, E.tutLeft || 0);
+    E.tutLeft = 0;
+    syncExam();
+    return load(E.list[0], true);
+  }
+  if (a === "break-toggle" && E) {
+    E.onBreak = !E.onBreak;
+    if (E.onBreak) { stopTimer(); timer = setInterval(tick, 1000); }
+    else stopTimer();
+    draw(); return;
+  }
+  if (a === "break-next" && E) {
+    E.onBreak = false; stopTimer();
+    return load(E.list[E.pos], true);
+  }
   if (a === "begin") { S.timed = S.exam ? true : $("timed").checked; S.phase = "intro"; }
   else if (a === "vitals") S.phase = "vitals";
   else if (a === "priority") { if (S.exam) openChart(); else S.phase = "priority"; }
   else if (a === "pick") { S.pick = j; S.pr = S.opts[j] === c.f; }
   else if (a === "chart") openChart();
   else if (a === "pause") S.paused = !S.paused;
-  else if (a === "pane") { S.pane = S.pane === b.dataset.p ? null : b.dataset.p; if (S.pane === "orders" && !S.locked) orderCat = "All"; }
+  else if (a === "pane") {
+    S.pane = S.pane === b.dataset.p ? null : b.dataset.p;
+    pendingOrder = null; pendingDischarge = false; clockErr = "";
+    if (S.pane === "orders" && !S.locked) orderCat = "All";
+  }
   else if (a === "tab") S.tab = b.dataset.tb;
-  else if (a === "omode") { batchMode = b.dataset.m === "batch"; }
+  else if (a === "omode") { batchMode = b.dataset.m === "batch"; pendingOrder = null; }
+  else if (a === "cmode") { confirmMode = !confirmMode; pendingOrder = null; }
   else if (a === "ocat") { orderCat = b.dataset.ct; }
-  else if (a === "add") { addOrderByName(b.dataset.n); }
+  else if (a === "add") { selectOrderToPlace(b.dataset.n); return; }
+  else if (a === "cf-cancel") { pendingOrder = null; }
+  else if (a === "cf-ok" && pendingOrder) {
+    const route = $("cf-route")?.value || pendingOrder.r;
+    const freq = $("cf-freq")?.value || "One-time (STAT)";
+    const startOffsetMin = +($("cf-start")?.value || 0);
+    const reason = ($("cf-reason")?.value || "").trim();
+    if (pendingOrder.cat === "Consults" && !reason) {
+      const inp = $("cf-reason");
+      if (inp) { inp.placeholder = "Enter a brief reason for consultation before confirming..."; inp.focus(); }
+      return;
+    }
+    addOrderByName(pendingOrder.n, { route, freq, startOffsetMin, reason });
+    pendingOrder = null;
+    draw();
+    const oi = $("oi"); if (oi) { oi.value = ""; renderSugs(""); oi.focus({ preventScroll: true }); }
+    return;
+  }
   else if (a === "batch-go") {
     const raw = ($("batch-in")?.value || "").split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
     let added = 0, missed = [];
@@ -982,7 +1418,7 @@ $("sim").addEventListener("click", e => {
       const prevCat = orderCat; orderCat = "All";
       const m = filterOrders(line);
       orderCat = prevCat;
-      if (m.length) { if (addOrderByName(m[0].n)) added++; }
+      if (m.length) { if (addOrderByName(m[0].n, m[0].cat === "Consults" ? { reason: "Specialist evaluation" } : null)) added++; }
       else missed.push(line);
     });
     draw();
@@ -990,57 +1426,109 @@ $("sim").addEventListener("click", e => {
     if (fb) fb.textContent = "Placed " + added + " order(s)." + (missed.length ? " Unrecognized: " + missed.join(", ") : "");
     return;
   }
-  else if (a === "cancel") { if (S.orders[j] && !S.orders[j].done) S.orders.splice(j, 1); }
-  else if (a === "pe-all") { document.querySelectorAll(".pe").forEach(cb => cb.checked = true); return; }
+  else if (a === "dc") { discontinueOrder(j); }
+  else if (a === "pe-all") { document.querySelectorAll(".pe").forEach((cb, idx) => cb.checked = idx > 0); updatePeCost(); return; }
+  else if (a === "pe-foc") { document.querySelectorAll(".pe").forEach((cb, idx) => cb.checked = [1, 5, 6].includes(idx)); updatePeCost(); return; }
   else if (a === "pe") {
     const ch = Array.from(document.querySelectorAll(".pe:checked")).map(x => +x.id.slice(2));
     if (!ch.length) return;
-    S.clock += 2 * ch.length;
+    const totalMins = ch.reduce((acc, idx) => acc + PE_ITEMS[idx].mins, 0);
+    S.clock += totalMins;
     deliver();
     const rObj = RES[c.t] || { pe: {}, peAll: "" };
     const findings = [];
     ch.forEach(idx => {
-      const label = PE[idx];
-      if (idx === 0) {
-        const txt = "No new interval complaints beyond initial presentation.";
-        S.peChecked[label] = txt; findings.push("Interval history: " + txt);
+      const item = PE_ITEMS[idx];
+      if (item.key === "interval") {
+        const txt = S.last === "better" ? "Patient reports symptoms are improving."
+          : S.last === "worse" ? "Patient reports worsening symptoms—reassess urgently."
+          : "No new interval complaints beyond initial presentation.";
+        S.peChecked[item.label] = txt; findings.push("Interval history: " + txt);
       } else {
         S.peAny = true;
-        if (rObj.pe && rObj.pe[label]) {
+        const found = rObj.pe && (rObj.pe[item.label] || (item.mapKey && rObj.pe[item.mapKey]));
+        if (found) {
           S.peRelevant = true;
-          S.peChecked[label] = rObj.pe[label];
-          findings.push(label + ": " + rObj.pe[label]);
+          S.peChecked[item.label] = found;
+          findings.push(item.label + ": " + found);
         } else {
-          S.peChecked[label] = PE_NORM[label] || "Normal.";
-          findings.push(label + ": " + S.peChecked[label]);
+          S.peChecked[item.label] = PE_NORM[item.label] || "Normal.";
+          findings.push(item.label + ": " + S.peChecked[item.label]);
         }
       }
     });
-    logNote("Exam (" + ch.length * 2 + "m) — " + findings.join(" | "));
+    logNote("Exam (" + totalMins + "m) — " + findings.join(" | "));
     S.pane = null; S.tab = "hpe";
   }
   else if (a === "next") {
-    const p = S.orders.filter(o => !o.done);
-    if (!p.length) logNote("No pending results. Use an increment (+15m, +1h, +1d) or Call/See me as needed.");
-    else { S.clock = Math.max(S.clock, Math.min(...p.map(o => o.due))); deliver(); update(false); S.tab = "results"; }
+    clockErr = "";
+    const p = S.orders.filter(o => o.status === "pending");
+    if (!p.length) logNote("No pending results. Use In..., On Day..., or Call/See me as needed.");
+    else { S.clock = Math.max(S.clock, Math.min(...p.map(o => o.due))); deliver(); update(false); S.tab = S.lastResultTab || "labs"; }
   }
   else if (a === "jump") {
+    clockErr = "";
     const mins = +b.dataset.m;
-    S.clock += mins; deliver(); update(mins >= 60); S.tab = S.results.length ? "results" : "notes";
+    S.clock += mins; deliver(); update(mins >= 60); S.tab = S.results.length ? (S.lastResultTab || "labs") : "notes";
+  }
+  else if (a === "clk-in") {
+    clockErr = "";
+    const nVal = Math.max(1, parseInt($("clk-in-n")?.value || "1", 10) || 1);
+    const unit = parseInt($("clk-in-u")?.value || "1", 10) || 1;
+    const mins = nVal * unit;
+    S.clock += mins; deliver(); update(mins >= 60); S.tab = S.results.length ? (S.lastResultTab || "labs") : "notes";
+  }
+  else if (a === "clk-on") {
+    const dayN = parseInt($("clk-on-d")?.value || "1", 10);
+    const tStr = ($("clk-on-t")?.value || "09:00").split(":");
+    const hh = parseInt(tStr[0], 10), mm = parseInt(tStr[1], 10);
+    if (!Number.isFinite(dayN) || dayN < 1 || !Number.isFinite(hh) || !Number.isFinite(mm)) {
+      clockErr = "Enter a valid day and time."; draw(); return;
+    }
+    const targetM = (dayN - 1) * 1440 + hh * 60 + mm - 540;
+    if (targetM <= S.clock) {
+      clockErr = "Target time must be later than current simulated time (" + fmt(S.clock) + ").";
+      draw(); return;
+    }
+    clockErr = "";
+    const delta = targetM - S.clock;
+    S.clock = targetM; deliver(); update(delta >= 60); S.tab = S.results.length ? (S.lastResultTab || "labs") : "notes";
   }
   else if (a === "later") {
-    const p = S.orders.filter(o => !o.done);
+    clockErr = "";
+    const p = S.orders.filter(o => o.status === "pending");
     if (p.length) { S.clock = Math.max(S.clock, ...p.map(o => o.due)); deliver(); }
     S.clock += (S.loc === "Office" || S.loc === "Home") ? 4320 : 240;
     update(true); S.tab = "notes";
   }
   else if (a === "ack") S.banner = null;
   else if (a === "loc") {
-    if (LOCS[j] !== S.loc) {
-      S.loc = LOCS[j];
-      logNote("Patient transferred to: " + S.loc + ".");
+    const targetLoc = LOCS[j];
+    if (targetLoc === S.loc) { S.pane = null; pendingDischarge = false; }
+    else if (targetLoc === "Home") { pendingDischarge = true; }
+    else {
+      pendingDischarge = false;
+      S.clock += 10;
+      S.loc = targetLoc;
+      deliver();
+      logNote("Patient transferred to: " + S.loc + " (10 min transfer).");
       S.vitalsHist.push({ at: S.clock, loc: S.loc, v: S.curVitals, note: "Location transfer" });
+      update(false);
+      S.pane = null;
     }
+  }
+  else if (a === "dc-cancel") { pendingDischarge = false; }
+  else if (a === "dc-home") {
+    const fu = b.dataset.fu || "";
+    S.loc = "Home";
+    pendingDischarge = false;
+    if (fu) {
+      addOrderByName("Follow-up appointment", { route: "Scheduling", freq: "In " + fu });
+      logNote("Patient sent Home with outpatient follow-up scheduled in " + fu + ".");
+    } else {
+      logNote("Patient sent Home.");
+    }
+    S.vitalsHist.push({ at: S.clock, loc: S.loc, v: S.curVitals, note: "Discharged Home" });
     S.pane = null;
   }
   else if (a === "finish") lock(false);
