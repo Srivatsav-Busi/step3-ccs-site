@@ -43,6 +43,7 @@ section { display: flex; flex-direction: column; gap: .95rem; min-width: 0; }
 .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .pill-btn { background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: .3rem .75rem; font-size: .82rem; font-weight: 500; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: .35rem; }
 .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+.pill-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
 
 .progress { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .9rem; font-size: .88rem; }
 .bar { flex: 1 1 12rem; height: .6rem; background: var(--line); border-radius: 999px; overflow: hidden; display: flex; }
@@ -124,7 +125,9 @@ footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--lin
     <div class="topbar">
       <span class="eyebrow">USMLE Step 3 · Day 2 · Rapid Case Drills &amp; Reference</span>
       <div class="nav-links">
-        <a class="pill-btn" href="index.html">Open CCS Simulator</a>
+        <a class="pill-btn" href="index.html">Simulator</a>
+        <a class="pill-btn active" href="casebook.html" aria-current="page">Casebook</a>
+        <a class="pill-btn" href="prep.html">Preparation</a>
         <a class="pill-btn" href="#mnemonics">Mnemonics</a>
         <button type="button" class="pill-btn" id="theme-btn">Theme: Auto</button>
       </div>

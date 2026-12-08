@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Step 3 CCS Preparation · Shortcuts, Logics &amp; Mindmaps</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #f3f6f7; --surface: #ffffff; --ink: #14262b; --muted: #52666c; --line: #d3dde0;
+  --accent: #0b6b74; --accent-soft: #e3f3f4; --accent-mid: #8cc9cf;
+  --good: #12703f; --good-soft: #dcf3e5; --bad: #a8271c; --bad-soft: #fbe2df; --warn: #8a5a00; --warn-soft: #fbf0d6;
+  --purple: #6333a8; --purple-soft: #efe8fb;
+  --blue: #1a56a8; --blue-soft: #e4effc;
+  --display: "Space Grotesk", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1b1e; --surface: #17272b; --ink: #e4eeef; --muted: #9fb3b8; --line: #2c4146;
+  --accent: #6fd0d6; --accent-soft: #173438; --accent-mid: #2f6c72;
+  --good: #6fd69a; --good-soft: #143524; --bad: #ff9488; --bad-soft: #43201c; --warn: #f0c060; --warn-soft: #3a2f12;
+  --purple: #c5a3ff; --purple-soft: #2a1d42;
+  --blue: #8cbcff; --blue-soft: #182b47; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1b1e; --surface: #17272b; --ink: #e4eeef; --muted: #9fb3b8; --line: #2c4146;
+  --accent: #6fd0d6; --accent-soft: #173438; --accent-mid: #2f6c72;
+  --good: #6fd69a; --good-soft: #143524; --bad: #ff9488; --bad-soft: #43201c; --warn: #f0c060; --warn-soft: #3a2f12;
+  --purple: #c5a3ff; --purple-soft: #2a1d42;
+  --blue: #8cbcff; --blue-soft: #182b47; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 1.5rem 4rem; }
+.page { max-width: 64rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.8rem; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; font-weight: 600; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.45rem); } h2 { font-size: 1.35rem; } h3 { font-size: 1.12rem; } h4 { font-size: .96rem; }
+p { margin: 0; } a { color: var(--accent); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+section { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--muted); font-size: 1rem; max-width: 48rem; }
+.hint { font-size: .86rem; color: var(--muted); }
+code { font-family: var(--mono); font-size: .86em; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: .08rem .35rem; }
+
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.pill-btn { background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: .32rem .8rem; font-size: .83rem; font-weight: 500; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: .35rem; }
+.pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+.pill-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+
+/* Sub-tabs */
+.subtabs { display: flex; flex-wrap: wrap; gap: .45rem; border-bottom: 1.5px solid var(--line); padding-bottom: .75rem; }
+.subtabs button { background: var(--surface); border: 1.5px solid var(--line); border-radius: 9px; padding: .5rem .95rem; font-size: .9rem; font-weight: 600; color: var(--ink); display: inline-flex; align-items: center; gap: .4rem; }
+.subtabs button:hover { border-color: var(--accent); color: var(--accent); }
+.subtabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+.act { background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: .42rem .78rem; font-size: .84rem; font-weight: 600; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; }
+.act:hover { border-color: var(--accent); color: var(--accent); }
+.act.main { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.act.main:hover { opacity: .92; color: var(--bg); }
+.act.sm { padding: .3rem .62rem; font-size: .78rem; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+
+/* Cards & Grids */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.15rem; display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+@media (max-width: 52rem) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+.badge { font-family: var(--mono); font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: .14rem .5rem; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--accent-mid); color: var(--accent); }
+.badge.good { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.badge.warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.badge.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+
+/* Shortcuts & Bundles */
+.bundle { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 10px; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .55rem; }
+.bundle.crit { border-top-color: var(--bad); }
+.bundle.good { border-top-color: var(--good); }
+.bundle.warn { border-top-color: var(--warn); }
+.bundle pre { margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: .6rem .75rem; font-family: var(--mono); font-size: .8rem; line-height: 1.45; white-space: pre-wrap; overflow-x: auto; }
+.bundle .b-foot { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: .25rem; }
+
+.search-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.search-row input[type="search"] { flex: 1 1 15rem; background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: .46rem .78rem; font-size: .9rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .38rem; }
+.chips button { font-size: .8rem; font-weight: 500; background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); padding: .24rem .66rem; border-radius: 999px; }
+.chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th { text-align: left; font-family: var(--mono); font-size: .71rem; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); padding: .45rem .6rem .45rem 0; border-bottom: 1.5px solid var(--line); white-space: nowrap; }
+td { padding: .48rem .6rem .48rem 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
+td.mono { font-family: var(--mono); font-size: .82rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+
+/* Logic rules */
+.rule-card { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 9px; padding: .85rem 1rem; display: flex; flex-direction: column; gap: .35rem; }
+.rule-card.bad { border-left-color: var(--bad); }
+.rule-card.good { border-left-color: var(--good); }
+.rule-card.warn { border-left-color: var(--warn); }
+.rule-num { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 600; }
+.rule-card.bad .rule-num { color: var(--bad); }
+.rule-card.good .rule-num { color: var(--good); }
+.rule-card.warn .rule-num { color: var(--warn); }
+
+.seq-arrow { font-family: var(--mono); font-weight: 700; color: var(--good); }
+.trap-txt { color: var(--bad); font-weight: 500; }
+
+/* Interactive Mindmap */
+.mm-shell { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.mm-head { padding: .85rem 1.1rem; background: var(--accent-soft); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.mm-canvas { padding: .85rem; overflow-x: auto; background: var(--surface); }
+.mm-svg { width: 100%; min-width: 720px; height: auto; display: block; font-family: var(--body); }
+.mm-node { cursor: pointer; transition: opacity .15s ease; }
+.mm-node rect { transition: stroke-width .15s ease, filter .15s ease; }
+.mm-node:hover rect { stroke-width: 2.6; filter: brightness(0.97); }
+.mm-node.selected rect { stroke-width: 3; }
+.mm-node text { pointer-events: none; user-select: none; }
+.mm-detail { padding: .9rem 1.15rem; background: var(--bg); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: .45rem; }
+.mm-detail-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+
+/* Blueprint sheet */
+.blueprint { background: var(--surface); border: 2px dashed var(--accent-mid); border-radius: 12px; padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+.bp-box { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .75rem .9rem; display: flex; flex-direction: column; gap: .3rem; }
+.bp-box h4 { font-family: var(--mono); font-size: .84rem; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+.bp-box ul { margin: 0; padding-left: 1.1rem; font-size: .86rem; display: flex; flex-direction: column; gap: .2rem; }
+
+.toast { position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: .82rem; padding: .55rem .9rem; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.22); z-index: 50; opacity: 0; transform: translateY(8px); transition: all .2s ease; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+
+footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+
+@media print {
+  .topbar, .subtabs, .no-print, footer, .toast { display: none !important; }
+  body { background: #fff; color: #000; padding: 0; }
+  .card, .blueprint, .mm-shell { border-color: #bbb; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header style="display:flex;flex-direction:column;gap:.75rem">
+    <div class="topbar">
+      <span class="eyebrow">USMLE Step 3 · CCS Preparation Hub</span>
+      <div class="nav-links">
+        <a class="pill-btn" href="index.html">Simulator</a>
+        <a class="pill-btn" href="casebook.html">Casebook</a>
+        <a class="pill-btn active" href="prep.html" aria-current="page">Preparation</a>
+        <button type="button" class="pill-btn" id="theme-btn" title="Switch light/dark theme">Theme: Auto</button>
+      </div>
+    </div>
+    <h1>CCS Preparation: Shortcuts, Logics &amp; Mindmaps</h1>
+    <p class="lede">Master Primum speed shortcuts, copy-paste order bundles, critical sequencing logics, interactive clinical mindmaps, and your 6-minute tutorial scratch-sheet blueprint before running timed cases.</p>
+  </header>
+
+  <nav class="subtabs" role="tablist" aria-label="Preparation sections">
+    <button type="button" role="tab" data-tab="mindmaps" aria-selected="true">Interactive Mindmaps (6)</button>
+    <button type="button" role="tab" data-tab="tested" aria-selected="false">Most Tested &amp; Reddit Traps</button>
+    <button type="button" role="tab" data-tab="shortcuts" aria-selected="false">Shortcuts &amp; Order Bundles</button>
+    <button type="button" role="tab" data-tab="logics" aria-selected="false">CCS Logics &amp; Sequences</button>
+    <button type="button" role="tab" data-tab="blueprint" aria-selected="false">6-Min Scratch Sheet</button>
+  </nav>
+
+  <!-- TAB 1: INTERACTIVE MINDMAPS -->
+  <section id="panel-mindmaps">
+    <div class="card-top">
+      <div>
+        <h2>Interactive CCS Decision Mindmaps</h2>
+        <p class="hint">Pick a mindmap below, then click any node to inspect the exact Primum orders, critical sequence rule, and fatal traps.</p>
+      </div>
+      <div class="chips" id="mm-picker" role="group" aria-label="Choose mindmap"></div>
+    </div>
+
+    <div class="mm-shell">
+      <div class="mm-head">
+        <div>
+          <h3 id="mm-title">Master CCS Execution Flow</h3>
+          <p class="hint" id="mm-sub">Click any colored node on the diagram to view high-yield actions and clinical logic.</p>
+        </div>
+        <span class="badge" id="mm-badge">Click nodes to inspect</span>
+      </div>
+      <div class="mm-canvas" id="mm-canvas"></div>
+      <div class="mm-detail" id="mm-detail"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOST TESTED & REDDIT CURVEBALLS -->
+  <section id="panel-tested" hidden>
+    <div class="card-top">
+      <div>
+        <h2>Most Frequently Tested Step 3 CCS Presentations</h2>
+        <p class="hint">Synthesized from Reddit <code>r/Step3</code> test-day write-ups and USMLE Step 3 prep guides (10-min sprints vs. 20-min management cases). Click any matching case to jump straight into the Simulator.</p>
+      </div>
+      <div class="chips" id="tier-filter" role="group" aria-label="Filter high-yield cases by tier"></div>
+    </div>
+    <div class="grid-2" id="tested-grid"></div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h2>Reddit <code>r/Step3</code> Surprise Curveballs, Ethics &amp; Behavioral Gotchas</h2>
+          <p class="hint">The exact non-textbook traps test-takers report losing points on during Day 2 CCS.</p>
+        </div>
+        <span class="badge bad">Must-Know Day 2 Traps</span>
+      </div>
+      <div class="grid-2" id="curveballs-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SHORTCUTS & ORDER BUNDLES -->
+  <section id="panel-shortcuts" hidden>
+    <div class="card">
+      <div class="card-top">
+        <h2>Primum &amp; Simulator Speed Shortcuts</h2>
+        <span class="badge">Save 1–3 min per case</span>
+      </div>
+      <div class="grid-3">
+        <div class="bp-box">
+          <h4>1. Type Short Keywords</h4>
+          <ul>
+            <li>Never type full names — type <code>cbc</code>, <code>bmp</code>, <code>cxr</code>, <code>ekg</code>, <code>o2</code>, <code>spo2</code>, <code>ivf</code>, <code>npo</code>, <code>hcg</code>, <code>lp</code>, <code>abg</code>, <code>ctpa</code>.</li>
+            <li>In this simulator, use <code>↑</code> / <code>↓</code> + <code>Enter</code> to select orders hands-free, or switch to <b>Batch Entry</b> to paste an entire bundle at once.</li>
+          </ul>
+        </div>
+        <div class="bp-box">
+          <h4>2. Dump Mnemonics in Tutorial</h4>
+          <ul>
+            <li>On Day 2, write <b>VOMICAA</b>, <b>CUBE T3</b>, <b>AID LUV</b>, and <b>P-MIST / SASS</b> onto your laminated scratch sheet during the 6-min tutorial (or click <i>Send to Scratchpad</i> below).</li>
+            <li>Skip the rest of the tutorial to bank remaining minutes into your Break Time pool.</li>
+          </ul>
+        </div>
+        <div class="bp-box">
+          <h4>3. Never Miss Free SpO2 / hCG</h4>
+          <ul>
+            <li><b>SpO2 is omitted</b> from initial Primum vitals — order <code>spo2</code> in every acute case.</li>
+            <li><b>Beta-hCG</b> is mandatory in every reproductive-age woman (12–55) before radiation, procedures, or teratogenic drugs.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-top">
+      <div>
+        <h2>One-Click Copy Order Bundles</h2>
+        <p class="hint">Copy directly into the Simulator's <b>Batch Entry</b> box or save to your <b>Primum Scratchpad</b> (synced automatically with the Simulator).</p>
+      </div>
+    </div>
+    <div class="grid-2" id="bundles-grid"></div>
+
+    <div class="card">
+      <div class="card-top">
+        <h2>High-Yield Primum Abbreviation Cheat Sheet</h2>
+        <span class="badge" id="abbr-count">Loading...</span>
+      </div>
+      <div class="search-row">
+        <input type="search" id="abbr-search" placeholder="Search abbreviation, order name, or category (e.g. troponin, ctpa, npo, vaccine, abg)..." aria-label="Search abbreviations">
+      </div>
+      <div class="chips" id="abbr-cats" role="group" aria-label="Filter abbreviations by category"></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Shortcut / Alias</th><th>Exact Order Name</th><th>Category</th><th>Default Route · Time</th></tr></thead>
+          <tbody id="abbr-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CCS LOGICS & SEQUENCES -->
+  <section id="panel-logics" hidden>
+    <h2>10 Golden Primum Logics to Remember</h2>
+    <div class="grid-2" id="rules-grid"></div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h2>Critical Sequence Logics ("Always X Before Y")</h2>
+          <p class="hint">On USMLE Step 3 CCS, ordering the right intervention in the wrong sequence can yield zero credit or trigger a safety penalty.</p>
+        </div>
+        <span class="badge bad">High-Yield Traps</span>
+      </div>
+      <div class="search-row">
+        <input type="search" id="seq-search" placeholder="Filter sequences (e.g. stroke, DKA, meningitis, potassium, thiamine, heparin)..." aria-label="Filter sequence rules">
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Clinical Scenario</th><th>Mandatory First Step</th><th>Before / Never Before</th><th>Why It Matters on CCS</th></tr></thead>
+          <tbody id="seq-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Location, Clock &amp; Disposition Decision Matrix</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Patient Acuity / Setting</th><th>First 60 Seconds</th><th>Physical Exam</th><th>Clock Strategy</th><th>Target Location</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>Crashing / Unstable</b><br><span class="hint">Hypotensive, hypoxic, AMS, seizing, chest trauma</span></td>
+              <td><code>VOMICAA</code> + life-saving intervention (needle decompression, epi, naloxone, dextrose, defibrillation) <b>before</b> full exam/imaging.</td>
+              <td>Focused (2–3 systems: Gen, Chest/Lung, CV or Neuro)</td>
+              <td><b>With next available result</b> or <b>+15–30 min</b>. Never "as needed".</td>
+              <td>ED &rarr; <b>ICU</b> (or direct Office &rarr; ICU)</td>
+            </tr>
+            <tr>
+              <td><b>Acute Stable Inpatient</b><br><span class="hint">Pneumonia, pyelo, diverticulitis, DVT/PE stable, NSTEMI</span></td>
+              <td>Focused H&amp;P &rarr; <code>CUBE T3</code> + targeted diagnostics + IV therapy + <code>AID LUV</code> admission orders.</td>
+              <td>Focused + relevant systems (3–5 systems)</td>
+              <td><b>With next available result</b>, then <b>+2–4 hr</b> to check response &amp; serial labs.</td>
+              <td>ED/Office &rarr; <b>Inpatient Ward</b> &rarr; Home once stable</td>
+            </tr>
+            <tr>
+              <td><b>Inpatient Ward Onset</b><br><span class="hint">HIT, transfusion reaction, post-op leak, delirium</span></td>
+              <td>Open <b>Treatment / Orders</b> immediately! <b>Discontinue</b> offending drug/blood product first, then stabilize &amp; work up.</td>
+              <td>Focused on acute change + Interval History</td>
+              <td><b>With next available result</b> or <b>+30–60 min</b>.</td>
+              <td><b>Inpatient Ward</b> (or escalate to <b>ICU</b> if unstable)</td>
+            </tr>
+            <tr>
+              <td><b>Stable Outpatient (Office)</b><br><span class="hint">RA, hypothyroidism, HTN, asthma maintenance, STI, depression</span></td>
+              <td>Read full history &rarr; <b>Complete PE</b> &rarr; targeted outpatient labs/imaging &rarr; start oral therapy + counseling.</td>
+              <td><b>Complete PE</b> (include Breast, Rectal, Pelvic when relevant)</td>
+              <td><b>In 3–14 days</b> or <b>On Day X</b> or <b>Call/See me as needed</b> to review outpatient results.</td>
+              <td><b>Office</b> &rarr; <b>Home</b> with scheduled follow-up</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 6-MINUTE TUTORIAL SCRATCH SHEET -->
+  <section id="panel-blueprint" hidden>
+    <div class="card-top">
+      <div>
+        <h2>Day 2 6-Minute Tutorial Scratch-Sheet Blueprint</h2>
+        <p class="hint">Write this 4-quadrant template on your Prometric laminated noteboard during the 6-minute CCS tutorial (or send it straight into this simulator's Scratchpad).</p>
+      </div>
+      <div class="row no-print">
+        <button type="button" class="act main" id="send-full-scratch">Send Full Blueprint to Simulator Scratchpad</button>
+        <button type="button" class="act" id="print-bp">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="blueprint">
+      <div class="card-top">
+        <h3>Prometric Laminated Sheet · 4-Quadrant CCS Cheat Layout</h3>
+        <span class="badge good">Write in &lt; 3 min · Bank remaining tutorial time to Break</span>
+      </div>
+      <div class="grid-2">
+        <div class="bp-box">
+          <h4>Q1 · Unstable Stabilization (VOMICAA)</h4>
+          <ul>
+            <li><b>V</b> — Vital signs q15–30m (always recheck!)</li>
+            <li><b>O</b> — Oxygen + <b>Pulse oximetry</b> (SpO2 is hidden!)</li>
+            <li><b>M</b> — Emergency Meds (epi, aspirin, naloxone, D50, lorazepam, Ca gluconate)</li>
+            <li><b>I</b> — IV access (2 large-bore) + IV fluids (NS/LR)</li>
+            <li><b>C</b> — Cardiac monitor / telemetry</li>
+            <li><b>A</b> — AccuCheck (fingerstick glucose)</li>
+            <li><b>A</b> — ABG / Analgesia / Antipyretics</li>
+          </ul>
+        </div>
+        <div class="bp-box">
+          <h4>Q2 · Baseline Workup (CUBE T3)</h4>
+          <ul>
+            <li><b>C</b> — CBC, CMP/BMP, Chest X-ray, Coags (PT/INR, aPTT)</li>
+            <li><b>U</b> — Urinalysis (+ urine culture if febrile/urinary)</li>
+            <li><b>B</b> — <b>Beta-hCG</b> (ALL reproductive-age women!)</li>
+            <li><b>E</b> — ECG, 12-lead</li>
+            <li><b>T3</b> — Troponin, TSH, Toxicology screen (+ Blood cultures / Lactate if febrile)</li>
+          </ul>
+        </div>
+        <div class="bp-box">
+          <h4>Q3 · Admission (AID LUV) &amp; Pre-Op (TPN A CSF)</h4>
+          <ul>
+            <li><b>AID LUV Tubes:</b> Activity, IV fluids/Isolation, Diet (NPO), LMWH DVT ppx, Urine output/I&amp;O, Vitals + serial labs, Tubes (Foley/NG)</li>
+            <li><b>TPN A CSF (Pre-Op):</b> <b>T</b>ype &amp; Screen, <b>P</b>T/INR/aPTT, <b>N</b>PO, <b>A</b>ntibiotic (cefazolin), <b>C</b>onsent, <b>S</b>urgery consult/name, <b>F</b>luids</li>
+          </ul>
+        </div>
+        <div class="bp-box">
+          <h4>Q4 · Final 2-Min Wrap-Up (SMURF + P-MIST + SASS)</h4>
+          <ul>
+            <li><b>SMURF:</b> <b>S</b>chedule follow-up, <b>M</b>ed reconciliation, <b>U</b>pdated preventive care, <b>R</b>eferrals, <b>F</b>uture labs</li>
+            <li><b>P-MIST Vaccines:</b> Pneumococcal, Meningococcal, Influenza, Shingles (RZV ≥50), Tdap</li>
+            <li><b>Screenings:</b> Mammogram (40–74), Pap/HPV (21–65), Colonoscopy (45–75), Lipids, HbA1c, HIV/HepC, DEXA (≥65 F), AAA US (65–75 M smoker)</li>
+            <li><b>SASS Counseling:</b> Smoking cessation, Alcohol moderation, Safe sex/contraception, Seatbelt/safety + Medication adherence</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bp-box">
+        <h4>Bottom Strip · Quick Reminder Checklist Before Advancing Any Clock</h4>
+        <ul>
+          <li>Did I check <b>Treatment / Orders</b> for active offending meds to discontinue? Did I order <b>Pulse oximetry</b>?</li>
+          <li>Did I order a <b>focused PE</b> (unstable) or <b>complete PE</b> (office)? Did I get <b>Beta-hCG</b> if female?</li>
+          <li>Is the patient in the <b>right location</b> (Office / ED / Ward / ICU / Home) and did I pick the <b>safe clock jump</b>?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>Step 3 CCS Preparation Hub · Syncs theme and Scratchpad directly with the <a href="index.html">Simulator</a> and <a href="casebook.html">Casebook</a>.</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+// Unified theme toggle (shared with index.html & casebook.html)
+const THEMES = ["auto", "light", "dark"];
+let theme = localStorage.getItem("ccs-theme") || "auto";
+function applyTheme() {
+  if (theme === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", theme);
+  $("theme-btn").textContent = "Theme: " + theme[0].toUpperCase() + theme.slice(1);
+  try { localStorage.setItem("ccs-theme", theme); } catch (e) {}
+}
+applyTheme();
+$("theme-btn").onclick = () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]; applyTheme(); };
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+function copyText(txt, label) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast("Copied " + label + " to clipboard")).catch(() => showToast("Copy failed—select text manually"));
+  } else {
+    showToast("Clipboard unavailable in this context");
+  }
+}
+function sendToScratchpad(txt, label, replace) {
+  try {
+    const prev = localStorage.getItem("ccs-scratchpad") || "";
+    const next = replace || !prev.trim() ? txt : prev.trimEnd() + "\n\n" + txt;
+    localStorage.setItem("ccs-scratchpad", next);
+    showToast("Saved " + label + " to Simulator Scratchpad!");
+  } catch (e) { showToast("Could not access localStorage"); }
+}
+
+// Sub-tab switching
+const TABS = ["mindmaps", "tested", "shortcuts", "logics", "blueprint"];
+function openTab(t) {
+  if (!TABS.includes(t)) t = "mindmaps";
+  TABS.forEach(k => {
+    $("panel-" + k).hidden = k !== t;
+    const btn = document.querySelector('.subtabs button[data-tab="' + k + '"]');
+    if (btn) btn.setAttribute("aria-selected", String(k === t));
+  });
+  try { history.replaceState(null, "", "#" + t); } catch (e) {}
+}
+document.querySelector(".subtabs").onclick = e => {
+  const b = e.target.closest("button[data-tab]");
+  if (b) openTab(b.dataset.tab);
+};
+if (location.hash) {
+  const h = location.hash.slice(1);
+  if (TABS.includes(h)) openTab(h);
+}
+
+// =========================================================================
+// 1. INTERACTIVE MINDMAPS DATA & SVG RENDERER
+// =========================================================================
+const MINDMAPS = [
+  {
+    id: "master",
+    name: "Master CCS Workflow",
+    title: "Master CCS Case Execution Mindmap",
+    sub: "End-to-end decision tree for every 10-minute and 20-minute Primum CCS case.",
+    center: {
+      id: "root", title: "CCS Case Opens", sub: "Read Intro + Vitals + Location",
+      detail: "Note age, sex, location (Office / ED / Ward), and stability immediately. Remember: initial vitals omit SpO2! Scan for red flags (BP < 90, HR > 120, RR > 24, fever, altered mental status) and check Treatment / Orders for pre-existing offending meds on ward cases.",
+      orders: "Check Treatment / Orders first on Ward cases · Note allergies & age/sex"
+    },
+    branches: [
+      {
+        side: "left", tone: "bad",
+        id: "unstable", title: "Unstable / Crashing", sub: "ABCs BEFORE Diagnosis",
+        detail: "Never order a complete physical exam or send an unstable patient to CT before stabilization. Place VOMICAA + immediate life-saving intervention first (needle decompression, epinephrine, naloxone, D50, lorazepam, defibrillation).",
+        orders: "o2, spo2, iv, monitor, fsbg, vitals q15m (+ emergent med/procedure)",
+        children: [
+          {
+            id: "u-pe", title: "Focused PE (2–3 sys)", sub: "Gen + Chest/Lung + CV / Neuro",
+            detail: "Limit exam to 2–3 relevant organ systems (costs 4–6 simulated min) so you don't waste precious minutes while the patient deteriorates.",
+            orders: "General appearance + Chest/Lung + CV (or Neuro/Abdomen)"
+          },
+          {
+            id: "u-clk", title: "Clock: Next Result", sub: "Or +15–30 min jumps",
+            detail: "Always use 'With next available result' or short 15–30 minute jumps in ED/ICU. Never use 'Call/See me as needed' on an unstable patient.",
+            orders: "With next available result · Escalate to ICU directly if unstable"
+          }
+        ]
+      },
+      {
+        side: "left", tone: "good",
+        id: "stable", title: "Stable / Outpatient", sub: "Thorough Workup",
+        detail: "When vitals are reassuring in the Office or stable ED, perform a broader/complete PE, order baseline + targeted diagnostic panels, and start evidence-based oral/outpatient therapy.",
+        orders: "Complete PE · CUBE T3 + targeted labs · Oral therapy",
+        children: [
+          {
+            id: "s-pe", title: "Complete Physical Exam", sub: "Include Breast/Rectal/Pelvic if relevant",
+            detail: "Outpatient cases reward thorough physical exams. Always check Breast, Rectal, or Genitalia/Pelvic when prompted by age, sex, GI bleeding, or lower abdominal/GU symptoms.",
+            orders: "Complete PE (all relevant systems)"
+          },
+          {
+            id: "s-clk", title: "Clock: Days / Weeks", sub: "Schedule return visit",
+            detail: "After ordering outpatient labs and prescriptions, move the patient Home with a follow-up appointment or advance by 3–14 days ('In...' or 'On Day...') to review results and symptom resolution.",
+            orders: "Change Location -> Home + Follow-up 1–2 weeks"
+          }
+        ]
+      },
+      {
+        side: "right", tone: "blue",
+        id: "manage", title: "Orders & Reassessment", sub: "Confirm Route/Freq & Track Trend",
+        detail: "Confirm route (IV vs PO matters in emergencies!), frequency (continuous vs one-time), and Reason for Consultation. Check Lab Reports, Imaging, Other Tests, and Vital Signs after every clock advance.",
+        orders: "Confirm Route + Freq · Reason for Consult · Discontinue offending meds",
+        children: [
+          {
+            id: "m-ward", title: "Admit: AID LUV Tubes", sub: "Ward vs ICU Disposition",
+            detail: "Match acuity to location: ICU for vasopressors, intubation, DKA insulin drip, unstable GI bleed, stroke tPA; Ward for IV antibiotics, serial labs, stable admissions. You can transfer Office -> ICU directly.",
+            orders: "Activity, IVF/Isolation, Diet (NPO), LMWH DVT ppx, Strict I&O, Vitals"
+          },
+          {
+            id: "m-re", title: "Interval History & Labs", sub: "Close the Clinical Loop",
+            detail: "After starting therapy, order an Interval History / focused re-exam and serial monitoring labs (e.g., BMP q2h in DKA, troponin q4h in ACS, Hgb q6h in GI bleed) to confirm stabilization.",
+            orders: "Interval history · Repeat key exam · Serial labs"
+          }
+        ]
+      },
+      {
+        side: "right", tone: "purple",
+        id: "wrap", title: "Final 2-Min Wrap-Up", sub: "Free Points + Break Rollover",
+        detail: "Stabilized cases often jump early into the 2-minute wrap-up screen (a good sign, and unused time banks to your Break pool!). PE, Clock, and Location are locked—spend every second entering preventive care and follow-up.",
+        orders: "P-MIST Vaccines · Age/Sex Screenings · SASS Counseling · Follow-up",
+        children: [
+          {
+            id: "w-prev", title: "P-MIST & Screenings", sub: "Vaccines + USPSTF",
+            detail: "Order age/risk-appropriate vaccines (Flu, Pneumococcal, Tdap, Shingles, Meningococcal) and screenings (Mammogram, Pap, Colonoscopy, Lipids, HbA1c, HIV, DEXA).",
+            orders: "Influenza vaccine, Pneumococcal vaccine, Tdap, Lipid panel, HbA1c"
+          },
+          {
+            id: "w-couns", title: "SASS & Follow-Up", sub: "Don't waste time on housekeeping",
+            detail: "Add Smoking cessation, Alcohol moderation, Safe sex/contraception, Seatbelt/safety, medication adherence, and clinic follow-up. Don't burn your 2 minutes canceling routine inpatient drips.",
+            orders: "Smoking cessation counseling, Patient education, Follow-up appointment"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "cardiopulm",
+    name: "Chest Pain & Dyspnea",
+    title: "Acute Chest Pain & Dyspnea Mindmap",
+    sub: "Rapidly separate the 6 lethal cardiopulmonary emergencies in the first 2 minutes.",
+    center: {
+      id: "cp-root", title: "Chest Pain / Dyspnea", sub: "Immediate: O2 + SpO2 + IV + Monitor + ECG",
+      detail: "Every acute cardiopulmonary presentation starts with pulse oximetry, supplemental oxygen (target 88–92% in COPD), IV access, continuous telemetry, and a STAT 12-lead ECG within minutes.",
+      orders: "spo2, o2, iv, monitor, ekg, cxr, cbc, bmp, troponin"
+    },
+    branches: [
+      {
+        side: "left", tone: "bad",
+        id: "cp-acs", title: "STEMI / NSTEMI", sub: "MONA-B + Reperfusion",
+        detail: "ST elevation -> immediate aspirin, P2Y12 inhibitor, IV heparin, high-intensity statin, Cardiology consult + emergent PCI (<90 min). Avoid nitroglycerin in RV infarct (inferior STEMI + hypotension) or PDE-5 inhibitor use.",
+        orders: "Aspirin, Clopidogrel/Ticagrelor, Heparin IV, Atorvastatin, Cardiology consult, PCI",
+        children: [
+          {
+            id: "cp-dis", title: "Aortic Dissection", sub: "Tearing pain + BP differential",
+            detail: "Control HR (<60) and BP (<120) FIRST with IV esmolol/labetalol BEFORE vasodilators! CTA chest (or TEE if unstable) + STAT Cardiothoracic surgery consult. NEVER give heparin or tPA!",
+            orders: "Esmolol/Labetalol IV -> CTA chest -> CT surgery consult · NO anticoagulation"
+          }
+        ]
+      },
+      {
+        side: "left", tone: "warn",
+        id: "cp-ptx", title: "Tension Pneumothorax", sub: "Absent breath sounds + Shock",
+        detail: "Clinical diagnosis! Order needle thoracostomy IMMEDIATELY before any chest X-ray or CT, followed by chest tube placement and post-procedure CXR.",
+        orders: "Needle thoracostomy -> Oxygen -> Chest tube -> CXR (post-decompression)",
+        children: [
+          {
+            id: "cp-tamp", title: "Cardiac Tamponade", sub: "Beck triad + Electrical alternans",
+            detail: "Immediate bedside echocardiogram + IV fluids (preload support) + emergent pericardiocentesis. Avoid diuretics and vasodilators which crash preload.",
+            orders: "IV fluids, Bedside echo, Emergent pericardiocentesis, Cardiology/CT surgery"
+          }
+        ]
+      },
+      {
+        side: "right", tone: "blue",
+        id: "cp-pe", title: "Pulmonary Embolism", sub: "Tachycardia + Hypoxia + Clear CXR",
+        detail: "High probability -> start IV heparin/enoxaparin BEFORE CTPA! If massive PE (hypotension/shock) -> systemic thrombolysis (alteplase) + ICU. If pregnant/renal failure -> V/Q scan or bilateral leg Doppler.",
+        orders: "O2, SpO2, Heparin IV (empiric if high risk), CTPA, ICU if unstable",
+        children: [
+          {
+            id: "cp-chf", title: "Acute Decomp. CHF", sub: "Crackles + JVD + Edema",
+            detail: "Upright positioning, O2 / BiPAP if severe hypoxia, IV furosemide, IV nitroglycerin (if hypertensive), strict I&O, daily weights, BNP, Echo. Avoid beta-blocker initiation during acute shock.",
+            orders: "Furosemide IV, O2/BiPAP, Nitroglycerin IV, BNP, Echo, Strict I&O"
+          }
+        ]
+      },
+      {
+        side: "right", tone: "good",
+        id: "cp-air", title: "Asthma / COPD Exacerb.", sub: "Wheezing + Prolonged Expiration",
+        detail: "Albuterol + ipratropium nebulizers, systemic corticosteroids (methylprednisolone IV or prednisone PO), ABG if severe/drowsy. In COPD: controlled O2 (SpO2 88–92%), azithromycin/doxycycline if purulent sputum, BiPAP for hypercapnia.",
+        orders: "Albuterol + Ipratropium neb, Steroids, MgSO4 IV (severe asthma), BiPAP (COPD)",
+        children: [
+          {
+            id: "cp-pna", title: "Severe Pneumonia", sub: "Fever + Productive Cough + Infiltrate",
+            detail: "Blood cultures + sputum culture + CXR + broad-spectrum empiric IV antibiotics (ceftriaxone + azithromycin, or vancomycin + pip-tazo if ICU/MRSA/Pseudomonas risk). Add pneumococcal & flu vaccines in 2-min wrap-up!",
+            orders: "CXR, Blood cultures, Ceftriaxone + Azithromycin, O2, Pneumococcal vaccine"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "neuroshock",
+    name: "Neuro, AMS & Shock",
+    title: "Altered Mental Status, Neuro & Shock Mindmap",
+    sub: "Never miss reversible coma causes, stroke time windows, meningitis sequences, or shock types.",
+    center: {
+      id: "ns-root", title: "AMS / Neuro / Shock", sub: "ABCs + Fingerstick Glucose + SpO2 + Tox",
+      detail: "Every altered or hypotensive patient gets immediate airway assessment, pulse oximetry, IV access, cardiac monitor, and STAT fingerstick glucose (treat hypoglycemia immediately with IV dextrose; give thiamine FIRST if alcoholic/malnourished).",
+      orders: "spo2, o2, iv, monitor, fsbg, abg, lactate, cbc, bmp, tox screen"
+    },
+    branches: [
+      {
+        side: "left", tone: "bad",
+        id: "ns-stroke", title: "Acute Stroke / ICH / SAH", sub: "STAT Non-Contrast CT Head FIRST",
+        detail: "Non-contrast CT head immediately to rule out hemorrhage! Ischemic stroke within 4.5h (no bleed, BP < 185/110) -> IV alteplase/tenecteplase + CTA for thrombectomy. Never lower BP aggressively unless >220/120 (or >185/110 pre-tPA). SAH: CT -> LP if negative -> nimodipine + neurosurgery.",
+        orders: "Non-contrast CT head -> tPA (if eligible) / Neurosurgery + Nimodipine (SAH)",
+        children: [
+          {
+            id: "ns-seiz", title: "Status Epilepticus", sub: "Seizing > 5 min",
+            detail: "Airway/O2 + fingerstick glucose + IV lorazepam first-line -> IV fosphenytoin, levetiracetam, or valproate second-line -> propofol/midazolam + intubation in ICU if refractory.",
+            orders: "O2, FSBG, Lorazepam IV -> Levetiracetam/Fosphenytoin IV -> EEG/CT head"
+          }
+        ]
+      },
+      {
+        side: "left", tone: "purple",
+        id: "ns-men", title: "Bacterial Meningitis", sub: "Fever + Headache + Neck Stiffness",
+        detail: "Blood cultures + IV dexamethasone BEFORE/WITH vancomycin + ceftriaxone (+ ampicillin if age >50 or immunocompromised, + acyclovir if HSV encephalitis possible). CT head before LP ONLY if focal deficit, papilledema, seizure, AMS, or immunocompromised—never delay antibiotics for CT/LP!",
+        orders: "Blood cultures -> Dexamethasone + Vancomycin + Ceftriaxone IV -> LP (+ droplet isolation)",
+        children: [
+          {
+            id: "ns-tox", title: "Toxidromes / Overdose", sub: "Opioid · Acetaminophen · TCA · NMS",
+            detail: "Opioid (miosis, RR <8) -> Naloxone IV/IN. Acetaminophen -> 4h level + N-acetylcysteine. TCA (QRS >100 ms) -> IV sodium bicarbonate. NMS/Serotonin -> STOP offending drug + cooling + benzos/dantrolene/cyproheptadine.",
+            orders: "Antidote + ECG + Tox screen + Stop offending drug + Psychiatry consult (if intentional)"
+          }
+        ]
+      },
+      {
+        side: "right", tone: "warn",
+        id: "ns-dka", title: "DKA / HHS / Electrolytes", sub: "Fluids + K+ Check BEFORE Insulin",
+        detail: "Aggressive IV normal saline first! Check serum potassium BEFORE starting IV regular insulin drip (hold insulin & replete K+ if K < 3.3). Add dextrose when glucose < 250. Monitor BMP q2h, glucose q1h, ICU. In severe hyperkalemia + ECG changes -> IV calcium gluconate FIRST.",
+        orders: "NS bolus -> Check K+ -> Regular insulin IV drip -> BMP q2h, FSBG q1h, ICU",
+        children: [
+          {
+            id: "ns-anaph", title: "Anaphylaxis", sub: "Hypotension + Urticaria/Stridor",
+            detail: "IM epinephrine (anterolateral thigh) IMMEDIATELY—never delay for antihistamines or steroids! Add O2, IV fluids, albuterol, diphenhydramine, famotidine, steroids, and prescribe EpiPen + allergy follow-up at discharge.",
+            orders: "Epinephrine IM STAT -> O2 + NS bolus -> H1/H2 blockers + Steroids -> EpiPen"
+          }
+        ]
+      },
+      {
+        side: "right", tone: "blue",
+        id: "ns-sepsis", title: "Sepsis / Septic Shock", sub: "Hour-1 Bundle",
+        detail: "Lactate + 2 sets blood cultures -> broad-spectrum IV antibiotics (within 1h) + 30 mL/kg crystalloid bolus -> norepinephrine IV if MAP < 65 despite fluids + source control (drain abscess, remove infected line, surgery consult).",
+        orders: "Lactate, Blood cultures x2, Broad-spectrum IV abx, NS/LR 30 mL/kg, Norepinephrine, ICU",
+        children: [
+          {
+            id: "ns-endo", title: "Adrenal Crisis / Thyroid Storm", sub: "Refractory Shock or Hyperthermia",
+            detail: "Adrenal crisis (refractory hypotension, hyperkalemia, hyponatremia) -> draw cortisol/ACTH + immediate IV hydrocortisone + NS/D5NS. Thyroid storm -> PTU/methimazole + propranolol + hydrocortisone + potassium iodide (1h AFTER thionamide!).",
+            orders: "Hydrocortisone IV (adrenal) · PTU -> Iodine + Propranolol + Hydrocortisone (storm)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "abdobgyn",
+    name: "Abdomen & OB/GYN",
+    title: "Acute Abdomen & OB/GYN Emergencies Mindmap",
+    sub: "Always rule out pregnancy first, keep surgical abdomens NPO, and call surgery/OB early.",
+    center: {
+      id: "ab-root", title: "Acute Abdomen / Pelvic", sub: "Beta-hCG (Females) + NPO + IV Fluids",
+      detail: "In every female of reproductive age, order urine/serum Beta-hCG IMMEDIATELY. For any potential surgical abdomen: NPO, IV access + fluids, CBC, CMP, lipase, lactate, type & crossmatch, and pain control (opioids do not mask exam).",
+      orders: "hcg, npo, iv, ivf, cbc, cmp, lipase, ua, lactate"
+    },
+    branches: [
+      {
+        side: "left", tone: "bad",
+        id: "ab-ect", title: "Ectopic Pregnancy", sub: "Positive hCG + Pain/Bleeding",
+        detail: "Order Rh type/T&C + transvaginal ultrasound + OB/GYN consult. Unstable/ruptured -> 2 large-bore IVs, PRBCs, emergent laparoscopy. Stable unruptured (<3.5 cm, no fetal cardiac activity) -> IM methotrexate (check LFT/Cr first!). Give RhoGAM if Rh-negative.",
+        orders: "Beta-hCG, Transvaginal US, Type & Screen/Rh, OB consult, Methotrexate or Surgery",
+        children: [
+          {
+            id: "ab-ecl", title: "Preeclampsia / Eclampsia", sub: "Pregnant >20w + HTN / Seizure",
+            detail: "IV magnesium sulfate (seizure prophylaxis/treatment) + IV labetalol or hydralazine (if BP ≥ 160/110) + fetal heart monitoring + CBC/CMP/LDH/uric acid + OB consult for delivery (only definitive cure!).",
+            orders: "Magnesium sulfate IV, Labetalol/Hydralazine IV, Fetal monitoring, OB consult"
+          }
+        ]
+      },
+      {
+        side: "left", tone: "warn",
+        id: "ab-surg", title: "Perforation / Appendicitis", sub: "Rebound / Guarding / Free Air",
+        detail: "Upright CXR or CT abdomen/pelvis (once stable), NPO, IV fluids, broad-spectrum IV antibiotics (pip-tazo or ceftriaxone + metronidazole), and General Surgery consult. Never give laxatives or feed a surgical abdomen.",
+        orders: "NPO, IV fluids, Broad-spectrum IV abx, CT abdomen/pelvis, General surgery consult",
+        children: [
+          {
+            id: "ab-tors", title: "Ovarian / Testicular Torsion", sub: "Sudden Severe Unilateral Pain",
+            detail: "Testicular torsion: STAT urology consult for surgical detorsion—do NOT delay surgery for ultrasound if clinical suspicion is high! Ovarian torsion: pelvic Doppler US + STAT OB/GYN laparoscopy.",
+            orders: "NPO, Analgesia, Doppler US (don't delay surgery), STAT Urology / OB-GYN consult"
+          }
+        ]
+      },
+      {
+        side: "right", tone: "blue",
+        id: "ab-gib", title: "Upper / Lower GI Bleed", sub: "Resuscitate BEFORE Endoscopy",
+        detail: "2 large-bore IVs, NS/LR, Type & Crossmatch, transfuse PRBCs if Hgb < 7 (or unstable), NPO, IV PPI (pantoprazole) + IV octreotide & ceftriaxone if variceal/cirrhotic -> GI consult for EGD (within 12–24h once resuscitated). Stop NSAIDs/anticoagulants!",
+        orders: "2 large-bore IVs, T&C, PRBCs, NPO, Pantoprazole IV, GI consult + EGD",
+        children: [
+          {
+            id: "ab-bili", title: "Cholangitis / Pancreatitis", sub: "RUQ/Epigastric Pain + Fever/Lipase",
+            detail: "Ascending cholangitis (Charcot/Reynolds): NPO, IVF, blood cultures, pip-tazo, RUQ US, GI consult for urgent ERCP. Acute pancreatitis: aggressive LR fluids, NPO initially, IV analgesia, RUQ US (gallstones), NO prophylactic antibiotics unless infected necrosis.",
+            orders: "NPO, LR IV fluids, RUQ US, Pip-tazo + ERCP (cholangitis) · NO abx in sterile pancreatitis"
+          }
+        ]
+      },
+      {
+        side: "right", tone: "good",
+        id: "ab-pid", title: "PID / STIs / Postpartum", sub: "Cervical Motion Tenderness / Bleeding",
+        detail: "PID: pregnancy test + NAAT gonorrhea/chlamydia + HIV/syphilis -> ceftriaxone IM + doxycycline + metronidazole (admit for IV cefoxitin + doxycycline if pregnant, severe, or tubo-ovarian abscess) + partner treatment + safe sex counseling.",
+        orders: "Beta-hCG, GC/Chlamydia NAAT, HIV/RPR, Ceftriaxone + Doxycycline + Metronidazole, Safe sex",
+        children: [
+          {
+            id: "ab-pph", title: "Postpartum Hemorrhage", sub: "Boggy Uterus + Heavy Bleeding",
+            detail: "Uterine fundal massage + 2 large-bore IVs + T&C/PRBCs + IV oxytocin first-line -> methylergonovine (avoid in HTN!), carboprost (avoid in asthma!), misoprostol, TXA + OB consult.",
+            orders: "Fundal massage, Oxytocin IV, 2 large-bore IVs, T&C, PRBCs, OB consult"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "outpatient",
+    name: "Office & 2-Min Wrap-Up",
+    title: "Outpatient Office & Preventive Care Mindmap",
+    sub: "How to earn full credit on 20-minute Office cases and every case's final 2-minute screen.",
+    center: {
+      id: "op-root", title: "Office Visit / Discharge", sub: "Complete PE + Chronic Care + Follow-Up",
+      detail: "Office cases test longitudinal thinking: take a complete exam, avoid over-ordering inpatient/emergent tests when unnecessary, start first-line chronic therapy, advance days/weeks to confirm improvement, and close with preventive care.",
+      orders: "Complete PE · Targeted outpatient labs · Oral therapy · Home + Follow-up"
+    },
+    branches: [
+      {
+        side: "left", tone: "good",
+        id: "op-pe", title: "Complete Physical Exam", sub: "Include Sensitive Exams When Indicated",
+        detail: "Unlike ED emergencies, stable Office patients should receive a broad/complete PE. Include Breast, Rectal, or Genitalia/Pelvic whenever relevant to chief complaint or preventive visit.",
+        orders: "General, Skin, HEENT, Chest, CV, Abdomen, Extremities, Neuro (+ Breast/Rectal/Pelvic)"
+      },
+      {
+        side: "left", tone: "blue",
+        id: "op-clk", title: "Longitudinal Clock Flow", sub: "Send Home -> Advance 1–4 Weeks",
+        detail: "Order outpatient labs/imaging and prescriptions, then send the patient Home with a follow-up visit (or advance 1–4 weeks) so labs return and you can titrate therapy or review biopsy/culture results.",
+        orders: "Order labs + Rx -> Advance In 1–2 weeks -> Review results & adjust Rx"
+      },
+      {
+        side: "right", tone: "purple",
+        id: "op-vax", title: "P-MIST Vaccines", sub: "2-Minute Free Points",
+        detail: "Check age & comorbidities: Annual Influenza (all ≥6m), Pneumococcal (≥50 or chronic lung/heart/DM/asplenia), Tdap (q10y & every pregnancy), Shingles/RZV (≥50), Meningococcal (college/asplenia), HPV (≤26), Hep B (adults).",
+        orders: "Influenza vaccine, Pneumococcal vaccine, Tdap, Shingles vaccine"
+      },
+      {
+        side: "right", tone: "warn",
+        id: "op-scr", title: "Screenings & SASS", sub: "USPSTF + Counseling",
+        detail: "Screenings: Mammogram (40–74), Pap/HPV (21–65), Colonoscopy (45–75), LDCT lung (50–80, 20 pk-yr smoker), DEXA (≥65 F), AAA US (65–75 M ever-smoker), HIV/HepC, Lipids/HbA1c. Counseling: Smoking, Alcohol, Safe sex, Seatbelt, diet/exercise, med adherence.",
+        orders: "Smoking cessation, Alcohol counseling, Safe sex, Seatbelt, USPSTF screening, Follow-up"
+      }
+    ]
+  },
+  {
+    id: "pedsethics",
+    name: "Peds, Ethics & Curveballs",
+    title: "Pediatrics, Ethics & Reddit Day 2 Curveballs Mindmap",
+    sub: "High-yield pediatric emergencies plus the exact behavioral/ethical traps frequently reported on r/Step3.",
+    center: {
+      id: "pe-root", title: "Peds & Ethics Cases", sub: "Safety First · Weight-Based · Legal Duties",
+      detail: "Pediatric and ethics CCS cases test whether you protect vulnerable patients (children, elders, suicidal patients), respect competent adult autonomy (domestic violence, non-emergent refusals), and act fast on pediatric airway/sepsis emergencies.",
+      orders: "Stabilize first · Social Work / CPS when mandated · Safety plan · Never delay life-saving care"
+    },
+    branches: [
+      {
+        side: "left", tone: "bad",
+        id: "pe-nat", title: "Child Abuse (NAT)", sub: "Inconsistent Story / Fractures / Bruises",
+        detail: "Admit child for safety! Order skeletal survey (<2 yrs), CT head without contrast, Ophthalmology consult (retinal hemorrhages), coagulation studies (rule out bleeding disorder), Social Work consult, and MANDATORY CPS report. Do not tip off defensive parents if flight/retaliation risk.",
+        orders: "Admit to Ward, Skeletal survey, CT head, Ophthalmology, PT/INR/aPTT, Social Work, CPS report",
+        children: [
+          {
+            id: "pe-dv", title: "Domestic Violence (IPV)", sub: "Competent Adult Autonomy",
+            detail: "Ensure privacy (abuser out of room), treat injuries, order Domestic Violence Counseling, Social Work consult, and a Safety Plan. Unlike child/elder abuse, do NOT force a police report against a competent adult's wishes.",
+            orders: "Treat injuries, Social Work consult, Domestic violence counseling, Safety plan"
+          }
+        ]
+      },
+      {
+        side: "left", tone: "warn",
+        id: "pe-air", title: "Pediatric Airway / Fever", sub: "Croup · Foreign Body · Febrile Infant",
+        detail: "Croup (barking cough/stridor): PO/IM dexamethasone + nebulized racemic epinephrine if stridor at rest. Foreign body: rigid bronchoscopy. Febrile neonate (<28d): FULL sepsis workup (blood/urine/CSF cultures) + IV ampicillin + gentamicin/cefotaxime + admit!",
+        orders: "Dexamethasone + Racemic epi (croup) · Full sepsis workup + Amp/Gent (neonate)",
+        children: [
+          {
+            id: "pe-abd", title: "Intussusception / Kawasaki", sub: "Currant-Jelly Stool · 5d Fever",
+            detail: "Intussusception: abdominal ultrasound (target sign) -> air/saline contrast enema + Surgery standby. Kawasaki (≥5d fever + CRASH): Echo (coronary aneurysm) + IVIG + high-dose aspirin immediately!",
+            orders: "Abdominal US + Air enema (intussusception) · Echo + IVIG + Aspirin (Kawasaki)"
+          }
+        ]
+      },
+      {
+        side: "right", tone: "purple",
+        id: "pe-psych", title: "Suicidal Ideation Triage", sub: "Inpatient vs Outpatient Trap",
+        detail: "Active SI with plan/intent/means -> Admit to Inpatient Psychiatry, suicide precautions (1:1 sitter, remove sharp objects), tox screen, Psychiatry consult. Stable passive MDD without plan -> Outpatient SSRI + psychotherapy + 2-week safety follow-up (avoid unnecessary admission).",
+        orders: "Suicide precautions + Psych consult + Tox screen (high risk) · SSRI + 2w f/u (low risk)",
+        children: [
+          {
+            id: "pe-ref", title: "Parental / Religious Refusal", sub: "Life-Saving Override vs Autonomy",
+            detail: "Respect competent adult refusals and non-emergent parental vaccine hesitancy (document discussion + educate without bullying). OVERRIDE parental refusal when a child faces imminent death or permanent disability (e.g., emergency blood transfusion).",
+            orders: "Patient/parent education + Document discussion · Override ONLY for life-saving pediatric care"
+          }
+        ]
+      },
+      {
+        side: "right", tone: "blue",
+        id: "pe-ward", title: "Pre-Op & Ward Traps", sub: "TPN A CSF · Stop Offending Meds",
+        detail: "Before any OR procedure, use TPN A CSF (Type & Screen, PT/INR, NPO, Cefazolin, Consent, Surgery consult, Fluids). On Inpatient Ward onset cases, inspect Treatment / Orders immediately to discontinue heparin (HIT), blood (transfusion rxn), or sedatives (delirium).",
+        orders: "TPN A CSF pre-op · Check Treatment/Orders first on Ward onset cases"
+      }
+    ]
+  }
+];
+
+let activeMmId = MINDMAPS[0].id;
+let selectedNodeId = MINDMAPS[0].center.id;
+
+function toneVars(t) {
+  if (t === "bad") return { fill: "var(--bad-soft)", stroke: "var(--bad)", text: "var(--bad)" };
+  if (t === "good") return { fill: "var(--good-soft)", stroke: "var(--good)", text: "var(--good)" };
+  if (t === "warn") return { fill: "var(--warn-soft)", stroke: "var(--warn)", text: "var(--warn)" };
+  if (t === "purple") return { fill: "var(--purple-soft)", stroke: "var(--purple)", text: "var(--purple)" };
+  if (t === "blue") return { fill: "var(--blue-soft)", stroke: "var(--blue)", text: "var(--blue)" };
+  return { fill: "var(--accent-soft)", stroke: "var(--accent)", text: "var(--accent)" };
+}
+
+function getAllNodes(mm) {
+  const map = {};
+  map[mm.center.id] = Object.assign({ tone: "accent" }, mm.center);
+  mm.branches.forEach(b => {
+    map[b.id] = b;
+    (b.children || []).forEach(ch => { map[ch.id] = Object.assign({ tone: b.tone }, ch); });
+  });
+  return map;
+}
+
+function renderMindmapPicker() {
+  $("mm-picker").innerHTML = MINDMAPS.map(m =>
+    '<button type="button" data-mm="' + m.id + '" aria-pressed="' + (m.id === activeMmId) + '">' + esc(m.name) + '</button>'
+  ).join("");
+}
+
+function renderMindmap() {
+  const mm = MINDMAPS.find(m => m.id === activeMmId) || MINDMAPS[0];
+  const nodeMap = getAllNodes(mm);
+  if (!nodeMap[selectedNodeId]) selectedNodeId = mm.center.id;
+
+  $("mm-title").textContent = mm.title;
+  $("mm-sub").textContent = mm.sub;
+
+  const leftB = mm.branches.filter(b => b.side === "left");
+  const rightB = mm.branches.filter(b => b.side === "right");
+  const hasChildren = mm.branches.some(b => b.children && b.children.length);
+
+  const W = hasChildren ? 1040 : 880;
+  const cx = W / 2;
+  const H = 430;
+  const cy = H / 2;
+
+  const paths = [];
+  const nodes = [];
+
+  function drawBox(x, y, w, h, n, tone, isCenter) {
+    const tv = toneVars(tone);
+    const sel = selectedNodeId === n.id;
+    const fill = isCenter ? "var(--accent)" : tv.fill;
+    const stroke = isCenter ? "var(--accent)" : tv.stroke;
+    const tCol = isCenter ? "var(--bg)" : "var(--ink)";
+    const sCol = isCenter ? "var(--bg)" : tv.text;
+    nodes.push(
+      '<g class="mm-node' + (sel ? ' selected' : '') + '" data-nid="' + esc(n.id) + '">' +
+      '<rect x="' + (x - w / 2) + '" y="' + (y - h / 2) + '" width="' + w + '" height="' + h + '" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (sel ? 3 : 1.7) + '" />' +
+      '<text x="' + x + '" y="' + (y - 4) + '" text-anchor="middle" font-size="' + (isCenter ? 14 : 12.5) + '" font-weight="700" fill="' + tCol + '">' + esc(n.title) + '</text>' +
+      '<text x="' + x + '" y="' + (y + 13) + '" text-anchor="middle" font-size="10.2" font-weight="500" opacity="' + (isCenter ? '0.92' : '0.9') + '" fill="' + sCol + '">' + esc(n.sub) + '</text>' +
+      '</g>'
+    );
+  }
+
+  function curve(x1, y1, x2, y2, tone) {
+    const tv = toneVars(tone);
+    const mx = (x1 + x2) / 2;
+    paths.push('<path d="M ' + x1 + ' ' + y1 + ' C ' + mx + ' ' + y1 + ', ' + mx + ' ' + y2 + ', ' + x2 + ' ' + y2 + '" fill="none" stroke="' + tv.stroke + '" stroke-width="2" stroke-opacity="0.65" />');
+  }
+
+  const cW = 210, cH = 60;
+  const bW = 192, bH = 54;
+  const chW = 186, chH = 50;
+
+  function layoutSide(list, dir) {
+    const count = list.length;
+    const bX = cx + dir * (hasChildren ? 235 : 270);
+    const chX = cx + dir * 425;
+    list.forEach((b, idx) => {
+      const slotH = H / count;
+      const bY = slotH * idx + slotH / 2;
+      curve(cx + dir * (cW / 2), cy, bX - dir * (bW / 2), bY, b.tone);
+      drawBox(bX, bY, bW, bH, b, b.tone, false);
+
+      const kids = b.children || [];
+      if (kids.length === 1) {
+        const k = kids[0];
+        curve(bX + dir * (bW / 2), bY, chX - dir * (chW / 2), bY, b.tone);
+        drawBox(chX, bY, chW, chH, k, b.tone, false);
+      } else if (kids.length > 1) {
+        const span = Math.min(130, slotH - 52);
+        kids.forEach((k, ki) => {
+          const ky = bY - span / 2 + (span / (kids.length - 1)) * ki;
+          curve(bX + dir * (bW / 2), bY, chX - dir * (chW / 2), ky, b.tone);
+          drawBox(chX, ky, chW, chH, k, b.tone, false);
+        });
+      }
+    });
+  }
+
+  layoutSide(leftB, -1);
+  layoutSide(rightB, 1);
+  drawBox(cx, cy, cW, cH, mm.center, "accent", true);
+
+  $("mm-canvas").innerHTML = '<svg class="mm-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(mm.title) + '">' + paths.join("") + nodes.join("") + '</svg>';
+
+  const sel = nodeMap[selectedNodeId];
+  $("mm-detail").innerHTML =
+    '<div class="mm-detail-top"><h4>' + esc(sel.title) + ' <span class="hint">· ' + esc(sel.sub) + '</span></h4>' +
+    '<div class="row"><button type="button" class="act sm" id="mm-copy">Copy Orders</button><button type="button" class="act sm main" id="mm-scratch">Send to Scratchpad</button></div></div>' +
+    '<p>' + esc(sel.detail) + '</p>' +
+    '<p class="hint"><b>High-Yield Orders / Action:</b> <code>' + esc(sel.orders) + '</code></p>';
+
+  $("mm-copy").onclick = () => copyText(sel.orders, sel.title);
+  $("mm-scratch").onclick = () => sendToScratchpad(sel.title + ":\n" + sel.orders, sel.title, false);
+}
+
+$("mm-picker").onclick = e => {
+  const b = e.target.closest("button[data-mm]");
+  if (!b) return;
+  activeMmId = b.dataset.mm;
+  const mm = MINDMAPS.find(m => m.id === activeMmId);
+  selectedNodeId = mm.center.id;
+  renderMindmapPicker();
+  renderMindmap();
+};
+$("mm-canvas").onclick = e => {
+  const g = e.target.closest(".mm-node");
+  if (!g) return;
+  selectedNodeId = g.dataset.nid;
+  renderMindmap();
+};
+
+// =========================================================================
+// 2. ORDER BUNDLES & ABBREVIATION CHEAT SHEET
+// =========================================================================
+const BUNDLES = [
+  {
+    title: "VOMICAA · Unstable / Crashing ED",
+    tone: "crit", badge: "Order First (< 1 min)",
+    desc: "Paste into Batch Entry immediately for hypotensive, hypoxic, seizing, or acutely distressed patients before full exam/imaging.",
+    lines: "spo2\no2\niv\nmonitor\nfsbg\nabg"
+  },
+  {
+    title: "CUBE T3 · Baseline Undifferentiated Workup",
+    tone: "", badge: "Low-Risk Core Panel",
+    desc: "Rapid diagnostic baseline for undifferentiated ED or inpatient admissions (drop beta-hCG only in male or postmenopausal patients).",
+    lines: "cbc\nbmp\ncmp\ncxr\nua\nhcg\nekg\ntroponin\ntsh"
+  },
+  {
+    title: "AID LUV · Inpatient Ward / ICU Admission",
+    tone: "warn", badge: "When Admitting",
+    desc: "Routine nursing & safety bundle whenever transferring a patient from ED/Office to the Inpatient Ward or ICU.",
+    lines: "bed rest\nnpo\nivf\nenoxaparin\nio\nvitals q4h"
+  },
+  {
+    title: "TPN A CSF · Pre-Op / Surgical Checklist",
+    tone: "warn", badge: "Reddit Pre-Op Favorite",
+    desc: "Order alongside a Surgery Consult so the patient is cleared and stabilized for the OR without delays.",
+    lines: "type and crossmatch\npt/inr\nnpo\ncefazolin\nivf\ngeneral surgery consult"
+  },
+  {
+    title: "SMURF + P-MIST + SASS · 2-Minute Wrap-Up",
+    tone: "good", badge: "Final 2 Min Free Points",
+    desc: "Schedule follow-up, Med reconciliation, Updated preventive care (P-MIST), Referrals, Future labs, plus SASS counseling.",
+    lines: "influenza vaccine\npneumococcal vaccine\ntdap\nsmoking cessation\nalcohol counseling\npatient education\nfollow-up"
+  },
+  {
+    title: "Acute Chest Pain / ACS Bundle",
+    tone: "crit", badge: "Cardiology",
+    desc: "Immediate workup & stabilization for suspected STEMI/NSTEMI (hold nitro in RV infarct / PDE-5 use; hold heparin if dissection suspected).",
+    lines: "spo2\no2\niv\nmonitor\nekg\naspirin\ntroponin\ncbc\nbmp\ncxr\npt/inr"
+  },
+  {
+    title: "Sepsis / Fever / Shock Bundle",
+    tone: "crit", badge: "Infectious Disease",
+    desc: "Hour-1 sepsis workup and resuscitation (always draw blood cultures before starting empiric broad-spectrum IV antibiotics).",
+    lines: "spo2\no2\niv\nmonitor\nblood culture\nlactate\ncbc\ncmp\nua\ncxr\nivf"
+  },
+  {
+    title: "Acute Abdomen / GI Bleed Bundle",
+    tone: "warn", badge: "GI / Surgery",
+    desc: "Keep surgical/bleeding abdomens NPO, secure large-bore IV access, check pregnancy in females, and crossmatch blood early.",
+    lines: "npo\nlarge-bore iv\nivf\ncbc\ncmp\nlipase\npt/inr\ntype and crossmatch\nhcg"
+  },
+  {
+    title: "Altered Mental Status / Neuro Bundle",
+    tone: "crit", badge: "Neuro / Tox",
+    desc: "Rule out hypoglycemia, hypoxia, hemorrhage, electrolyte derangement, and toxidromes rapidly.",
+    lines: "spo2\no2\niv\nmonitor\nfsbg\ncbc\ncmp\nabg\ntox\nct head"
+  }
+];
+
+function renderBundles() {
+  $("bundles-grid").innerHTML = BUNDLES.map((b, i) =>
+    '<div class="bundle ' + b.tone + '">' +
+    '<div class="card-top"><h3>' + esc(b.title) + '</h3><span class="badge' + (b.tone === "crit" ? " bad" : b.tone ? " " + b.tone : "") + '">' + esc(b.badge) + '</span></div>' +
+    '<p class="hint">' + esc(b.desc) + '</p>' +
+    '<pre>' + esc(b.lines) + '</pre>' +
+    '<div class="b-foot">' +
+    '<button type="button" class="act sm main" data-bc="' + i + '">Copy Batch Text</button>' +
+    '<button type="button" class="act sm" data-bs="' + i + '">Add to Scratchpad</button>' +
+    '</div></div>'
+  ).join("");
+}
+$("bundles-grid").onclick = e => {
+  const c = e.target.closest("button[data-bc]");
+  if (c) { const b = BUNDLES[+c.dataset.bc]; copyText(b.lines, b.title); return; }
+  const s = e.target.closest("button[data-bs]");
+  if (s) { const b = BUNDLES[+s.dataset.bs]; sendToScratchpad("## " + b.title + "\n" + b.lines, b.title, false); }
+};
+
+// Abbreviation Cheat Sheet powered live from orders.json
+let ALL_ORDERS = [];
+let abbrCat = "All";
+let abbrQuery = "";
+const ABBR_CATS = ["All", "Monitoring & Support", "Labs", "Imaging", "Medications", "Procedures", "Consults", "Diet & Precautions", "Counseling & Prevention"];
+const fmtDur = m => m >= 1440 ? Math.round(m / 1440) + "d" : m >= 60 ? Math.round(m / 60) + "h" : m + "m";
+
+function renderAbbrCats() {
+  $("abbr-cats").innerHTML = ABBR_CATS.map(c =>
+    '<button type="button" data-ac="' + esc(c) + '" aria-pressed="' + (abbrCat === c) + '">' + esc(c) + '</button>'
+  ).join("");
+}
+function renderAbbrTable() {
+  const q = abbrQuery.trim().toLowerCase();
+  const rows = ALL_ORDERS.filter(o => {
+    if (abbrCat !== "All" && o.cat !== abbrCat) return false;
+    if (!q) return true;
+    return o.n.toLowerCase().includes(q) || o.cat.toLowerCase().includes(q) || (o.a || []).some(a => a.toLowerCase().includes(q));
+  });
+  $("abbr-count").textContent = rows.length + " of " + ALL_ORDERS.length + " orders";
+  $("abbr-body").innerHTML = rows.slice(0, 80).map(o =>
+    '<tr><td class="mono">' + esc((o.a || []).slice(0, 3).join(", ") || "—") + '</td><td><b>' + esc(o.n) + '</b></td><td>' + esc(o.cat) + '</td><td class="hint">' + esc(o.r) + ' · ~' + fmtDur(o.t) + '</td></tr>'
+  ).join("") + (rows.length > 80 ? '<tr><td colspan="4" class="hint">Showing first 80 matches — refine your search to filter further.</td></tr>' : '');
+}
+$("abbr-cats").onclick = e => {
+  const b = e.target.closest("button[data-ac]");
+  if (!b) return;
+  abbrCat = b.dataset.ac;
+  renderAbbrCats(); renderAbbrTable();
+};
+$("abbr-search").oninput = e => { abbrQuery = e.target.value; renderAbbrTable(); };
+
+// =========================================================================
+// 3. GOLDEN LOGICS & CRITICAL SEQUENCE TABLE
+// =========================================================================
+const GOLDEN_RULES = [
+  { num: "Logic 01", tone: "bad", title: "Stabilize ABCs Before Any Imaging or Full Exam", body: "In crashing ED/ICU patients, order O2, pulse oximetry, IV access, cardiac monitor, and life-saving therapy BEFORE a complete physical exam or CT scan. Sending an unstable patient to CT is one of the heaviest CCS penalties." },
+  { num: "Logic 02", tone: "bad", title: "Pulse Oximetry (SpO2) Is Never Automatic", body: "Official Primum initial vital signs omit SpO2. Make typing spo2 / pulse oximetry an automatic reflex in every acute, respiratory, cardiac, or trauma case." },
+  { num: "Logic 03", tone: "warn", title: "Mandatory Beta-hCG in Every Reproductive-Age Woman", body: "Always order a urine or serum pregnancy test in women aged ~12–55 before X-rays/CT, pelvic procedures, or potentially teratogenic drugs (doxycycline, methotrexate, ACEi, warfarin, statins)." },
+  { num: "Logic 04", tone: "", title: "Check Active Orders Immediately on Ward Cases", body: "Inpatient ward cases often start with an offending active drug or transfusion (heparin in HIT, PRBCs in transfusion reaction, sedatives in delirium). Open Treatment / Orders and discontinue it first!" },
+  { num: "Logic 05", tone: "", title: "Match Physical Exam Scope to Acuity", body: "Never skip the physical exam entirely. Use a focused exam (2–3 systems, ~4–6 sim min) in acute/unstable cases, and a complete exam in stable Office cases (include Breast, Rectal, Pelvic when relevant)." },
+  { num: "Logic 06", tone: "warn", title: "Clock Discipline Prevents Silent Deterioration", body: "Nothing happens until simulated time moves. In ED/ICU, use 'With next available result' or +15–60 min jumps. Reserve 'Call/See me as needed' or multi-day jumps for stable outpatient follow-up." },
+  { num: "Logic 07", tone: "", title: "Choose the Right Route & Reason for Consult", body: "Primum doesn't ask for drug doses, but it DOES score Route (IV vs PO in emergencies!) and Frequency. When ordering a consult, always provide a brief Reason AND place the stabilizing/pre-op orders yourself." },
+  { num: "Logic 08", tone: "good", title: "Escalate Location Directly When Needed", body: "You can transfer an unstable Office patient straight to the ICU without routing through the ED first. Conversely, always discharge stable outpatients Home with a concrete follow-up interval." },
+  { num: "Logic 09", tone: "good", title: "Early Case Ending = Usually Great News", body: "When a patient stabilizes after core workup and definitive management, Primum terminates early into the 2-minute wrap-up screen—and any unused real time rolls straight into your Day 2 Break Time bank." },
+  { num: "Logic 10", tone: "good", title: "Maximize the Final 2-Minute Screen", body: "Don't waste your 2-minute screen canceling routine continuous inpatient orders. Spend those 120 seconds on high-yield free points: P-MIST vaccines, USPSTF screenings, SASS counseling, and clinic follow-up." }
+];
+
+const SEQUENCES = [
+  ["Tension pneumothorax", "Needle thoracostomy", "Chest X-ray or CT chest", "Clinical diagnosis; delaying decompression for imaging causes cardiac arrest."],
+  ["Acute ischemic stroke", "Non-contrast CT head", "Alteplase / aspirin / anticoagulation", "Must exclude intracranial hemorrhage before any thrombolytic or antithrombotic."],
+  ["Wernicke / Alcohol use / Malnutrition", "IV Thiamine", "IV Dextrose (D50 / D5W)", "Glucose without thiamine precipitates or worsens acute Wernicke encephalopathy."],
+  ["DKA / HHS", "IV Normal Saline + Check K+", "IV Regular Insulin drip", "Insulin drives K+ intracellularly; starting insulin when K+ < 3.3 causes fatal arrhythmia."],
+  ["Hyperkalemia with ECG changes", "IV Calcium gluconate", "Insulin/dextrose, albuterol, kayexalate", "Calcium stabilizes cardiac membrane within 1–3 min to prevent ventricular fibrillation."],
+  ["Bacterial meningitis", "Blood cultures + Dexamethasone + IV Abx", "CT head / Lumbar puncture (if delayed)", "Never delay empiric antibiotics for imaging or LP; give dexamethasone before/with first abx dose."],
+  ["Giant cell arteritis (GCA)", "High-dose systemic corticosteroids", "Temporal artery biopsy", "Immediate steroids prevent irreversible blindness; biopsy remains accurate for ~1–2 weeks."],
+  ["Pheochromocytoma", "Alpha-blocker (phenoxybenzamine)", "Beta-blocker (propranolol)", "Unopposed alpha-adrenergic vasoconstriction triggers severe hypertensive crisis."],
+  ["Thyroid storm", "Thionamide (PTU / methimazole)", "Potassium iodide (Lugol / SSKI)", "Wait ~1 hour after PTU before iodine to avoid fueling new thyroid hormone synthesis (Jod-Basedow)."],
+  ["Anaphylaxis", "IM Epinephrine (anterolateral thigh)", "Antihistamines / Steroids", "Only epinephrine reverses airway edema and distributive shock; H1/H2 blockers are adjuncts."],
+  ["Suspected high-risk PE", "Empiric IV Heparin / Enoxaparin", "Waiting for CTPA report", "Anticoagulate immediately in high-probability PE without contraindications."],
+  ["Aortic dissection (Type A/B)", "IV Beta-blocker (esmolol / labetalol)", "IV Vasodilator (nicardipine / nitroprusside)", "Lower HR (<60) before BP to avoid reflex tachycardia increasing aortic wall shear stress."],
+  ["HIT / Transfusion reaction / NMS / Serotonin", "Discontinue offending drug / transfusion", "Diagnostic lab panels", "Ongoing exposure causes progressive thrombosis, hemolysis, or hyperthermic collapse."],
+  ["Upper GI bleed / Ruptured ectopic", "2 Large-bore IVs + Fluids / PRBCs", "Endoscopy (EGD) or non-emergent imaging", "Hemodynamic resuscitation always precedes diagnostic endoscopy."],
+  ["Reproductive-age female w/ pain/bleeding", "Urine or serum Beta-hCG", "CT abdomen/pelvis or teratogenic meds", "Rules out ectopic pregnancy and prevents fetal radiation or teratogen exposure."],
+  ["Testicular torsion (high suspicion)", "STAT Urology consult / Surgical detorsion", "Delaying for Doppler ultrasound", "Testicular salvage drops sharply after 6 hours; do not delay OR for imaging."],
+  ["Cocaine-induced chest pain", "IV Benzodiazepines + Aspirin + Nitro", "Beta-blockers", "Benzos reduce sympathetic drive; avoid beta-blockers due to unopposed alpha spasm."],
+  ["Suspected sepsis / septic shock", "Blood cultures (2 sets)", "Broad-spectrum IV antibiotics (within 1h)", "Draw cultures rapidly first so pathogen sensitivity isn't masked, without delaying abx >15–30m."]
+];
+
+function renderRules() {
+  $("rules-grid").innerHTML = GOLDEN_RULES.map(r =>
+    '<div class="rule-card ' + r.tone + '"><span class="rule-num">' + esc(r.num) + '</span><h3>' + esc(r.title) + '</h3><p class="hint" style="color:var(--ink)">' + esc(r.body) + '</p></div>'
+  ).join("");
+}
+
+let seqQuery = "";
+function renderSequences() {
+  const q = seqQuery.trim().toLowerCase();
+  const rows = SEQUENCES.filter(r => !q || r.some(cell => cell.toLowerCase().includes(q)));
+  $("seq-body").innerHTML = rows.map(r =>
+    '<tr><td><b>' + esc(r[0]) + '</b></td><td><span class="seq-arrow">1st &rarr;</span> <b>' + esc(r[1]) + '</b></td><td class="trap-txt">Before: ' + esc(r[2]) + '</td><td class="hint" style="color:var(--ink)">' + esc(r[3]) + '</td></tr>'
+  ).join("") || '<tr><td colspan="4" class="hint">No matching sequence rule.</td></tr>';
+}
+$("seq-search").oninput = e => { seqQuery = e.target.value; renderSequences(); };
+
+// =========================================================================
+// 1B. MOST TESTED CASES & REDDIT CURVEBALLS
+// =========================================================================
+const TESTED_CASES = [
+  { tier: "Tier 1 · 20-Min Acute", key: "t1", dur: "20 min", title: "Acute Coronary Syndrome (STEMI / NSTEMI)", match: "ST-elevation myocardial infarction", must: "SpO2, O2, IV, telemetry, STAT ECG, aspirin, P2Y12, IV heparin, statin, Cardiology consult + PCI (<90m). Avoid nitro in RV infarct/PDE-5." },
+  { tier: "Tier 1 · 20-Min Acute", key: "t1", dur: "20 min", title: "Diabetic Ketoacidosis (DKA)", match: "Diabetic ketoacidosis", must: "Aggressive NS bolus FIRST, check K+ BEFORE IV regular insulin drip (replete K+ if <5.2, hold insulin if <3.3), BMP q2h, glucose q1h, ICU." },
+  { tier: "Tier 1 · 20-Min Acute", key: "t1", dur: "20 min", title: "Sepsis / Septic Shock", match: "Sepsis from pneumonia", must: "Hour-1 bundle: Lactate + 2x blood cultures -> broad-spectrum IV antibiotics + 30 mL/kg crystalloids -> norepinephrine if MAP <65 + source control + ICU." },
+  { tier: "Tier 1 · 20-Min Acute", key: "t1", dur: "20 min", title: "Acute Ischemic Stroke", match: "Acute ischemic stroke", must: "FSBG + STAT non-contrast CT head FIRST -> IV alteplase/tenecteplase if <4.5h & no bleed (keep BP <185/110 pre-tPA) + CTA + Neuro/ICU." },
+  { tier: "Tier 1 · 20-Min Acute", key: "t1", dur: "10–20 min", title: "Pulmonary Embolism (PE)", match: "Pulmonary embolism", must: "SpO2, O2, ECG, empiric IV heparin/enoxaparin BEFORE CTPA if high probability; alteplase + ICU if hypotensive/massive PE." },
+  { tier: "Tier 1 · 20-Min Acute", key: "t1", dur: "10–20 min", title: "Asthma / COPD Exacerbation", match: "Acute asthma exacerbation", must: "SpO2, controlled O2 (88–92% in COPD), albuterol + ipratropium nebs, systemic steroids, ABG if severe, BiPAP for COPD hypercapnia, MgSO4 for severe asthma." },
+  { tier: "Tier 1 · 20-Min Acute", key: "t1", dur: "20 min", title: "Acute Heart Failure / Pulmonary Edema", match: "Acute heart failure", must: "O2/BiPAP, IV furosemide, IV nitroglycerin (if hypertensive), strict I&O, daily weights, BNP, Echo, telemetry." },
+  { tier: "Tier 1 · 20-Min Acute", key: "t1", dur: "20 min", title: "Upper / Lower GI Bleed", match: "Upper gastrointestinal bleed", must: "2 large-bore IVs, NS/LR, Type & Crossmatch, PRBCs if Hgb <7 or unstable, NPO, IV PPI (+ octreotide/ceftriaxone if variceal), GI consult + EGD." },
+  { tier: "Tier 1 · 20-Min Acute", key: "t1", dur: "10 min", title: "Anaphylaxis & Tension Pneumothorax", match: "Anaphylaxis", must: "IM Epinephrine STAT (anaphylaxis) or Needle Thoracostomy BEFORE CXR (tension PTX). Never delay life-saving step for labs/imaging!" },
+  { tier: "Tier 1 · 20-Min Acute", key: "t1", dur: "20 min", title: "Overdose & Toxidromes (Opioid, APAP, TCA, NMS)", match: "Acetaminophen overdose", must: "Naloxone (opioid), 4h APAP level + NAC (acetaminophen), NaHCO3 (TCA QRS >100ms), stop drug + cooling (NMS/serotonin) + Psych consult if intentional." },
+  { tier: "Tier 2 · Peds & OB/GYN", key: "t2", dur: "20 min", title: "Ectopic Pregnancy", match: "Ectopic pregnancy", must: "Beta-hCG + Rh/T&C + transvaginal US + OB/GYN consult. Ruptured -> 2 large-bore IVs, PRBCs, emergent laparoscopy. Stable -> IM methotrexate + RhoGAM if Rh-." },
+  { tier: "Tier 2 · Peds & OB/GYN", key: "t2", dur: "20 min", title: "Preeclampsia / Eclampsia", match: "Eclampsia", must: "IV magnesium sulfate + IV labetalol/hydralazine (BP ≥160/110) + fetal monitoring + CBC/CMP/LDH + OB consult for definitive delivery." },
+  { tier: "Tier 2 · Peds & OB/GYN", key: "t2", dur: "10–20 min", title: "Postpartum Hemorrhage", match: "Postpartum hemorrhage", must: "Uterine fundal massage + 2 large-bore IVs + T&C/PRBCs + IV oxytocin first-line -> methylergonovine (avoid in HTN), carboprost (avoid in asthma), OB consult." },
+  { tier: "Tier 2 · Peds & OB/GYN", key: "t2", dur: "10–20 min", title: "Pediatrics: Croup, Bronchiolitis, Febrile Infant, Meningitis", match: "Croup", must: "Croup -> dexamethasone + racemic epi. Febrile neonate <28d -> full sepsis workup (blood/urine/CSF) + amp + gent/cefotaxime. Kawasaki -> IVIG + aspirin + Echo." },
+  { tier: "Tier 2 · Peds & OB/GYN", key: "t2", dur: "20 min", title: "Ward Onset: HIT, Transfusion Rxn, Delirium, Post-Op Leak", match: "Heparin-induced thrombocytopenia (HIT)", must: "Open Treatment / Orders FIRST to discontinue heparin / PRBCs / sedatives before ordering confirmatory labs!" },
+  { tier: "Tier 3 · 10-Min Office", key: "t3", dur: "10–20 min", title: "Outpatient Chronic Care (RA, T2DM, HTN, Hypothyroid)", match: "Rheumatoid arthritis", must: "Complete PE, targeted outpatient labs, start first-line chronic therapy, advance 1–4 weeks to monitor response, plus P-MIST vaccines & USPSTF screenings." },
+  { tier: "Tier 3 · 10-Min Office", key: "t3", dur: "10 min", title: "Depression / Suicidal Ideation Triage", match: "Major depression", must: "Assess SI plan/intent/means! Active plan -> Inpatient Psych + suicide precautions. Stable MDD -> outpatient SSRI + therapy + 2-week safety follow-up." },
+  { tier: "Tier 3 · 10-Min Office", key: "t3", dur: "10 min", title: "Adult Preventive / Well-Child Health Maintenance", match: "Health check at 50", must: "Complete PE, age/sex USPSTF screenings (mammogram, Pap, colonoscopy, DEXA, lipids, HbA1c, HIV), P-MIST vaccines, SASS counseling, follow-up." }
+];
+
+const CURVEBALLS = [
+  { num: "Reddit Trap 1", tone: "bad", title: "Child Abuse (NAT) — Reporting Without Tipping Off Parents", body: "You are legally mandated to report suspected child abuse to CPS, but you are NOT required to warn defensive/hostile parents beforehand (flight/retaliation risk). Admit child for safety, order skeletal survey, CT head, ophthalmology (retinal hemorrhages), coags, Social Work, and CPS report." },
+  { num: "Reddit Trap 2", tone: "warn", title: "Domestic Violence (IPV) — Safety Plan + Autonomy", body: "Do not just suture a laceration or treat a fracture. Interview alone, order Social Work consult, Domestic Violence Counseling, and a Safety Plan. Never force a police report against a competent adult's wishes unless mandatory weapon/threat triggers apply." },
+  { num: "Reddit Trap 3", tone: "warn", title: "Outpatient vs. Inpatient Triage (Psych & Crashing Office)", body: "Redditors frequently warn about two opposite errors: (1) leaving a crashing clinic patient in the Office (transfer Office -> ICU directly!), and (2) unnecessarily admitting a stable, low-risk depressed patient who should get outpatient SSRI + 2-week follow-up." },
+  { num: "Reddit Trap 4", tone: "", title: "Parental / Religious Refusal of Care", body: "Never spam an order after a competent adult or parent refuses a non-emergent vaccine—provide education and document. However, ALWAYS override parental refusal if a child's life is in immediate danger (e.g., emergent blood transfusion in shock)." },
+  { num: "Reddit Trap 5", tone: "", title: "10-Minute Case Sprint Reality (Only ~8 Active Minutes)", body: "A 10-minute case locks PE, Clock, and Location at 02:00 remaining—giving you only 8 real minutes to stabilize, diagnose, and treat. Front-load your VOMICAA / CUBE T3 orders immediately and advance with 'Next available result' or 15–30 min hops." },
+  { num: "Reddit Trap 6", tone: "good", title: "Abrupt Case Ending or Murky Updates ≠ Failure", body: "Many r/Step3 high scorers report cases ending abruptly without a cheerful 'patient cured' note. As long as you stabilized ABCs, avoided harmful traps, ordered key workup/therapy, set proper location, and added 2-min preventive care, the scoring algorithm rewards you." }
+];
+
+let CASE_INDEX_MAP = new Map();
+let activeTier = "all";
+
+function renderTierFilter() {
+  const opts = [["all", "All Tiers (" + TESTED_CASES.length + ")"], ["t1", "Tier 1 · Acute 20m"], ["t2", "Tier 2 · Peds/OB/Ward"], ["t3", "Tier 3 · Office 10m"]];
+  $("tier-filter").innerHTML = opts.map(([k, l]) =>
+    '<button type="button" data-tf="' + k + '" aria-pressed="' + (activeTier === k) + '">' + l + '</button>'
+  ).join("");
+}
+function renderTestedCases() {
+  const list = activeTier === "all" ? TESTED_CASES : TESTED_CASES.filter(x => x.key === activeTier);
+  $("tested-grid").innerHTML = list.map(x => {
+    const idx = CASE_INDEX_MAP.get(x.match.toLowerCase());
+    const tone = x.key === "t1" ? "bad" : x.key === "t2" ? "warn" : "good";
+    return '<div class="rule-card ' + tone + '">' +
+      '<div class="card-top"><span class="rule-num">' + esc(x.tier) + ' · ' + esc(x.dur) + '</span>' +
+      (idx !== undefined ? '<a class="act sm" href="index.html?case=' + idx + '">Practice in Simulator &rarr;</a>' : '') + '</div>' +
+      '<h3>' + esc(x.title) + '</h3>' +
+      '<p class="hint" style="color:var(--ink)">' + esc(x.must) + '</p></div>';
+  }).join("");
+}
+function renderCurveballs() {
+  $("curveballs-grid").innerHTML = CURVEBALLS.map(r =>
+    '<div class="rule-card ' + r.tone + '"><span class="rule-num">' + esc(r.num) + '</span><h3>' + esc(r.title) + '</h3><p class="hint" style="color:var(--ink)">' + esc(r.body) + '</p></div>'
+  ).join("");
+}
+$("tier-filter").onclick = e => {
+  const b = e.target.closest("button[data-tf]");
+  if (!b) return;
+  activeTier = b.dataset.tf;
+  renderTierFilter(); renderTestedCases();
+};
+
+// =========================================================================
+// 4. 6-MINUTE TUTORIAL SCRATCH SHEET ACTIONS
+// =========================================================================
+const FULL_BLUEPRINT_TEXT = [
+  "=== VOMICAA (Unstable) ===",
+  "spo2, o2, iv, monitor, fsbg, abg, vitals q15m + emergent med",
+  "",
+  "=== CUBE T3 / I-BOUP (Baseline) ===",
+  "cbc, cmp, cxr, ua, hcg (females!), ekg, troponin, tsh, tox",
+  "",
+  "=== AID LUV (Admit) & TPN A CSF (Pre-Op) ===",
+  "Admit: activity, ivf/isolation, diet (npo), enoxaparin (dvt ppx), strict i&o, vitals q4h + serial labs",
+  "Pre-Op: type & screen, pt/inr/aptt, npo, cefazolin, consent, surgery consult, iv fluids",
+  "",
+  "=== SMURF + P-MIST + SASS (2-Min Wrap-Up) ===",
+  "SMURF: Schedule follow-up, Med rec, Updated preventive, Referrals, Future labs",
+  "Vaccines: Pneumococcal, Meningococcal, Influenza, Shingles, Tdap",
+  "Counseling: Smoking, Alcohol, Safe sex, Seatbelt, Med adherence, Follow-up",
+  "Screenings: Mammogram, Pap, Colonoscopy, Lipids, HbA1c, HIV, DEXA"
+].join("\n");
+
+$("send-full-scratch").onclick = () => sendToScratchpad(FULL_BLUEPRINT_TEXT, "Full 6-Min Blueprint", true);
+$("print-bp").onclick = () => window.print();
+
+// Boot
+renderMindmapPicker();
+renderMindmap();
+renderTierFilter();
+renderTestedCases();
+renderCurveballs();
+renderBundles();
+renderAbbrCats();
+renderRules();
+renderSequences();
+
+Promise.all([
+  fetch("orders.json").then(r => r.json()).catch(() => []),
+  fetch("cases.json").then(r => r.json()).catch(() => [])
+]).then(([ords, cases]) => {
+  if (cases.length) {
+    cases.forEach((c, i) => CASE_INDEX_MAP.set(c.t.toLowerCase(), i));
+    renderTestedCases();
+  }
+  if (ords.length) {
+    ALL_ORDERS = ords;
+    renderAbbrTable();
+  } else {
+    $("abbr-count").textContent = "Offline";
+    $("abbr-body").innerHTML = '<tr><td colspan="4" class="hint">Open via a local server (<code>python3 -m http.server 8000</code>) or GitHub Pages to load all 397 orders.</td></tr>';
+  }
+});
+</script>
+</body>
+</html>

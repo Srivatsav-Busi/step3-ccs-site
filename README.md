@@ -1,9 +1,10 @@
 # Step 3 CCS Practice
 
-Two static pages for practicing USMLE Step 3 Computer-based Case Simulations (CCS).
+Three static pages for practicing USMLE Step 3 Computer-based Case Simulations (CCS).
 
 - `index.html`: **Primum-style CCS Simulator** — run 140 clinical cases (covering all official USMLE sample patterns, Emergency, Office, and Inpatient Ward onset scenarios) with 397 atomic US orders (`orders.json`), Primum-style order confirmation (route, frequency, start time, Reason for Consultation), active & pre-existing order discontinuation, realistic initial-vitals `SpO2` gating (hidden until `Pulse oximetry` is ordered), 7 EHR chart tabs (`Treatment / Orders`, `Lab Reports`, `Imaging`, `Other Tests`, `Progress Notes`, `Vital Signs`, `History & PE`), zero-cost `Lab Values` normal reference table, 12-item Interval History & Physical Exam menu with variable time costs, 4-mode Primum clock dialog (`With next available result`, `Call/See me as needed`, `In...`, `On Day... at...`), simulated transfer times & discharge follow-up prompts, automatic early case stabilization, 6-domain Step 3 scoring, Primum scratchpad, performance analytics, export/import progress, and a 13-case Exam Mode with optional 6-minute CCS tutorial and Day 2 Break Time rollover bank.
 - `casebook.html`: **CCS Casebook & Mnemonics** — rapid-drill mode synced with the simulator, critical sequence rules, high-yield order mnemonics (`VOMICAA`, `CUBE T3`, `AID LUV Tubes`, `P-MIST / SASS`), and official Day 2 format reference.
+- `prep.html`: **CCS Preparation Hub** — interactive SVG decision mindmaps (6 clinical & workflow mindmaps), Reddit `r/Step3`-sourced most tested cases (with direct links into the Simulator) & ethics/behavioral traps (child abuse/CPS, domestic violence, SI triage, parental refusal), one-click copy/scratchpad order bundles (`VOMICAA`, `CUBE T3`, `AID LUV`, `TPN A CSF`, `SMURF + P-MIST + SASS`), searchable 397-order abbreviation cheat sheet, 10 Golden Primum Logics + 18 "X before Y" critical sequences, and printable 6-minute tutorial scratch-sheet blueprint.
 - `cases.json`, `orders.json`, `results.json`, `updates.json`: unified US-standardized data files shared by both pages.
 
 ## Run locally
